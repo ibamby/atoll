@@ -13,7 +13,7 @@
   <meta name="apple-mobile-web-app-title" content="EKU-EKU" />
   <meta name="application-name" content="EKU-EKU" />
 
-  <!-- Icons using your uploaded square logos -->
+  <!-- Icons -->
   <link rel="icon" type="image/svg+xml" href="./eku-eku_square.svg" />
   <link rel="alternate icon" type="image/png" href="./eku-eku_square.png" />
   <link rel="apple-touch-icon" href="./eku-eku_square.png" />
@@ -26,7 +26,7 @@
   <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- Dynamic Web App Manifest pointing to eku-eku_square.png -->
+  <!-- Dynamic Web App Manifest -->
   <script>
     (function setupPWA() {
       const baseUrl = new URL("./", window.location.href).href;
@@ -40,18 +40,8 @@
         background_color: "#060A18",
         theme_color: "#060A18",
         icons: [
-          {
-            src: new URL("./eku-eku_square.png", window.location.href).href,
-            sizes: "512x512",
-            type: "image/png",
-            purpose: "any maskable"
-          },
-          {
-            src: new URL("./eku-eku_square.svg", window.location.href).href,
-            sizes: "any",
-            type: "image/svg+xml",
-            purpose: "any"
-          }
+          { src: new URL("./eku-eku_square.png", window.location.href).href, sizes: "512x512", type: "image/png", purpose: "any maskable" },
+          { src: new URL("./eku-eku_square.svg", window.location.href).href, sizes: "any", type: "image/svg+xml", purpose: "any" }
         ]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
@@ -65,11 +55,9 @@
   <style>
     :root {
       --bg-navy: #060A18;
-      --bg-surface: rgba(14, 22, 46, 0.78);
-      --bg-glass: rgba(20, 31, 61, 0.68);
-      --bg-glass-strong: rgba(11, 18, 38, 0.95);
-      --border-glass: rgba(148, 163, 184, 0.16);
-      --border-active: rgba(0, 245, 212, 0.45);
+      --bg-surface: rgba(14, 22, 46, 0.80);
+      --bg-glass: rgba(20, 31, 61, 0.70);
+      --border-glass: rgba(148, 163, 184, 0.17);
       --cyan: #00F5D4;
       --cobalt: #0052FF;
       --emerald: #10B981;
@@ -77,7 +65,6 @@
       --gold: #F59E0B;
       --violet: #A78BFA;
       --crimson: #F43F5E;
-      --mint: #34D399;
       --text-main: #F8FAFC;
       --text-body: #CBD5E1;
       --text-muted: #94A3B8;
@@ -118,15 +105,13 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(circle at 18% 12%, rgba(0, 245, 212, 0.09) 0%, transparent 42%),
+        radial-gradient(circle at 18% 12%, rgba(0, 245, 212, 0.08) 0%, transparent 42%),
         radial-gradient(circle at 86% 26%, rgba(0, 82, 255, 0.14) 0%, transparent 46%),
         radial-gradient(circle at 50% 94%, rgba(123, 44, 191, 0.10) 0%, transparent 48%),
         var(--bg-navy);
     }
 
-    /* =========================================================
-       SPLASH SCREEN
-    ========================================================= */
+    /* Splash Screen */
     .splash-screen {
       position: fixed;
       inset: 0;
@@ -136,7 +121,7 @@
       align-items: center;
       justify-content: center;
       background: #060A18;
-      transition: opacity 0.4s ease, visibility 0.4s ease;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
     }
 
     .splash-screen.hidden {
@@ -146,11 +131,10 @@
     }
 
     .splash-logo {
-      width: 112px;
-      height: 112px;
-      border-radius: 26px;
+      width: 116px;
+      height: 116px;
+      border-radius: 28px;
       object-fit: contain;
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
     }
 
     .splash-loader {
@@ -175,15 +159,13 @@
       100% { transform: translateX(240%); }
     }
 
-    /* =========================================================
-       START INTRO & AUTH / PROFILE SETUP FLOW
-    ========================================================= */
+    /* Full-Screen Intro, Auth & Profile Setup Overlays */
     .full-overlay {
       position: fixed;
       inset: 0;
       z-index: 220;
       background:
-        radial-gradient(circle at 20% 12%, rgba(0, 245, 212, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 20% 12%, rgba(0, 245, 212, 0.12) 0%, transparent 45%),
         radial-gradient(circle at 85% 85%, rgba(0, 82, 255, 0.18) 0%, transparent 50%),
         #060A18;
       display: none;
@@ -206,7 +188,7 @@
       background: linear-gradient(160deg, rgba(20, 34, 68, 0.85), rgba(10, 17, 36, 0.94));
       border: 1px solid rgba(148, 163, 184, 0.2);
       border-radius: 26px;
-      padding: 24px 20px;
+      padding: 22px 20px;
       margin: 18px 0;
     }
 
@@ -236,9 +218,7 @@
       flex-shrink: 0;
     }
 
-    /* =========================================================
-       APP SHELL & TOP BAR
-    ========================================================= */
+    /* App Shell */
     .app-shell {
       position: relative;
       z-index: 1;
@@ -251,16 +231,17 @@
       overflow-x: hidden;
     }
 
+    /* Top Header with Larger EKU-EKU Logo & Location/Discover Dropdown */
     .app-header {
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: calc(10px + env(safe-area-inset-top)) 16px 10px;
-      background: rgba(6, 10, 24, 0.84);
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+      background: rgba(6, 10, 24, 0.88);
       backdrop-filter: blur(22px);
       -webkit-backdrop-filter: blur(22px);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
       z-index: 20;
       gap: 8px;
     }
@@ -268,12 +249,12 @@
     .brand-group {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       min-width: 0;
     }
 
     .brand-logo-wide {
-      height: 28px;
+      height: 38px;
       width: auto;
       display: block;
       border-radius: 999px;
@@ -284,20 +265,23 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 11px;
+      padding: 7px 12px;
       border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 163, 184, 0.24);
       color: var(--text-main);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      max-width: 165px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .island-switcher-btn:active {
-      background: rgba(0, 245, 212, 0.12);
       border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.12);
     }
 
     .header-actions {
@@ -319,20 +303,14 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
       flex-shrink: 0;
     }
 
-    .icon-btn:active {
-      transform: scale(0.93);
-    }
-
-    /* Large Easy-Tap Close Button (44x44px) */
     .close-btn-lg {
       width: 44px;
       height: 44px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.28);
+      border: 1px solid rgba(148, 163, 184, 0.3);
       background: rgba(255, 255, 255, 0.08);
       color: #FFFFFF;
       display: flex;
@@ -340,11 +318,9 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.15s ease, transform 0.15s ease;
     }
 
     .close-btn-lg:active {
-      transform: scale(0.92);
       background: rgba(244, 63, 94, 0.22);
       border-color: rgba(244, 63, 94, 0.5);
     }
@@ -359,7 +335,7 @@
       background: var(--cyan);
     }
 
-    /* Main Viewport (No page-swipe conflict!) */
+    /* Viewport */
     .viewport {
       position: relative;
       flex: 1;
@@ -384,12 +360,6 @@
 
     .screen.active {
       display: block;
-      animation: screenFade 0.2s ease;
-    }
-
-    @keyframes screenFade {
-      from { opacity: 0.8; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
     }
 
     .section-head {
@@ -414,14 +384,14 @@
       margin: 3px 0 0;
     }
 
-    /* Segmented Top Switcher (Clean, uncluttered) */
+    /* Segmented Bars */
     .segmented-bar {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       padding: 4px;
       border-radius: 16px;
-      background: rgba(11, 18, 38, 0.9);
+      background: rgba(11, 18, 38, 0.92);
       border: 1px solid var(--border-glass);
       margin-bottom: 14px;
     }
@@ -430,36 +400,39 @@
       grid-template-columns: repeat(2, 1fr);
     }
 
+    .segmented-bar.four-col {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
     .seg-btn {
-      padding: 10px 8px;
+      padding: 10px 6px;
       border-radius: 12px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: all 0.18s ease;
+      gap: 5px;
+      white-space: nowrap;
     }
 
     .seg-btn.active {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.13);
       color: #FFFFFF;
       font-weight: 700;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
     }
 
-    /* Horizontal Filter Pill Bar */
+    /* Horizontal Filter Pill Bar (with full left padding so Favourites never clips) */
     .pill-bar {
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding: 2px 2px 14px;
+      padding: 2px 4px 14px 4px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
@@ -481,7 +454,6 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.16s ease;
       white-space: nowrap;
     }
 
@@ -508,9 +480,36 @@
       white-space: nowrap;
     }
 
-    /* =========================================================
-       CATEGORY COLOR-CODED GLASS CARDS (Clean Readability)
-    ========================================================= */
+    /* Inline One-Tap Service Quick Bar inside Group Workspace */
+    .group-quick-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .quick-service-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 4px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(20, 31, 61, 0.78);
+      color: #F8FAFC;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .quick-service-btn:active {
+      border-color: var(--cyan);
+      background: rgba(0, 245, 212, 0.12);
+    }
+
+    /* Category Color-Coded Cards */
     .card-list {
       display: flex;
       flex-direction: column;
@@ -546,7 +545,6 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
       flex-shrink: 0;
     }
 
@@ -571,7 +569,6 @@
       min-width: 0;
     }
 
-    /* Distinct Category Tints & Left/Top Accent Borders */
     .glass-card.cat-sports {
       background: linear-gradient(155deg, rgba(16, 62, 52, 0.55), rgba(11, 17, 36, 0.94));
       border-color: rgba(16, 185, 129, 0.34);
@@ -637,7 +634,7 @@
       width: 30px;
       height: 30px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 163, 184, 0.2);
+      border: 1px solid rgba(148, 163, 184, 0.22);
       background: rgba(255, 255, 255, 0.05);
       color: var(--text-muted);
       display: flex;
@@ -679,6 +676,54 @@
       margin: 0 0 12px;
     }
 
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #1D4ED8, #0052FF);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .btn-primary.joined {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      color: #6EE7B7;
+    }
+
+    .btn-glass {
+      padding: 12px 13px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    /* Progress & Roster */
     .roster-row {
       display: flex;
       align-items: center;
@@ -706,107 +751,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Buttons */
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      min-width: 0;
-    }
-
-    .btn-primary {
-      flex: 1;
-      min-width: 0;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: none;
-      background: linear-gradient(135deg, #1D4ED8, #0052FF);
-      color: #FFFFFF;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      white-space: nowrap;
-    }
-
-    .btn-primary.joined {
-      background: rgba(16, 185, 129, 0.2);
-      border: 1px solid rgba(16, 185, 129, 0.5);
-      color: #6EE7B7;
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .btn-glass {
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.24);
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--text-main);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    /* Trip Timeline & Organizer Styling (Inspired by Reference) */
-    .trip-timeline {
-      position: relative;
-      padding-left: 18px;
-      border-left: 2px solid rgba(56, 189, 248, 0.35);
-      margin: 12px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .trip-leg {
-      position: relative;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      border-radius: 14px;
-      padding: 12px;
-    }
-
-    .trip-leg::before {
-      content: "";
-      position: absolute;
-      left: -24px;
-      top: 16px;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--sky);
-      box-shadow: 0 0 8px var(--sky);
-    }
-
-    .trip-stats-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .trip-stat-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(148, 163, 184, 0.15);
-      border-radius: 12px;
-      padding: 8px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-body);
-    }
-
-    /* Inputs */
+    /* Inputs & Date Picker Triggers */
     .glass-input {
       flex: 1;
       min-width: 0;
@@ -836,49 +781,119 @@
       padding-right: 34px;
     }
 
-    /* Two-Button Circle Type Toggle inside Split Bill */
-    .circle-type-toggle {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+    .picker-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      background: #0B132B;
+      color: #F8FAFC;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
     }
 
-    .circle-type-btn {
-      padding: 12px 10px;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.26);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-body);
+    /* Interactive Calendar Popup Grid */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      text-align: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.04);
+      color: #F8FAFC;
       font-size: 14px;
       font-weight: 600;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
+      cursor: pointer;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .cal-day.selected, .cal-day.range-start, .cal-day.range-end {
+      background: var(--cyan);
+      color: #04101E;
+      font-weight: 800;
+    }
+
+    .cal-day.in-range {
+      background: rgba(0, 245, 212, 0.18);
+      border-color: rgba(0, 245, 212, 0.35);
+      color: #FFFFFF;
+    }
+
+    /* Quick Time Chips (Zero keyboard typing) */
+    .chip-select-row {
+      display: flex;
+      flex-wrap: wrap;
       gap: 7px;
     }
 
-    .circle-type-btn.active {
-      background: rgba(0, 245, 212, 0.14);
-      border-color: var(--cyan);
-      color: #FFFFFF;
-      font-weight: 700;
+    .choice-chip {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-body);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
-    /* Check Rows */
+    .choice-chip.active {
+      background: rgba(0, 245, 212, 0.16);
+      border-color: var(--cyan);
+      color: #FFFFFF;
+    }
+
+    /* Check Rows & Reorder */
     .check-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 12px 14px;
-      background: rgba(18, 28, 54, 0.9);
+      padding: 12px 13px;
+      background: rgba(18, 28, 54, 0.92);
       border: 1px solid var(--border-glass);
       border-radius: 16px;
       position: relative;
       z-index: 2;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
+
+    .check-row.prio-high { border-left: 3.5px solid var(--crimson); }
+    .check-row.prio-low { border-left: 3.5px solid var(--text-dim); }
 
     .check-left {
       display: flex;
@@ -908,7 +923,75 @@
       border-color: var(--emerald);
     }
 
-    /* Home Pulse Widgets */
+    .reorder-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .reorder-btn:disabled {
+      opacity: 0.25;
+      pointer-events: none;
+    }
+
+    /* Trip Timeline */
+    .trip-timeline {
+      position: relative;
+      padding-left: 18px;
+      border-left: 2px solid rgba(56, 189, 248, 0.35);
+      margin: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trip-leg {
+      position: relative;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .trip-leg::before {
+      content: "";
+      position: absolute;
+      left: -24px;
+      top: 15px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--sky);
+    }
+
+    .trip-stats-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .trip-stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-body);
+    }
+
+    /* Home Pulse */
     .pulse-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -953,7 +1036,7 @@
       color: var(--text-body);
     }
 
-    /* Floating Action Button & Line-Art Menu */
+    /* FAB */
     .fab-backdrop {
       position: fixed;
       inset: 0;
@@ -964,9 +1047,7 @@
       display: none;
     }
 
-    .fab-backdrop.open {
-      display: block;
-    }
+    .fab-backdrop.open { display: block; }
 
     .fab-wrap {
       position: fixed;
@@ -984,23 +1065,13 @@
       flex-direction: column;
       width: 248px;
       background: rgba(13, 22, 46, 0.96);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
       border: 1px solid rgba(148, 163, 184, 0.28);
       border-radius: 20px;
       padding: 8px;
       box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
     }
 
-    .fab-menu.open {
-      display: flex;
-      animation: menuPop 0.18s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    @keyframes menuPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
+    .fab-menu.open { display: flex; }
 
     .fab-menu-label {
       font-size: 11px;
@@ -1024,10 +1095,6 @@
       font-weight: 600;
       cursor: pointer;
       text-align: left;
-    }
-
-    .fab-item:active {
-      background: rgba(255, 255, 255, 0.08);
     }
 
     .fab-item-icon {
@@ -1055,7 +1122,7 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(0, 245, 212, 0.35);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .fab-btn.open {
@@ -1065,7 +1132,7 @@
       border: 1.5px solid rgba(148, 163, 184, 0.4);
     }
 
-    /* Bottom 5-Tab Navigation */
+    /* Bottom Navigation */
     .bottom-nav {
       flex-shrink: 0;
       display: grid;
@@ -1094,10 +1161,7 @@
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      color: var(--cyan);
-    }
-
+    .nav-btn.active { color: var(--cyan); }
     .nav-btn.active::before {
       content: "";
       position: absolute;
@@ -1108,22 +1172,20 @@
       background: var(--cyan);
     }
 
-    /* Bottom Sheet & Full Modals */
+    /* Bottom Sheets */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       background: rgba(4, 7, 18, 0.78);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      z-index: 90;
+      z-index: 95;
       display: none;
       align-items: flex-end;
       justify-content: center;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .sheet {
       width: 100%;
@@ -1133,14 +1195,8 @@
       border-radius: 26px 26px 0 0;
       padding: 18px 20px calc(26px + env(safe-area-inset-bottom));
       box-shadow: 0 -14px 40px rgba(0, 0, 0, 0.65);
-      animation: sheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       max-height: 90dvh;
       overflow-y: auto;
-    }
-
-    @keyframes sheetUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
     }
 
     .sheet-head {
@@ -1178,13 +1234,40 @@
       color: var(--text-muted);
     }
 
-    /* Settings Menu Rows */
+    .circle-type-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .circle-type-btn {
+      padding: 12px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.26);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-body);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+    }
+
+    .circle-type-btn.active {
+      background: rgba(0, 245, 212, 0.14);
+      border-color: var(--cyan);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
     .settings-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 15px 16px;
+      padding: 14px 15px;
       border-radius: 16px;
       background: rgba(20, 31, 61, 0.72);
       border: 1px solid var(--border-glass);
@@ -1196,23 +1279,6 @@
       display: flex;
       align-items: center;
       gap: 12px;
-    }
-
-    /* Games Grid & Tic-Tac-Toe Board */
-    .games-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .game-tile {
-      background: rgba(20, 31, 61, 0.75);
-      border: 1px solid var(--border-glass);
-      border-radius: 18px;
-      padding: 15px 13px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
     .ttt-grid {
@@ -1257,7 +1323,6 @@
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 260;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
       white-space: nowrap;
     }
 
@@ -1282,117 +1347,68 @@
 <body>
   <div class="ambient-bg"></div>
 
-  <!-- =========================================================
-       0. BRANDED SPLASH SCREEN
-  ========================================================= -->
+  <!-- Splash Screen -->
   <div id="splashScreen" class="splash-screen">
-    <img
-      src="./eku-eku_square.svg"
-      onerror="this.onerror=null;this.src='./eku-eku_square.png';"
-      alt="EKU-EKU"
-      class="splash-logo"
-    />
+    <img src="./eku-eku_square.svg" onerror="this.onerror=null;this.src='./eku-eku_square.png';" alt="EKU-EKU" class="splash-logo" />
     <div class="splash-loader"><div class="splash-loader-bar"></div></div>
   </div>
 
-  <!-- =========================================================
-       1. START INTRO SCREEN (Shown before guest exploration)
-  ========================================================= -->
+  <!-- Start Intro Screen -->
   <div id="introOverlay" class="full-overlay">
     <div class="overlay-inner">
       <div style="display:flex;align-items:center;justify-content:space-between;">
-        <img
-          src="./eku-eku_wide.svg"
-          onerror="this.onerror=null;this.src='./eku-eku_wide.png';"
-          alt="EKU-EKU"
-          style="height:34px;border-radius:999px;"
-        />
-        <span class="island-switcher-btn" style="cursor:default;">Maldives Community</span>
+        <img src="./eku-eku_wide.svg" onerror="this.onerror=null;this.src='./eku-eku_wide.png';" alt="EKU-EKU" style="height:40px;border-radius:999px;" />
+        <span class="island-switcher-btn" style="cursor:default;">Maldives</span>
       </div>
-
-      <h1 style="font-size:28px;font-weight:800;margin:22px 0 8px;line-height:1.2;">
-        Island life, organized together.
-      </h1>
+      <h1 style="font-size:28px;font-weight:800;margin:22px 0 8px;line-height:1.2;">Island life, organized together.</h1>
       <p style="font-size:15px;color:var(--text-body);margin:0;line-height:1.5;">
         Your island circles, family groups, weddings, trips, and local board in one calm space.
       </p>
-
       <div class="intro-hero-card">
         <div class="intro-feature">
           <div class="intro-icon-box">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
           </div>
           <div>
-            <div style="font-weight:700;font-size:14.5px;">Unified Circles & Split Bills</div>
-            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Keep community matches, friends, and family sides separate and clutter-free.</div>
+            <div style="font-weight:700;font-size:14.5px;">Unified Circles & Group Workspaces</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Each family group and friend circle has its own shopping list, medical log, split bills, and events.</div>
           </div>
         </div>
         <div class="intro-feature">
           <div class="intro-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           </div>
           <div>
-            <div style="font-weight:700;font-size:14.5px;">Events, Weddings & Trip Planner</div>
-            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Send wedding invites with wish lists and track flight legs, packing & trip budgets.</div>
-          </div>
-        </div>
-        <div class="intro-feature">
-          <div class="intro-icon-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
-          </div>
-          <div>
-            <div style="font-weight:700;font-size:14.5px;">Island Notice Board & Games</div>
-            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Local alerts, rentals, and multiplayer scoreboards for island nights.</div>
+            <div style="font-weight:700;font-size:14.5px;">Discover Atolls & Islands</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Browse nearby islands and atolls, bookmark favourites, and plan trips with calendar date pickers.</div>
           </div>
         </div>
       </div>
-
-      <button class="btn-primary" style="width:100%;padding:14px;margin-bottom:10px;" onclick="openAuthOverlay(false)">
-        Get Started — Create Account
-      </button>
-      <button class="btn-glass" style="width:100%;padding:14px;" onclick="startGuestExploration()">
-        Explore as Guest First
-      </button>
+      <button class="btn-primary" style="width:100%;padding:14px;margin-bottom:10px;" onclick="openAuthOverlay(false)">Get Started — Create Account</button>
+      <button class="btn-glass" style="width:100%;padding:14px;" onclick="startGuestExploration()">Explore as Guest First</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       2. LOGIN / REGISTRATION GATE OVERLAY
-  ========================================================= -->
+  <!-- Auth / Registration Gate Overlay -->
   <div id="authOverlay" class="full-overlay">
     <div class="overlay-inner">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;">
-        <img
-          src="./eku-eku_wide.svg"
-          onerror="this.onerror=null;this.src='./eku-eku_wide.png';"
-          alt="EKU-EKU"
-          style="height:32px;border-radius:999px;"
-        />
+        <img src="./eku-eku_wide.svg" onerror="this.onerror=null;this.src='./eku-eku_wide.png';" alt="EKU-EKU" style="height:38px;border-radius:999px;" />
         <button id="authCloseBtn" class="close-btn-lg" onclick="closeAuthOverlay()" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-
       <div class="intro-hero-card" style="margin-top:0;">
         <div id="authGateNotice" style="display:none;padding:10px 12px;border-radius:12px;background:rgba(245,158,11,0.14);border:1px solid rgba(245,158,11,0.38);color:#FCD34D;font-size:13px;font-weight:600;margin-bottom:14px;">
           You've been exploring as a guest. Create a free account to continue saving and joining island plans.
         </div>
-
         <h2 style="font-size:22px;font-weight:800;margin:0 0 6px;">Join EKU-EKU</h2>
-        <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 18px;">
-          Quick sign-in to connect with your island and circles.
-        </p>
-
+        <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 18px;">Quick sign-in to connect with your island and circles.</p>
         <div class="field-group">
           <label class="field-label">Mobile Number (+960) or Email</label>
           <input id="authContactInput" class="glass-input" type="text" placeholder="+960 7XX XXXX or name@email.com" />
         </div>
-        <button class="btn-primary" style="width:100%;margin-bottom:12px;" onclick="handleSignInSuccess('OTP / Email')">
-          Continue with One-Time Code
-        </button>
-
-        <div style="text-align:center;font-size:12px;color:var(--text-dim);margin:10px 0;">or continue with</div>
-
+        <button class="btn-primary" style="width:100%;margin-bottom:12px;" onclick="handleSignInSuccess('OTP / Email')">Continue with One-Time Code</button>
         <div style="display:flex;flex-direction:column;gap:9px;">
           <button class="btn-glass" style="width:100%;" onclick="handleSignInSuccess('Apple')">Continue with Apple</button>
           <button class="btn-glass" style="width:100%;" onclick="handleSignInSuccess('Google')">Continue with Google</button>
@@ -1401,9 +1417,7 @@
     </div>
   </div>
 
-  <!-- =========================================================
-       3. POST-SIGN-IN PROFILE SETUP PAGE
-  ========================================================= -->
+  <!-- Post-Sign-In Profile Setup Overlay -->
   <div id="profileSetupOverlay" class="full-overlay">
     <div class="overlay-inner">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -1412,11 +1426,8 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-
       <h1 style="font-size:24px;font-weight:800;margin:0 0 6px;">Complete Your Island Profile</h1>
-      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 18px;">
-        Add your basic and island details so circles, invites, and split bills match your home island.
-      </p>
+      <p style="font-size:13.5px;color:var(--text-muted);margin:0 0 18px;">Set your basic and island details.</p>
 
       <div class="field-group">
         <label class="field-label">Full Name / Display Name</label>
@@ -1429,8 +1440,11 @@
           <input id="profPhoneInput" class="glass-input" type="tel" placeholder="+960 7XX XXXX" />
         </div>
         <div class="field-group" style="margin-bottom:0;">
-          <label class="field-label">Birthday</label>
-          <input id="profBirthdayInput" class="glass-input" type="date" />
+          <label class="field-label">Birthday (Tap to Pick)</label>
+          <button type="button" class="picker-trigger" onclick="openCalendarPicker('single', 'profBirthday')">
+            <span id="profBirthdayDisplay">Select Date</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
         </div>
       </div>
 
@@ -1454,9 +1468,9 @@
             <option value="Felidhoo">Felidhoo</option>
             <option value="Thinadhoo">Thinadhoo</option>
             <option value="Fulidhoo">Fulidhoo</option>
-            <option value="Rakeedhoo">Rakeedhoo</option>
+            <option value="Maafushi">Maafushi</option>
+            <option value="Eydhafushi">Eydhafushi</option>
             <option value="Malé">Malé</option>
-            <option value="Hulhumalé">Hulhumalé</option>
           </select>
         </div>
       </div>
@@ -1466,17 +1480,13 @@
         <input id="profHouseInput" class="glass-input" type="text" placeholder="e.g., Coral Villa • East Ward" />
       </div>
 
-      <button class="btn-primary" style="width:100%;padding:14px;margin-top:6px;" onclick="saveUserProfile()">
-        Save Profile & Continue
-      </button>
+      <button class="btn-primary" style="width:100%;padding:14px;margin-top:6px;" onclick="saveUserProfile()">Save Profile & Continue</button>
     </div>
   </div>
 
-  <!-- =========================================================
-       MAIN APP SHELL
-  ========================================================= -->
+  <!-- Main App Shell -->
   <div class="app-shell">
-    <!-- Top Header -->
+    <!-- Top Header with Bigger EKU-EKU Logo + Discover / Island / Favourites Dropdown -->
     <header class="app-header">
       <div class="brand-group">
         <img
@@ -1485,8 +1495,8 @@
           alt="EKU-EKU"
           class="brand-logo-wide"
         />
-        <button class="island-switcher-btn" onclick="openIslandModal()" title="Switch Island">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.1"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        <button class="island-switcher-btn" onclick="openDiscoverModal()" title="Discover Atolls, Islands & Favourites">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.1"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           <span id="headerIslandLabel">Keyodhoo</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
@@ -1494,29 +1504,23 @@
 
       <div class="header-actions">
         <button class="icon-btn" onclick="showToast('All island alerts up to date')" aria-label="Notifications">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-          </svg>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
           <span class="notif-dot"></span>
         </button>
-        <button class="icon-btn" onclick="openSettingsHub()" aria-label="Settings & Account" title="Settings & Profile">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
+        <button class="icon-btn" onclick="openSettingsHub()" aria-label="Settings & Profile">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
 
-    <!-- Main Viewport (5 Screens) -->
+    <!-- Main Viewport -->
     <main id="viewport" class="viewport">
       <!-- SCREEN 0: HOME -->
       <section id="screen-home" class="screen active" data-index="0">
         <div class="section-head">
           <div>
             <h1 id="homeTitle" class="section-title">Today on Keyodhoo</h1>
-            <p class="section-sub">Island pulse, active circles & upcoming plans</p>
+            <p id="homeSub" class="section-sub">Island pulse, active circles & upcoming plans</p>
           </div>
         </div>
 
@@ -1546,19 +1550,21 @@
         <div id="homeFeed" class="card-list"></div>
       </section>
 
-      <!-- SCREEN 1: CIRCLES (Unified: Community, Friends, Family Groups) -->
+      <!-- SCREEN 1: UNIFIED CIRCLES (Community | Friends | Family Groups + Group Workspaces) -->
       <section id="screen-circles" class="screen" data-index="1">
-        <div class="section-head">
-          <div>
-            <h1 class="section-title">Circles</h1>
-            <p class="section-sub">Community, friends & family groups</p>
+        <div id="circlesTopBar">
+          <div class="section-head">
+            <div>
+              <h1 class="section-title">Circles</h1>
+              <p class="section-sub">Community, friends & family workspaces</p>
+            </div>
           </div>
-        </div>
 
-        <div class="segmented-bar">
-          <button class="seg-btn active" data-cseg="community" onclick="setCircleSegment('community')">Community</button>
-          <button class="seg-btn" data-cseg="friends" onclick="setCircleSegment('friends')">Friends</button>
-          <button class="seg-btn" data-cseg="family" onclick="setCircleSegment('family')">Family Groups</button>
+          <div class="segmented-bar">
+            <button class="seg-btn active" data-cseg="community" onclick="setCircleSegment('community')">Community</button>
+            <button class="seg-btn" data-cseg="friends" onclick="setCircleSegment('friends')">Friends</button>
+            <button class="seg-btn" data-cseg="family" onclick="setCircleSegment('family')">Family Groups</button>
+          </div>
         </div>
 
         <div id="circlesBody"></div>
@@ -1569,7 +1575,7 @@
         <div class="section-head">
           <div>
             <h1 class="section-title">Events & Trips</h1>
-            <p class="section-sub">Celebrations, weddings, live nights & travel</p>
+            <p class="section-sub">Public & private events, weddings & travel</p>
           </div>
         </div>
 
@@ -1605,7 +1611,7 @@
       </section>
     </main>
 
-    <!-- Floating Action Button & Line-Art Vector Quick Action Menu -->
+    <!-- Context-Aware Floating Action Button -->
     <div id="fabBackdrop" class="fab-backdrop" onclick="toggleFab(false)"></div>
     <div class="fab-wrap">
       <div id="fabMenu" class="fab-menu">
@@ -1634,17 +1640,23 @@
           </span>
           <span>New Split Bill</span>
         </button>
+        <button class="fab-item" onclick="openGroupServiceModal('shopping')">
+          <span class="fab-item-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </span>
+          <span>Add Shopping Item</span>
+        </button>
+        <button class="fab-item" onclick="openGroupServiceModal('health')">
+          <span class="fab-item-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+          <span>Add Medical / Care</span>
+        </button>
         <button class="fab-item" onclick="openItemModal('board')">
           <span class="fab-item-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
           </span>
           <span>Pin Notice Card</span>
-        </button>
-        <button class="fab-item" onclick="toggleFab(false); openFamilyGroupModal();">
-          <span class="fab-item-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </span>
-          <span>New Family Group</span>
         </button>
       </div>
       <button id="fabBtn" class="fab-btn" onclick="toggleFab()" aria-label="Quick Actions">
@@ -1655,47 +1667,83 @@
     <!-- Bottom 5-Tab Navigation -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-nav="0" onclick="switchPage(0)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </button>
       <button class="nav-btn" data-nav="1" onclick="switchPage(1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
         <span>Circles</span>
       </button>
       <button class="nav-btn" data-nav="2" onclick="switchPage(2)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Events & Trips</span>
       </button>
       <button class="nav-btn" data-nav="3" onclick="switchPage(3)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>Board</span>
       </button>
       <button class="nav-btn" data-nav="4" onclick="switchPage(4)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
         <span>Games</span>
       </button>
     </nav>
   </div>
 
   <!-- =========================================================
-       MODALS & SHEETS (All with 44x44px Large Close Buttons)
+       DISCOVER COMMUNITY, ATOLLS, ISLANDS & FAVOURITES MODAL
   ========================================================= -->
-
-  <!-- Island Switcher Modal -->
-  <div id="islandModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('islandModal')">
+  <div id="discoverModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('discoverModal')">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 class="sheet-title">Select Island / Location</h2>
-        <button class="close-btn-lg" onclick="closeModal('islandModal')" aria-label="Close">
+        <h2 class="sheet-title">Discover Community</h2>
+        <button class="close-btn-lg" onclick="closeModal('discoverModal')" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <p class="card-meta">Choose which island feed and circles you want to view.</p>
-      <div id="islandOptionsList" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <div class="segmented-bar">
+        <button class="seg-btn active" data-dseg="islands" onclick="setDiscoverTab('islands')">Islands & Atolls</button>
+        <button class="seg-btn" data-dseg="favs" onclick="setDiscoverTab('favs')">Favourites</button>
+        <button class="seg-btn" data-dseg="explore" onclick="setDiscoverTab('explore')">Explore All</button>
+      </div>
+
+      <div id="discoverBody"></div>
     </div>
   </div>
 
-  <!-- Gear Settings & Profile Hub Modal -->
+  <!-- =========================================================
+       POPUP CALENDAR PICKER (Single Date or Date Range)
+  ========================================================= -->
+  <div id="calendarModal" class="modal-backdrop" style="z-index:130;" onclick="if(event.target===this) closeModal('calendarModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="calModalTitle" class="sheet-title">Select Date</h2>
+        <button class="close-btn-lg" onclick="closeModal('calendarModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="cal-header">
+        <button type="button" class="icon-btn" onclick="shiftCalendarMonth(-1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <span id="calMonthLabel" style="font-weight:800;font-size:16px;">December 2026</span>
+        <button type="button" class="icon-btn" onclick="shiftCalendarMonth(1)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+      </div>
+      <div class="cal-weekdays">
+        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+      </div>
+      <div id="calDaysGrid" class="cal-days"></div>
+      <div style="margin-top:16px;display:flex;gap:8px;">
+        <button type="button" class="btn-primary" style="width:100%;" onclick="confirmCalendarSelection()">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       SETTINGS & PROFILE HUB MODAL
+  ========================================================= -->
   <div id="settingsModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('settingsModal')">
     <div class="sheet">
       <div class="sheet-head">
@@ -1725,7 +1773,7 @@
           </div>
           <div>
             <div style="font-weight:700;font-size:15px;">Account & Sign-In</div>
-            <div id="settingsAccountSub" style="font-size:12.5px;color:var(--text-muted);">Guest Mode • Tap to Register / Sign In</div>
+            <div id="settingsAccountSub" style="font-size:12.5px;color:var(--text-muted);">Guest Mode • Tap to Register</div>
           </div>
         </div>
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
@@ -1754,15 +1802,17 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
           </div>
           <div>
-            <div style="font-weight:700;font-size:15px;">App Settings & Reset Demo</div>
-            <div style="font-size:12.5px;color:var(--text-muted);">Restore default island sample data</div>
+            <div style="font-weight:700;font-size:15px;">Reset Demo Island Data</div>
+            <div style="font-size:12.5px;color:var(--text-muted);">Restore default starter items</div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- New Split Bill Modal (Under Circles: Family Groups vs Friends) -->
+  <!-- =========================================================
+       NEW SPLIT BILL MODAL
+  ========================================================= -->
   <div id="splitBillModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('splitBillModal')">
     <div class="sheet">
       <div class="sheet-head">
@@ -1799,7 +1849,13 @@
       <div class="field-row-2">
         <div class="field-group" style="margin-bottom:0;">
           <label class="field-label">Split People</label>
-          <input id="sbPeopleCount" class="glass-input" type="number" min="2" value="3" />
+          <select id="sbPeopleCount" class="glass-input">
+            <option value="2">2 People</option>
+            <option value="3" selected>3 People</option>
+            <option value="4">4 People</option>
+            <option value="5">5 People</option>
+            <option value="6">6 People</option>
+          </select>
         </div>
         <div class="field-group" style="margin-bottom:0;">
           <label id="sbAmountLabel" class="field-label">Total Amount</label>
@@ -1811,7 +1867,74 @@
     </div>
   </div>
 
-  <!-- Plan Trip & Trip Budget Modal -->
+  <!-- =========================================================
+       GROUP SERVICE MODAL (Shopping Item or Medical / Care)
+  ========================================================= -->
+  <div id="groupServiceModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('groupServiceModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="gsModalTitle" class="sheet-title">Add Shopping Item</h2>
+        <button class="close-btn-lg" onclick="closeModal('groupServiceModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Group (Family or Friends)</label>
+        <select id="gsGroupSelect" class="glass-input"></select>
+      </div>
+
+      <div class="field-group">
+        <label id="gsTitleLabel" class="field-label">Item Name</label>
+        <input id="gsTitleInput" class="glass-input" type="text" placeholder="e.g., Yellowfin Tuna & Coconut Milk" />
+      </div>
+
+      <div id="gsShoppingRow" class="field-row-2">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Priority</label>
+          <select id="gsPrioritySelect" class="glass-input">
+            <option value="High">High Priority</option>
+            <option value="Normal" selected>Normal</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Assign Member</label>
+          <select id="gsAssigneeSelect" class="glass-input"></select>
+        </div>
+      </div>
+
+      <div id="gsMedicalRow" style="display:none;">
+        <div class="field-row-2">
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label">Type</label>
+            <select id="gsMedTypeSelect" class="glass-input">
+              <option value="Medication">Medication</option>
+              <option value="Appointment">Appointment</option>
+              <option value="Checkup">Checkup</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <label class="field-label">Date (Calendar)</label>
+            <button type="button" class="picker-trigger" onclick="openCalendarPicker('single', 'gsMedDate')">
+              <span id="gsMedDateDisplay">Daily / Today</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Time Slot (Tap to Select)</label>
+          <div class="chip-select-row" id="gsTimeChips"></div>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;" onclick="saveGroupServiceForm()">Save</button>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PLAN TRIP & DATE RANGE CALENDAR MODAL
+  ========================================================= -->
   <div id="tripModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('tripModal')">
     <div class="sheet">
       <div class="sheet-head">
@@ -1826,8 +1949,11 @@
       </div>
       <div class="field-row-2">
         <div class="field-group" style="margin-bottom:0;">
-          <label class="field-label">Dates</label>
-          <input id="tripDatesInput" class="glass-input" type="text" placeholder="Dec 23 - Jan 06" />
+          <label class="field-label">Date Range (Calendar)</label>
+          <button type="button" class="picker-trigger" onclick="openCalendarPicker('range', 'tripRange')">
+            <span id="tripRangeDisplay">Pick Start & End</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
         </div>
         <div class="field-group" style="margin-bottom:0;">
           <label class="field-label">Trip Budget</label>
@@ -1842,24 +1968,13 @@
     </div>
   </div>
 
-  <!-- Wedding Hub Modal (Invites, RSVP, Couple's Wish List) -->
-  <div id="weddingModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('weddingModal')">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h2 id="weddingHubTitle" class="sheet-title">Wedding Hub</h2>
-        <button class="close-btn-lg" onclick="closeModal('weddingModal')" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-      <div id="weddingHubBody"></div>
-    </div>
-  </div>
-
-  <!-- Create / Edit Item Modal -->
+  <!-- =========================================================
+       CREATE / EDIT CIRCLE, EVENT OR BOARD ITEM (With Calendar & Quick Chips)
+  ========================================================= -->
   <div id="itemModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('itemModal')">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 id="itemModalTitle" class="sheet-title">Add Item</h2>
+        <h2 id="itemModalTitle" class="sheet-title">Create New</h2>
         <button class="close-btn-lg" onclick="closeModal('itemModal')" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
@@ -1872,28 +1987,61 @@
         <label class="field-label">Title</label>
         <input id="itemTitleInput" class="glass-input" type="text" placeholder="Enter title" />
       </div>
+
+      <div id="itemEventScopeGroup" class="field-group" style="display:none;">
+        <label class="field-label">Visibility / Group</label>
+        <select id="itemEventScopeSelect" class="glass-input"></select>
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Date (Calendar)</label>
+          <button type="button" class="picker-trigger" onclick="openCalendarPicker('single', 'itemDate')">
+            <span id="itemDateDisplay">Pick Date</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Island / Atoll</label>
+          <select id="itemIslandSelect" class="glass-input">
+            <option value="Keyodhoo">Keyodhoo</option>
+            <option value="Felidhoo">Felidhoo</option>
+            <option value="Thinadhoo">Thinadhoo</option>
+            <option value="Fulidhoo">Fulidhoo</option>
+            <option value="Maafushi">Maafushi</option>
+            <option value="Malé">Malé</option>
+          </select>
+        </div>
+      </div>
+
       <div class="field-group">
-        <label class="field-label">Details / Time / Location</label>
-        <input id="itemMetaInput" class="glass-input" type="text" placeholder="e.g., 4:30 PM • Island Sports Ground" />
+        <label class="field-label">Time (Tap a Slot)</label>
+        <div class="chip-select-row" id="itemTimeChips"></div>
       </div>
-      <div id="itemIslandGroup" class="field-group">
-        <label class="field-label">Island / Location</label>
-        <select id="itemIslandSelect" class="glass-input">
-          <option value="Keyodhoo">Keyodhoo</option>
-          <option value="Felidhoo">Felidhoo</option>
-          <option value="Thinadhoo">Thinadhoo</option>
-          <option value="Malé">Malé</option>
-        </select>
-      </div>
+
       <div id="amountFieldGroup" class="field-group" style="display:none;">
         <label class="field-label">Price / Amount</label>
         <input id="itemAmountInput" class="glass-input" type="number" step="0.01" placeholder="0.00" />
       </div>
+
       <button class="btn-primary" style="width:100%;" onclick="saveItemForm()">Save</button>
     </div>
   </div>
 
-  <!-- Add New Category Tab Modal -->
+  <!-- Wedding Hub Modal -->
+  <div id="weddingModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('weddingModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 id="weddingHubTitle" class="sheet-title">Wedding Hub</h2>
+        <button class="close-btn-lg" onclick="closeModal('weddingModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="weddingHubBody"></div>
+    </div>
+  </div>
+
+  <!-- Add Custom Tab Modal -->
   <div id="tabModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('tabModal')">
     <div class="sheet">
       <div class="sheet-head">
@@ -1947,7 +2095,7 @@
     </div>
   </div>
 
-  <!-- Toast with Undo -->
+  <!-- Toast -->
   <div id="toast" class="toast">
     <span id="toastText">Saved</span>
     <button id="toastUndo" class="undo-btn" style="display:none;" onclick="undoDelete()">Undo</button>
@@ -1955,14 +2103,14 @@
 
   <script>
     // =========================================================
-    // 0. SPLASH, START INTRO & TIMED GUEST REGISTRATION GATE
+    // 0. SPLASH, INTRO & TIMED REGISTRATION GATE
     // =========================================================
     setTimeout(() => {
       const s = document.getElementById("splashScreen");
       if (s) s.classList.add("hidden");
-    }, 1100);
+    }, 1050);
 
-    let userAccount = JSON.parse(localStorage.getItem("ekueku_account_v3")) || {
+    let userAccount = JSON.parse(localStorage.getItem("ekueku_account_v4")) || {
       registered: false,
       name: "Ibrahim Hassan",
       phone: "+960 777 1234",
@@ -1973,13 +2121,20 @@
       currency: "MVR"
     };
 
-    let selectedIsland = userAccount.island || "Keyodhoo";
+    let selectedLocationFilter = userAccount.island || "Keyodhoo";
+    let favoriteIslands = JSON.parse(localStorage.getItem("ekueku_fav_islands_v4")) || ["Keyodhoo", "Felidhoo"];
+    let discoverTab = "islands";
     let guestTimerHandle = null;
 
+    const ATOLL_DIRECTORY = [
+      { atoll: "Vaavu Atoll", islands: ["Keyodhoo", "Felidhoo", "Thinadhoo", "Fulidhoo", "Rakeedhoo"] },
+      { atoll: "Kaafu Atoll", islands: ["Maafushi", "Guraidhoo", "Thulusdhoo", "Malé"] },
+      { atoll: "Baa Atoll", islands: ["Eydhafushi", "Dharavandhoo", "Thulhaadhoo"] }
+    ];
+
     function checkOnboardingState() {
-      document.getElementById("headerIslandLabel").textContent = selectedIsland;
-      document.getElementById("homeTitle").textContent =
-        selectedIsland === "All Islands" ? "Today Across the Atoll" : `Today on ${selectedIsland}`;
+      document.getElementById("headerIslandLabel").textContent = selectedLocationFilter;
+      updateHomeLocationTitle();
       document.getElementById("currencySelect").value = userAccount.currency || "MVR";
       updateSettingsSummary();
 
@@ -1990,6 +2145,11 @@
       }
     }
 
+    function updateHomeLocationTitle() {
+      document.getElementById("homeTitle").textContent =
+        selectedLocationFilter === "All Atolls" ? "Today Across the Maldives" : `Today on ${selectedLocationFilter}`;
+    }
+
     function startGuestExploration() {
       sessionStorage.setItem("ekueku_intro_seen", "1");
       document.getElementById("introOverlay").classList.remove("open");
@@ -1997,14 +2157,11 @@
       armGuestRegistrationGate();
     }
 
-    // Pops up registration screen after exploring as a guest for ~2 minutes (120s)
     function armGuestRegistrationGate() {
       if (userAccount.registered) return;
       clearTimeout(guestTimerHandle);
       guestTimerHandle = setTimeout(() => {
-        if (!userAccount.registered) {
-          openAuthOverlay(true);
-        }
+        if (!userAccount.registered) openAuthOverlay(true);
       }, 120000);
     }
 
@@ -2031,7 +2188,7 @@
     function openProfileSetup() {
       document.getElementById("profNameInput").value = userAccount.name || "";
       document.getElementById("profPhoneInput").value = userAccount.phone || "";
-      document.getElementById("profBirthdayInput").value = userAccount.birthday || "";
+      document.getElementById("profBirthdayDisplay").textContent = userAccount.birthday || "Select Date";
       document.getElementById("profAtollSelect").value = userAccount.atoll || "Vaavu Atoll";
       document.getElementById("profIslandSelect").value = userAccount.island || "Keyodhoo";
       document.getElementById("profHouseInput").value = userAccount.house || "";
@@ -2045,25 +2202,17 @@
     function saveUserProfile() {
       const name = document.getElementById("profNameInput").value.trim() || "Ibrahim Hassan";
       const phone = document.getElementById("profPhoneInput").value.trim();
-      const birthday = document.getElementById("profBirthdayInput").value;
+      const birthday = document.getElementById("profBirthdayDisplay").textContent !== "Select Date"
+        ? document.getElementById("profBirthdayDisplay").textContent : "";
       const atoll = document.getElementById("profAtollSelect").value;
       const island = document.getElementById("profIslandSelect").value;
       const house = document.getElementById("profHouseInput").value.trim();
 
-      userAccount = {
-        ...userAccount,
-        registered: true,
-        name,
-        phone,
-        birthday,
-        atoll,
-        island,
-        house
-      };
-      localStorage.setItem("ekueku_account_v3", JSON.stringify(userAccount));
-      selectedIsland = island;
-      document.getElementById("headerIslandLabel").textContent = selectedIsland;
-      document.getElementById("homeTitle").textContent = `Today on ${selectedIsland}`;
+      userAccount = { ...userAccount, registered: true, name, phone, birthday, atoll, island, house };
+      localStorage.setItem("ekueku_account_v4", JSON.stringify(userAccount));
+      selectedLocationFilter = island;
+      document.getElementById("headerIslandLabel").textContent = selectedLocationFilter;
+      updateHomeLocationTitle();
       updateSettingsSummary();
       closeProfileSetup();
       renderAll();
@@ -2079,7 +2228,7 @@
 
     function changeCurrency(curr) {
       userAccount.currency = curr;
-      localStorage.setItem("ekueku_account_v3", JSON.stringify(userAccount));
+      localStorage.setItem("ekueku_account_v4", JSON.stringify(userAccount));
       renderAll();
       showToast(`Currency set to ${curr}`);
     }
@@ -2093,7 +2242,103 @@
     }
 
     // =========================================================
-    // 1. SUPABASE & STATE
+    // 1. INTERACTIVE POPUP CALENDAR (Single Date & Date Range)
+    // =========================================================
+    let calMode = "single"; // "single" | "range"
+    let calTargetKey = "";
+    let calViewYear = 2026;
+    let calViewMonth = 11; // 0-indexed (11 = December)
+    let calSelectedStart = null;
+    let calSelectedEnd = null;
+
+    const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    const SHORT_MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+    function openCalendarPicker(mode, targetKey) {
+      calMode = mode;
+      calTargetKey = targetKey;
+      calSelectedStart = null;
+      calSelectedEnd = null;
+      document.getElementById("calModalTitle").textContent = mode === "range" ? "Select Start & End Dates" : "Select Date";
+      renderCalendarGrid();
+      document.getElementById("calendarModal").classList.add("open");
+    }
+
+    function shiftCalendarMonth(delta) {
+      calViewMonth += delta;
+      if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+      if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+      renderCalendarGrid();
+    }
+
+    function renderCalendarGrid() {
+      document.getElementById("calMonthLabel").textContent = `${MONTH_NAMES[calViewMonth]} ${calViewYear}`;
+      const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+      const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+
+      let cells = "";
+      for (let i = 0; i < firstDay; i++) {
+        cells += `<div class="cal-day empty"></div>`;
+      }
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ts = new Date(calViewYear, calViewMonth, d).getTime();
+        let cls = "cal-day";
+        if (calSelectedStart && ts === calSelectedStart) cls += " selected range-start";
+        if (calSelectedEnd && ts === calSelectedEnd) cls += " selected range-end";
+        if (calSelectedStart && calSelectedEnd && ts > calSelectedStart && ts < calSelectedEnd) cls += " in-range";
+        cells += `<button type="button" class="${cls}" onclick="pickCalendarDay(${ts})">${d}</button>`;
+      }
+      document.getElementById("calDaysGrid").innerHTML = cells;
+    }
+
+    function pickCalendarDay(ts) {
+      if (calMode === "single") {
+        calSelectedStart = ts;
+        calSelectedEnd = null;
+      } else {
+        if (!calSelectedStart || (calSelectedStart && calSelectedEnd)) {
+          calSelectedStart = ts;
+          calSelectedEnd = null;
+        } else if (ts < calSelectedStart) {
+          calSelectedEnd = calSelectedStart;
+          calSelectedStart = ts;
+        } else {
+          calSelectedEnd = ts;
+        }
+      }
+      renderCalendarGrid();
+    }
+
+    function formatTs(ts) {
+      const dt = new Date(ts);
+      return `${SHORT_MONTHS[dt.getMonth()]} ${dt.getDate()}, ${dt.getFullYear()}`;
+    }
+
+    function formatTsShort(ts) {
+      const dt = new Date(ts);
+      return `${SHORT_MONTHS[dt.getMonth()]} ${dt.getDate()}`;
+    }
+
+    function confirmCalendarSelection() {
+      if (calSelectedStart) {
+        if (calTargetKey === "profBirthday") {
+          document.getElementById("profBirthdayDisplay").textContent = formatTs(calSelectedStart);
+        } else if (calTargetKey === "itemDate") {
+          document.getElementById("itemDateDisplay").textContent = formatTs(calSelectedStart);
+        } else if (calTargetKey === "gsMedDate") {
+          document.getElementById("gsMedDateDisplay").textContent = formatTs(calSelectedStart);
+        } else if (calTargetKey === "tripRange") {
+          const label = calSelectedEnd
+            ? `${formatTsShort(calSelectedStart)} – ${formatTsShort(calSelectedEnd)}`
+            : formatTs(calSelectedStart);
+          document.getElementById("tripRangeDisplay").textContent = label;
+        }
+      }
+      closeModal("calendarModal");
+    }
+
+    // =========================================================
+    // 2. SUPABASE & CORE DATA
     // =========================================================
     const SUPABASE_URL = "https://obojzjxvovqgkwutxyps.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_HHAp9AMaoJfZ-DWlrSl-pw_hp2QNbVj";
@@ -2101,13 +2346,19 @@
 
     let currentPage = 0;
     let circleSegment = "community"; // community | friends | family
+    let selectedWorkspaceGroup = null; // { type: 'Family Groups' | 'Friends', name: string }
+    let workspaceTab = "shopping"; // shopping | medical | bills | events
+
     let eventSegment = "events"; // events | trips
+    let eventGroupFilter = "all"; // 'all' | 'Public' | '<Group Name>'
     let circleFilter = "all";
     let eventFilter = "all";
     let boardFilter = "all";
     let splitBillCircleType = "Family Groups";
     let activeWeddingId = null;
-    let activeTripId = null;
+
+    let selectedItemTime = "4:30 PM";
+    let selectedMedTime = "8:00 AM";
 
     const defaultTabs = {
       circles: [
@@ -2134,9 +2385,9 @@
       ]
     };
 
-    let tabs = JSON.parse(localStorage.getItem("ekueku_tabs_v3")) || defaultTabs;
+    let tabs = JSON.parse(localStorage.getItem("ekueku_tabs_v4")) || defaultTabs;
 
-    let familyGroups = JSON.parse(localStorage.getItem("ekueku_fg_v3")) || [
+    let familyGroups = JSON.parse(localStorage.getItem("ekueku_fg_v4")) || [
       { id: "fg-1", name: "Immediate Family", members: ["Ibrahim", "Sarah", "Zayan"] },
       { id: "fg-2", name: "Spouse's Family", members: ["Sarah", "Mariyam", "Hassan"] },
       { id: "fg-3", name: "Dad's Side", members: ["Ahmed", "Fathimath", "Nizam"] },
@@ -2156,8 +2407,7 @@
     let tabTargetSection = "events";
     let toastTimer = null;
 
-    // Games State
-    let scorePlayers = JSON.parse(localStorage.getItem("ekueku_scores_v3")) || [
+    let scorePlayers = JSON.parse(localStorage.getItem("ekueku_scores_v4")) || [
       { name: "Ibrahim", score: 14 },
       { name: "Tariq", score: 11 },
       { name: "Sarah", score: 16 }
@@ -2171,70 +2421,79 @@
         section: "circles",
         category: "Sports",
         title: "Friday 7-a-Side Futsal Match",
-        meta: "4:30 PM • Island Sports Ground",
+        meta: "Dec 18, 2026 • 4:30 PM • Island Sports Ground",
         amount: null,
         completed: false,
-        payload: { island: "Keyodhoo", fav: true, joinedCount: 8, maxCount: 14, userJoined: false }
+        payload: { island: "Keyodhoo", atoll: "Vaavu Atoll", fav: true, joinedCount: 8, maxCount: 14, userJoined: false }
       },
       {
         section: "circles",
         category: "Outings",
         title: "Sandbank Picnic & Reef Fishing",
-        meta: "Tomorrow, 7:30 AM • Leaves Main Jetty 2",
+        meta: "Dec 19, 2026 • 7:30 AM • Main Jetty 2",
         amount: null,
         completed: false,
-        payload: { island: "Keyodhoo", fav: false, goingCount: 14, userJoined: false }
+        payload: { island: "Keyodhoo", atoll: "Vaavu Atoll", fav: false, goingCount: 14, userJoined: false }
       },
       {
         section: "circles",
         category: "Outings",
         title: "Felidhoo Lagoon Night Fishing",
-        meta: "Saturday, 8:00 PM • Felidhoo Harbour",
+        meta: "Dec 20, 2026 • 8:00 PM • Felidhoo Harbour",
         amount: null,
         completed: false,
-        payload: { island: "Felidhoo", fav: false, goingCount: 9, userJoined: false }
+        payload: { island: "Felidhoo", atoll: "Vaavu Atoll", fav: false, goingCount: 9, userJoined: false }
+      },
+      {
+        section: "circles",
+        category: "Sports",
+        title: "Maafushi Sunset Beach Volleyball",
+        meta: "Dec 21, 2026 • 5:00 PM • Maafushi North Beach",
+        amount: null,
+        completed: false,
+        payload: { island: "Maafushi", atoll: "Kaafu Atoll", fav: false, joinedCount: 10, maxCount: 12, userJoined: false }
       },
       {
         section: "events",
         category: "Weddings",
         title: "Amira & Tariq's Island Wedding",
-        meta: "Tomorrow, 4:30 PM • Sunset Point • Ferry at 4:00 PM",
+        meta: "Dec 18, 2026 • 4:30 PM • Sunset Point",
         amount: null,
         completed: false,
         payload: {
           island: "Keyodhoo",
+          scope: "Public",
           goingCount: 72,
           userJoined: false,
           wishlist: [
             { item: "Espresso Coffee Machine", price: 3200, claimedBy: "" },
-            { item: "King Bamboo Bed Sheet Set", price: 1200, claimedBy: "Sarah" },
-            { item: "Stainless Steel BBQ Set", price: 1650, claimedBy: "" }
+            { item: "King Bamboo Bed Sheet Set", price: 1200, claimedBy: "Sarah" }
           ]
         }
       },
       {
         section: "events",
-        category: "Live Performances",
-        title: "Acoustic Boduberu & Harbour Night",
-        meta: "Friday, 9:00 PM • East Harbour Stage",
+        category: "Birthdays",
+        title: "Zayan's 6th Family Birthday Dinner",
+        meta: "Dec 20, 2026 • 7:30 PM • Coral Villa",
         amount: null,
         completed: false,
-        payload: { island: "Keyodhoo", goingCount: 41, userJoined: false }
+        payload: { island: "Keyodhoo", scope: "Immediate Family", goingCount: 12, userJoined: true }
       },
       {
         section: "events",
-        category: "Birthdays",
-        title: "Zayan's 6th Beach Birthday Party",
-        meta: "Sunday, 4:00 PM • South Palm Park",
+        category: "Live Performances",
+        title: "Acoustic Boduberu & Harbour Night",
+        meta: "Dec 19, 2026 • 9:00 PM • East Harbour Stage",
         amount: null,
         completed: false,
-        payload: { island: "Keyodhoo", goingCount: 24, userJoined: true }
+        payload: { island: "Keyodhoo", scope: "Public", goingCount: 41, userJoined: false }
       },
       {
         section: "events",
         category: "Trips",
         title: "Trip to Kuala Lumpur & Bali",
-        meta: "Dec 23 – Jan 06 • 14 Days • 3 Cities",
+        meta: "Dec 23 – Jan 06 • 14 Days",
         amount: 2500,
         completed: false,
         payload: {
@@ -2243,10 +2502,73 @@
           booked: "3/8",
           packed: "12/30",
           legs: [
-            { route: "Malé (MLE) → Kuala Lumpur (KUL)", detail: "Wed, Dec 23 • 10:45 – 18:25 • Ref: HGKSJQ" },
-            { route: "KL City Suites (3 Nights)", detail: "Check-in Dec 23 • Airport transfer booked" }
+            { route: "Malé (MLE) → Kuala Lumpur (KUL)", detail: "Dec 23 • 10:45 – 18:25 • Ref: HGKSJQ" },
+            { route: "KL City Suites (3 Nights)", detail: "Dec 23 – Dec 26 • Airport transfer booked" }
           ]
         }
+      },
+      {
+        section: "shopping",
+        category: "Groceries",
+        title: "Yellowfin Tuna & Coconut Milk",
+        meta: "Immediate Family",
+        amount: null,
+        completed: false,
+        payload: { groupName: "Immediate Family", priority: "High", assignee: "Ibrahim", sortOrder: 1 }
+      },
+      {
+        section: "shopping",
+        category: "Groceries",
+        title: "Roshi Flour, Onions & Chilli",
+        meta: "Immediate Family",
+        amount: null,
+        completed: false,
+        payload: { groupName: "Immediate Family", priority: "Normal", assignee: "Sarah", sortOrder: 2 }
+      },
+      {
+        section: "shopping",
+        category: "Outing Gear",
+        title: "Reef Fishing Bait, Ice & Snacks",
+        meta: "Weekend Divers",
+        amount: null,
+        completed: false,
+        payload: { groupName: "Weekend Divers", priority: "High", assignee: "Tariq", sortOrder: 1 }
+      },
+      {
+        section: "health",
+        category: "Medication",
+        title: "Amina — Morning Blood Pressure Med",
+        meta: "Daily • 8:00 AM",
+        amount: null,
+        completed: true,
+        payload: { groupName: "Mom's Side" }
+      },
+      {
+        section: "health",
+        category: "Appointment",
+        title: "Zayan — Pediatric Dental Checkup",
+        meta: "Dec 22, 2026 • 10:00 AM",
+        amount: null,
+        completed: false,
+        payload: { groupName: "Immediate Family" }
+      },
+      {
+        section: "expenses",
+        category: "Split Bill",
+        title: "Monthly House Rent & STELCO Power",
+        meta: "Immediate Family • Split 3 ways",
+        amount: 14500,
+        completed: false,
+        payload: { circleType: "Family Groups", circleName: "Immediate Family", splitCount: 3 }
+      },
+      {
+        section: "expenses",
+        category: "Split Bill",
+        title: "Boat Fuel & Harbour Coffee",
+        meta: "Weekend Divers • Split 4 ways",
+        amount: 1600,
+        completed: false,
+        payload: { circleType: "Friends", circleName: "Weekend Divers", splitCount: 4 }
       },
       {
         section: "board",
@@ -2265,50 +2587,17 @@
         amount: 12500,
         completed: false,
         payload: { island: "Keyodhoo" }
-      },
-      {
-        section: "board",
-        category: "For Sale",
-        title: "Yamaha 15hp Outboard Motor",
-        meta: "Serviced last month • West Village",
-        amount: 11800,
-        completed: false,
-        payload: { island: "Keyodhoo" }
-      },
-      {
-        section: "expenses",
-        category: "Split Bill",
-        title: "Monthly House Rent & STELCO Power",
-        meta: "Family Groups • Immediate Family • Split 3 ways",
-        amount: 14500,
-        completed: false,
-        payload: { circleType: "Family Groups", circleName: "Immediate Family", splitCount: 3 }
-      },
-      {
-        section: "expenses",
-        category: "Split Bill",
-        title: "Harbour Cafe Boat Fuel & Snacks",
-        meta: "Friends • Weekend Divers • Split 4 ways",
-        amount: 1600,
-        completed: false,
-        payload: { circleType: "Friends", circleName: "Weekend Divers", splitCount: 4 }
       }
     ];
 
-    // =========================================================
-    // 2. SUPABASE DATA SYNC
-    // =========================================================
     async function initData() {
-      const cached = localStorage.getItem("ekueku_items_cache_v3");
+      const cached = localStorage.getItem("ekueku_items_cache_v4");
       if (cached) {
         items = JSON.parse(cached);
         renderAll();
       }
       try {
-        const { data, error } = await sb
-          .from("atoll_items")
-          .select("*")
-          .order("created_at", { ascending: false });
+        const { data, error } = await sb.from("atoll_items").select("*").order("created_at", { ascending: false });
         if (error) throw error;
         if (!data || data.length === 0) {
           const { data: seeded } = await sb.from("atoll_items").insert(STARTER_ITEMS).select();
@@ -2316,7 +2605,7 @@
         } else {
           items = data;
         }
-        localStorage.setItem("ekueku_items_cache_v3", JSON.stringify(items));
+        localStorage.setItem("ekueku_items_cache_v4", JSON.stringify(items));
         renderAll();
       } catch (err) {
         if (!items.length) {
@@ -2327,7 +2616,7 @@
     }
 
     function persistCache() {
-      localStorage.setItem("ekueku_items_cache_v3", JSON.stringify(items));
+      localStorage.setItem("ekueku_items_cache_v4", JSON.stringify(items));
     }
 
     async function createItemInDB(newItem) {
@@ -2350,9 +2639,7 @@
       persistCache();
       renderAll();
       if (!String(id).startsWith("temp-") && !String(id).startsWith("local-")) {
-        try {
-          await sb.from("atoll_items").update(patch).eq("id", id);
-        } catch (e) {}
+        try { await sb.from("atoll_items").update(patch).eq("id", id); } catch (e) {}
       }
     }
 
@@ -2365,9 +2652,7 @@
       renderAll();
       showToast("Removed item", true);
       if (!String(id).startsWith("temp-") && !String(id).startsWith("local-")) {
-        try {
-          await sb.from("atoll_items").delete().eq("id", id);
-        } catch (e) {}
+        try { await sb.from("atoll_items").delete().eq("id", id); } catch (e) {}
       }
     }
 
@@ -2402,7 +2687,7 @@
     }
 
     // =========================================================
-    // 3. LINE-ART SVG ICON HELPERS
+    // 3. LINE-ART SVG ICONS
     // =========================================================
     function svgIcon(name, size = 15) {
       const icons = {
@@ -2415,18 +2700,118 @@
         family: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
         star: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
         starOutline: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-        bill: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>`
+        bill: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>`,
+        shop: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
+        med: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`
       };
       return icons[name] || icons.board;
     }
 
-    function filterBySelectedIsland(list) {
-      if (selectedIsland === "All Islands") return list;
-      return list.filter(i => !i.payload?.island || i.payload.island === selectedIsland || i.section === "expenses");
+    function filterByLocation(list) {
+      if (selectedLocationFilter === "All Atolls") return list;
+      if (selectedLocationFilter === "Favourites") {
+        return list.filter(i => i.payload?.fav || favoriteIslands.includes(i.payload?.island));
+      }
+      if (selectedLocationFilter.endsWith("Atoll")) {
+        return list.filter(i => i.payload?.atoll === selectedLocationFilter);
+      }
+      return list.filter(i => !i.payload?.island || i.payload.island === selectedLocationFilter);
     }
 
     // =========================================================
-    // 4. RENDERING ALL SCREENS
+    // 4. DISCOVER COMMUNITY MODAL (Islands, Atolls & Favourites)
+    // =========================================================
+    function openDiscoverModal() {
+      renderDiscoverBody();
+      document.getElementById("discoverModal").classList.add("open");
+    }
+
+    function setDiscoverTab(tab) {
+      discoverTab = tab;
+      document.querySelectorAll("[data-dseg]").forEach(b => b.classList.toggle("active", b.dataset.dseg === tab));
+      renderDiscoverBody();
+    }
+
+    function toggleFavoriteIsland(islandName) {
+      if (favoriteIslands.includes(islandName)) {
+        favoriteIslands = favoriteIslands.filter(x => x !== islandName);
+      } else {
+        favoriteIslands.push(islandName);
+      }
+      localStorage.setItem("ekueku_fav_islands_v4", JSON.stringify(favoriteIslands));
+      renderDiscoverBody();
+    }
+
+    function chooseLocationFilter(loc) {
+      selectedLocationFilter = loc;
+      document.getElementById("headerIslandLabel").textContent = loc;
+      updateHomeLocationTitle();
+      closeModal("discoverModal");
+      renderAll();
+    }
+
+    function renderDiscoverBody() {
+      const body = document.getElementById("discoverBody");
+      if (discoverTab === "islands") {
+        body.innerHTML = ATOLL_DIRECTORY.map(group => `
+          <div style="margin-bottom:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:700;color:var(--cyan);text-transform:uppercase;">${escapeHtml(group.atoll)}</span>
+              <button class="pill-add" style="padding:4px 10px;font-size:11.5px;" onclick="chooseLocationFilter('${escapeAttr(group.atoll)}')">Browse Atoll</button>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              ${group.islands.map(isl => {
+                const isFav = favoriteIslands.includes(isl);
+                const isActive = selectedLocationFilter === isl;
+                return `
+                  <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:14px;background:rgba(20,31,61,0.75);border:1px solid ${isActive ? "var(--cyan)" : "var(--border-glass)"};">
+                    <span style="font-weight:700;font-size:14.5px;cursor:pointer;flex:1;" onclick="chooseLocationFilter('${escapeAttr(isl)}')">${escapeHtml(isl)}</span>
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavoriteIsland('${escapeAttr(isl)}')" aria-label="Favourite Island">
+                        ${isFav ? svgIcon("star", 14) : svgIcon("starOutline", 14)}
+                      </button>
+                      <button class="${isActive ? "btn-primary" : "btn-glass"}" style="padding:6px 12px;font-size:12px;" onclick="chooseLocationFilter('${escapeAttr(isl)}')">
+                        ${isActive ? "Viewing" : "Explore"}
+                      </button>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        `).join("");
+      } else if (discoverTab === "favs") {
+        const favCircles = items.filter(i => i.section === "circles" && i.payload?.fav);
+        body.innerHTML = `
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Favourite Islands</div>
+          <div class="card-list" style="margin-bottom:16px;">
+            ${favoriteIslands.length ? favoriteIslands.map(isl => `
+              <button class="btn-glass" style="width:100%;justify-content:space-between;" onclick="chooseLocationFilter('${escapeAttr(isl)}')">
+                <span>${escapeHtml(isl)}</span>
+                <span style="color:var(--gold);">${svgIcon("star", 14)}</span>
+              </button>
+            `).join("") : `<p class="card-meta">No favourite islands saved yet.</p>`}
+          </div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Favourite Circles (${favCircles.length})</div>
+          <div class="card-list">
+            ${favCircles.map(c => `
+              <div class="glass-card cat-sports" style="padding:12px;" onclick="closeModal('discoverModal');switchPage(1);setCircleSegment('community');">
+                <div style="font-weight:700;font-size:14.5px;">${escapeHtml(c.title)}</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(c.payload?.island || "Keyodhoo")}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else {
+        body.innerHTML = `
+          <p class="card-meta">View public circles, events, and notice board pins across all Maldivian atolls at once.</p>
+          <button class="btn-primary" style="width:100%;" onclick="chooseLocationFilter('All Atolls')">Show All Atolls & Islands</button>
+        `;
+      }
+    }
+
+    // =========================================================
+    // 5. RENDERING SCREENS & GROUP WORKSPACES
     // =========================================================
     function renderAll() {
       renderHome();
@@ -2454,9 +2839,9 @@
     }
 
     function renderHome() {
-      const cList = filterBySelectedIsland(items.filter(i => i.section === "circles"));
-      const eList = filterBySelectedIsland(items.filter(i => i.section === "events"));
-      const bList = filterBySelectedIsland(items.filter(i => i.section === "board"));
+      const cList = filterByLocation(items.filter(i => i.section === "circles"));
+      const eList = filterByLocation(items.filter(i => i.section === "events"));
+      const bList = filterByLocation(items.filter(i => i.section === "board"));
 
       document.getElementById("statCircles").textContent = cList.length;
       document.getElementById("statEvents").textContent = eList.length;
@@ -2466,86 +2851,249 @@
       const urgent = bList.find(i => i.payload?.urgent);
       if (urgent) html += renderBoardCard(urgent);
       cList.slice(0, 2).forEach(it => { html += renderCircleCard(it); });
-      const nonTripEvent = eList.find(i => i.category !== "Trips");
-      if (nonTripEvent) html += renderEventCard(nonTripEvent);
+      const nonTrip = eList.find(i => i.category !== "Trips");
+      if (nonTrip) html += renderEventCard(nonTrip);
       const trip = eList.find(i => i.category === "Trips");
       if (trip) html += renderTripCard(trip);
 
-      document.getElementById("homeFeed").innerHTML = html || `<p class="card-meta" style="text-align:center;padding:24px 0;">No active items for ${escapeHtml(selectedIsland)} yet.</p>`;
+      document.getElementById("homeFeed").innerHTML = html || `<p class="card-meta" style="text-align:center;padding:24px 0;">No items in ${escapeHtml(selectedLocationFilter)} yet.</p>`;
     }
 
-    // UNIFIED CIRCLES: Community | Friends | Family Groups
+    // CIRCLES: Dashboard + Individual Group Workspace (Shopping, Medical, Split Bills, Events)
     function setCircleSegment(seg) {
       circleSegment = seg;
+      selectedWorkspaceGroup = null;
       document.querySelectorAll("[data-cseg]").forEach(b => b.classList.toggle("active", b.dataset.cseg === seg));
       renderCircles();
       attachCardSwipeGestures();
     }
 
+    function openGroupWorkspace(type, name, initialTab = "shopping") {
+      selectedWorkspaceGroup = { type, name };
+      workspaceTab = initialTab;
+      renderCircles();
+      attachCardSwipeGestures();
+    }
+
+    function closeGroupWorkspace() {
+      selectedWorkspaceGroup = null;
+      renderCircles();
+      attachCardSwipeGestures();
+    }
+
+    function jumpToGroupEvents(groupName) {
+      eventSegment = "events";
+      eventGroupFilter = groupName;
+      switchPage(2);
+      setEventSegment("events");
+    }
+
     function renderCircles() {
+      const topBar = document.getElementById("circlesTopBar");
       const body = document.getElementById("circlesBody");
+
+      // INDIVIDUAL GROUP WORKSPACE (e.g., Immediate Family or Weekend Divers)
+      if (selectedWorkspaceGroup) {
+        topBar.style.display = "none";
+        const gName = selectedWorkspaceGroup.name;
+        const gType = selectedWorkspaceGroup.type;
+        const grpObj = (gType === "Family Groups" ? familyGroups : friendCircles).find(x => x.name === gName);
+        const membersText = grpObj ? grpObj.members.join(" • ") : "";
+
+        const shopItems = items
+          .filter(i => i.section === "shopping" && (i.payload?.groupName || "Immediate Family") === gName)
+          .sort((a, b) => (a.completed === b.completed ? (a.payload?.sortOrder ?? 99) - (b.payload?.sortOrder ?? 99) : (a.completed ? 1 : -1)));
+
+        const medItems = items.filter(i => i.section === "health" && (i.payload?.groupName || "Immediate Family") === gName);
+        const billItems = items.filter(i => i.section === "expenses" && i.payload?.circleName === gName);
+        const groupEvents = items.filter(i => i.section === "events" && i.payload?.scope === gName);
+
+        let tabContent = "";
+        if (workspaceTab === "shopping") {
+          tabContent = `
+            <div class="card-list">
+              ${shopItems.length ? shopItems.map((it, idx) => {
+                const prio = (it.payload?.priority || "Normal").toLowerCase();
+                const assignee = it.payload?.assignee && it.payload.assignee !== "Unassigned" ? `@${it.payload.assignee}` : "";
+                return wrapSwipeCard(it.id, `
+                  <div class="check-row prio-${prio}">
+                    <div class="check-left" onclick="toggleComplete('${it.id}')">
+                      <div class="check-box ${it.completed ? "checked" : ""}">${it.completed ? "✓" : ""}</div>
+                      <div style="min-width:0;flex:1;">
+                        <div style="font-size:15px;font-weight:600;color:${it.completed ? "var(--text-dim)" : "#FFF"};text-decoration:${it.completed ? "line-through" : "none"};">${escapeHtml(it.title)}</div>
+                        <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${escapeHtml(it.payload?.priority || "Normal")} Priority ${assignee ? "• " + escapeHtml(assignee) : ""}</div>
+                      </div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:4px;">
+                      <button class="reorder-btn" onclick="moveShoppingItem('${it.id}', -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+                      <button class="reorder-btn" onclick="moveShoppingItem('${it.id}', 1)" ${idx === shopItems.length - 1 ? "disabled" : ""}>↓</button>
+                      <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
+                    </div>
+                  </div>
+                `);
+              }).join("") : `<p class="card-meta" style="text-align:center;padding:20px 0;">No shopping items for ${escapeHtml(gName)} yet.</p>`}
+            </div>
+          `;
+        } else if (workspaceTab === "medical") {
+          tabContent = `
+            <div class="card-list">
+              ${medItems.length ? medItems.map(it => wrapSwipeCard(it.id, `
+                <div class="check-row">
+                  <div class="check-left" onclick="toggleComplete('${it.id}')">
+                    <div class="check-box ${it.completed ? "checked" : ""}">${it.completed ? "✓" : ""}</div>
+                    <div style="min-width:0;">
+                      <div style="font-size:15px;font-weight:600;color:${it.completed ? "var(--text-dim)" : "#FFF"};text-decoration:${it.completed ? "line-through" : "none"};">${escapeHtml(it.title)}</div>
+                      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(it.meta || "")}</div>
+                    </div>
+                  </div>
+                  <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
+                </div>
+              `)).join("") : `<p class="card-meta" style="text-align:center;padding:20px 0;">No medical reminders for ${escapeHtml(gName)} yet.</p>`}
+            </div>
+          `;
+        } else if (workspaceTab === "bills") {
+          tabContent = `
+            <div class="card-list">
+              ${billItems.length ? billItems.map(renderSplitBillCard).join("") : `<p class="card-meta" style="text-align:center;padding:20px 0;">No split bills in ${escapeHtml(gName)} yet.</p>`}
+            </div>
+          `;
+        } else {
+          tabContent = `
+            <button class="btn-primary" style="width:100%;margin-bottom:12px;" onclick="jumpToGroupEvents('${escapeAttr(gName)}')">
+              Open in Main Events Hub
+            </button>
+            <div class="card-list">
+              ${groupEvents.length ? groupEvents.map(renderEventCard).join("") : `<p class="card-meta" style="text-align:center;padding:16px 0;">No private events scheduled for ${escapeHtml(gName)} yet.</p>`}
+            </div>
+          `;
+        }
+
+        body.innerHTML = `
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
+            <button class="btn-glass" style="padding:8px 12px;" onclick="closeGroupWorkspace()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+              <span>All Groups</span>
+            </button>
+            <span style="font-size:12px;font-weight:700;color:var(--cyan);">${escapeHtml(gType)}</span>
+          </div>
+
+          <div style="margin-bottom:14px;">
+            <h1 class="section-title">${escapeHtml(gName)}</h1>
+            <p class="section-sub">${escapeHtml(membersText)}</p>
+          </div>
+
+          <!-- One-Tap Service Quick Bar (No deep menu hopping) -->
+          <div class="group-quick-strip">
+            <button class="quick-service-btn" onclick="openGroupServiceModal('shopping', '${escapeAttr(gName)}')">
+              ${svgIcon("shop", 17)}
+              <span>+ Shop</span>
+            </button>
+            <button class="quick-service-btn" onclick="openGroupServiceModal('health', '${escapeAttr(gName)}')">
+              ${svgIcon("med", 17)}
+              <span>+ Medical</span>
+            </button>
+            <button class="quick-service-btn" onclick="openSplitBillModal('${escapeAttr(gType)}', '${escapeAttr(gName)}')">
+              ${svgIcon("bill", 17)}
+              <span>+ Split Bill</span>
+            </button>
+            <button class="quick-service-btn" onclick="openItemModal('events', null, '${escapeAttr(gName)}')">
+              ${svgIcon("events", 17)}
+              <span>+ Event</span>
+            </button>
+          </div>
+
+          <div class="segmented-bar four-col">
+            <button class="seg-btn ${workspaceTab === "shopping" ? "active" : ""}" onclick="workspaceTab='shopping';renderCircles();attachCardSwipeGestures();">Shopping (${shopItems.length})</button>
+            <button class="seg-btn ${workspaceTab === "medical" ? "active" : ""}" onclick="workspaceTab='medical';renderCircles();attachCardSwipeGestures();">Medical (${medItems.length})</button>
+            <button class="seg-btn ${workspaceTab === "bills" ? "active" : ""}" onclick="workspaceTab='bills';renderCircles();attachCardSwipeGestures();">Bills (${billItems.length})</button>
+            <button class="seg-btn ${workspaceTab === "events" ? "active" : ""}" onclick="workspaceTab='events';renderCircles();attachCardSwipeGestures();">Events (${groupEvents.length})</button>
+          </div>
+
+          ${tabContent}
+        `;
+        return;
+      }
+
+      // TOP-LEVEL CIRCLES DASHBOARDS
+      topBar.style.display = "block";
 
       if (circleSegment === "community") {
         const pillHtml = `<div class="pill-bar">` +
           tabs.circles.map(t => `<button class="pill ${circleFilter === t.id ? "active" : ""}" onclick="circleFilter='${escapeAttr(t.id)}';renderCircles();attachCardSwipeGestures();">${escapeHtml(t.label)}</button>`).join("") +
           `<button class="pill-add" onclick="openAddTabModal('circles')">+ Add</button></div>`;
 
-        let list = filterBySelectedIsland(items.filter(i => i.section === "circles"));
-        if (circleFilter === "favs") {
-          list = list.filter(i => i.payload?.fav);
-        } else if (circleFilter !== "all") {
-          list = list.filter(i => i.category === circleFilter);
-        }
+        let list = filterByLocation(items.filter(i => i.section === "circles"));
+        if (circleFilter === "favs") list = list.filter(i => i.payload?.fav);
+        else if (circleFilter !== "all") list = list.filter(i => i.category === circleFilter);
 
         body.innerHTML = `
           ${pillHtml}
+          <div style="margin-bottom:12px;">
+            <button class="btn-glass" style="width:100%;" onclick="jumpToGroupEvents('Public')">
+              ${svgIcon("events", 15)} View Community Events in Events Hub
+            </button>
+          </div>
           <div class="card-list">
             ${list.length ? list.map(renderCircleCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No circles matching this filter.</p>`}
           </div>
         `;
       } else if (circleSegment === "friends") {
-        const friendBills = items.filter(i => i.section === "expenses" && i.payload?.circleType === "Friends");
         body.innerHTML = `
           <div class="card-list">
-            ${friendCircles.map(fc => `
-              <div class="glass-card cat-outings">
-                <div class="card-top">
-                  <span class="card-tag">${svgIcon("family", 14)} Friends Circle</span>
-                  <span style="font-size:12px;color:var(--text-muted);">${fc.members.length} members</span>
+            ${friendCircles.map(fc => {
+              const sCount = items.filter(i => i.section === "shopping" && i.payload?.groupName === fc.name).length;
+              const mCount = items.filter(i => i.section === "health" && i.payload?.groupName === fc.name).length;
+              const bCount = items.filter(i => i.section === "expenses" && i.payload?.circleName === fc.name).length;
+              return `
+                <div class="glass-card cat-outings">
+                  <div class="card-top">
+                    <span class="card-tag">${svgIcon("family", 14)} Friends Circle</span>
+                    <span style="font-size:12px;color:var(--text-muted);">${fc.members.length} members</span>
+                  </div>
+                  <h3 class="card-title" style="cursor:pointer;" onclick="openGroupWorkspace('Friends', '${escapeAttr(fc.name)}')">${escapeHtml(fc.name)}</h3>
+                  <p class="card-meta" style="margin-bottom:10px;">${fc.members.map(escapeHtml).join(" • ")}</p>
+                  <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+                    ${sCount} Shopping • ${mCount} Care • ${bCount} Split Bills
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn-primary" onclick="openGroupWorkspace('Friends', '${escapeAttr(fc.name)}')">Open Workspace</button>
+                    <button class="btn-glass" onclick="jumpToGroupEvents('${escapeAttr(fc.name)}')">${svgIcon("events", 15)} Events</button>
+                  </div>
                 </div>
-                <h3 class="card-title">${escapeHtml(fc.name)}</h3>
-                <p class="card-meta" style="margin-bottom:10px;">${fc.members.map(escapeHtml).join(" • ")}</p>
-                <button class="btn-glass" style="width:100%;" onclick="openSplitBillModal('Friends', '${escapeAttr(fc.name)}')">
-                  ${svgIcon("bill", 15)} Split Bill with ${escapeHtml(fc.name)}
-                </button>
-              </div>
-            `).join("")}
-            ${friendBills.map(renderSplitBillCard).join("")}
+              `;
+            }).join("")}
           </div>
         `;
       } else {
-        // FAMILY GROUPS (Simplified, clean, unified under Circles)
-        const familyBills = items.filter(i => i.section === "expenses" && (i.payload?.circleType === "Family Groups" || !i.payload?.circleType));
+        // FAMILY GROUPS DASHBOARD
         body.innerHTML = `
           <div style="display:flex;gap:8px;margin-bottom:12px;">
             <button class="btn-glass" style="flex:1;" onclick="openFamilyGroupModal()">+ New Family Group</button>
             <button class="btn-primary" style="flex:1;" onclick="openSplitBillModal('Family Groups')">${svgIcon("bill", 15)} Split Bill</button>
           </div>
           <div class="card-list">
-            ${familyGroups.map(fg => `
-              <div class="glass-card cat-family">
-                <div class="card-top">
-                  <span class="card-tag">${svgIcon("family", 14)} Family Group</span>
-                  <span style="font-size:12px;color:var(--text-muted);">${fg.members.length} members</span>
+            ${familyGroups.map(fg => {
+              const sCount = items.filter(i => i.section === "shopping" && i.payload?.groupName === fg.name).length;
+              const mCount = items.filter(i => i.section === "health" && i.payload?.groupName === fg.name).length;
+              const bCount = items.filter(i => i.section === "expenses" && i.payload?.circleName === fg.name).length;
+              return `
+                <div class="glass-card cat-family">
+                  <div class="card-top">
+                    <span class="card-tag">${svgIcon("family", 14)} Family Group</span>
+                    <span style="font-size:12px;color:var(--text-muted);">${fg.members.length} members</span>
+                  </div>
+                  <h3 class="card-title" style="cursor:pointer;" onclick="openGroupWorkspace('Family Groups', '${escapeAttr(fg.name)}')">${escapeHtml(fg.name)}</h3>
+                  <p class="card-meta" style="margin-bottom:10px;">${fg.members.map(escapeHtml).join(" • ")}</p>
+                  <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
+                    ${sCount} Shopping • ${mCount} Medical • ${bCount} Split Bills
+                  </div>
+                  <div class="btn-row">
+                    <button class="btn-primary" onclick="openGroupWorkspace('Family Groups', '${escapeAttr(fg.name)}')">Open Workspace</button>
+                    <button class="btn-glass" onclick="jumpToGroupEvents('${escapeAttr(fg.name)}')">${svgIcon("events", 15)} Events</button>
+                  </div>
                 </div>
-                <h3 class="card-title">${escapeHtml(fg.name)}</h3>
-                <p class="card-meta" style="margin-bottom:10px;">${fg.members.map(escapeHtml).join(" • ")}</p>
-                <button class="btn-glass" style="width:100%;" onclick="openSplitBillModal('Family Groups', '${escapeAttr(fg.name)}')">
-                  ${svgIcon("bill", 15)} Split Bill with ${escapeHtml(fg.name)}
-                </button>
-              </div>
-            `).join("")}
-            ${familyBills.map(renderSplitBillCard).join("")}
+              `;
+            }).join("")}
           </div>
         `;
       }
@@ -2560,12 +3108,13 @@
 
       let rosterHtml = "";
       if (isSports) {
-        const count = Math.min(14, (p.joinedCount || 8) + (joined ? 1 : 0));
-        const pct = Math.round((count / 14) * 100);
+        const max = p.maxCount || 14;
+        const count = Math.min(max, (p.joinedCount || 8) + (joined ? 1 : 0));
+        const pct = Math.round((count / max) * 100);
         rosterHtml = `
           <div class="roster-row">
-            <span>${count} / 14 joined</span>
-            <span style="color:#6EE7B7;">${14 - count} spots open</span>
+            <span>${count} / ${max} joined</span>
+            <span style="color:#6EE7B7;">${max - count} spots open</span>
           </div>
           <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
         `;
@@ -2610,7 +3159,7 @@
       `);
     }
 
-    // EVENTS & TRIPS COMBINED
+    // EVENTS & TRIPS HUB (Cohesive Public + Private Group Events)
     function setEventSegment(seg) {
       eventSegment = seg;
       document.querySelectorAll("[data-eseg]").forEach(b => b.classList.toggle("active", b.dataset.eseg === seg));
@@ -2620,22 +3169,34 @@
 
     function renderEventsAndTrips() {
       const body = document.getElementById("eventsTripsBody");
-      const allEvents = filterBySelectedIsland(items.filter(i => i.section === "events"));
+      const allEvents = filterByLocation(items.filter(i => i.section === "events"));
 
       if (eventSegment === "events") {
-        const pillHtml = `<div class="pill-bar">` +
+        // Scope filter bar (All | Public | Immediate Family | Weekend Divers | etc.)
+        const scopeOptions = ["all", "Public", ...familyGroups.map(f => f.name), ...friendCircles.map(f => f.name)];
+        const scopeBar = `<div class="pill-bar" style="padding-bottom:8px;">` +
+          scopeOptions.map(sc => {
+            const label = sc === "all" ? "All Scopes" : sc;
+            return `<button class="pill ${eventGroupFilter === sc ? "active" : ""}" onclick="eventGroupFilter='${escapeAttr(sc)}';renderEventsAndTrips();attachCardSwipeGestures();">${escapeHtml(label)}</button>`;
+          }).join("") + `</div>`;
+
+        const catBar = `<div class="pill-bar">` +
           tabs.events.map(t => `<button class="pill ${eventFilter === t.id ? "active" : ""}" onclick="eventFilter='${escapeAttr(t.id)}';renderEventsAndTrips();attachCardSwipeGestures();">${escapeHtml(t.label)}</button>`).join("") +
           `<button class="pill-add" onclick="openAddTabModal('events')">+ Add</button></div>`;
 
         let list = allEvents.filter(i => i.category !== "Trips");
+        if (eventGroupFilter !== "all") {
+          list = list.filter(i => (i.payload?.scope || "Public") === eventGroupFilter);
+        }
         if (eventFilter !== "all") {
           list = list.filter(i => i.category === eventFilter);
         }
 
         body.innerHTML = `
-          ${pillHtml}
+          ${scopeBar}
+          ${catBar}
           <div class="card-list">
-            ${list.length ? list.map(renderEventCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No events in this category yet.</p>`}
+            ${list.length ? list.map(renderEventCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No events in this filter yet.</p>`}
           </div>
         `;
       } else {
@@ -2656,11 +3217,12 @@
       const joined = Boolean(p.userJoined);
       const count = (p.goingCount || 20) + (joined ? 1 : 0);
       const isWedding = it.category === "Weddings";
+      const scope = p.scope || "Public";
 
       return wrapSwipeCard(it.id, `
         <div class="glass-card cat-events">
           <div class="card-top">
-            <span class="card-tag">${svgIcon("events", 14)} ${escapeHtml(it.category)}</span>
+            <span class="card-tag">${svgIcon("events", 14)} ${escapeHtml(it.category)} • ${escapeHtml(scope)}</span>
             <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
           </div>
           <h3 class="card-title">${escapeHtml(it.title)}</h3>
@@ -2693,14 +3255,14 @@
           <p class="card-meta" style="margin-bottom:8px;">${escapeHtml(it.meta || "")}</p>
 
           <div class="trip-stats-bar">
-            <div class="trip-stat-pill">Booked ${escapeHtml(p.booked || "2/5")}</div>
-            <div class="trip-stat-pill">Packed ${escapeHtml(p.packed || "8/20")}</div>
+            <div class="trip-stat-pill">Booked ${escapeHtml(p.booked || "1/4")}</div>
+            <div class="trip-stat-pill">Packed ${escapeHtml(p.packed || "4/15")}</div>
             <div class="trip-stat-pill">${formatMoney(left)} left</div>
           </div>
 
           <div style="margin-top:12px;">
             <div class="roster-row" style="font-size:12.5px;">
-              <span>Trip Budget: ${formatMoney(budget)}</span>
+              <span>Budget: ${formatMoney(budget)}</span>
               <span>Spent: ${formatMoney(spent)}</span>
             </div>
             <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:${pct}%"></div></div>
@@ -2725,7 +3287,7 @@
       `);
     }
 
-    // WEDDINGS HUB (Invites, RSVP, Couple's Wish List)
+    // Weddings Hub
     function openWeddingHub(id) {
       activeWeddingId = id;
       const it = items.find(x => x.id === id);
@@ -2750,12 +3312,10 @@
             ${joined ? "RSVP: Going" : "RSVP Now"}
           </button>
         </div>
-
         <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
           <span style="font-size:13px;font-weight:700;color:var(--text-muted);text-transform:uppercase;">Couple's Wish List</span>
           <button class="pill-add" onclick="addWishItemPrompt()">+ Add Gift</button>
         </div>
-
         <div class="card-list">
           ${wishlist.map((w, idx) => `
             <div class="glass-card cat-events" style="padding:13px;">
@@ -2779,16 +3339,13 @@
     function toggleWishClaim(idx) {
       const it = items.find(x => x.id === activeWeddingId);
       if (!it || !it.payload?.wishlist) return;
-      const wishlist = it.payload.wishlist.map((w, i) => {
-        if (i !== idx) return w;
-        return { ...w, claimedBy: w.claimedBy ? "" : userAccount.name };
-      });
+      const wishlist = it.payload.wishlist.map((w, i) => i !== idx ? w : { ...w, claimedBy: w.claimedBy ? "" : userAccount.name });
       updateItemInDB(it.id, { payload: { ...it.payload, wishlist } });
       renderWeddingHubBody();
     }
 
     function addWishItemPrompt() {
-      const name = prompt("Gift item name for the couple's wish list:");
+      const name = prompt("Gift item name:");
       if (!name) return;
       const price = parseFloat(prompt("Estimated price:") || "0") || 0;
       const it = items.find(x => x.id === activeWeddingId);
@@ -2796,17 +3353,16 @@
       const wishlist = [...(it.payload?.wishlist || []), { item: name.trim(), price, claimedBy: "" }];
       updateItemInDB(it.id, { payload: { ...it.payload, wishlist } });
       renderWeddingHubBody();
-      showToast("Added to wish list");
     }
 
-    // NOTICE BOARD
+    // Notice Board
     function renderBoard() {
       const pillContainer = document.getElementById("pills-board");
       pillContainer.innerHTML = tabs.board.map(t => `
         <button class="pill ${boardFilter === t.id ? "active" : ""}" onclick="boardFilter='${escapeAttr(t.id)}';renderBoard();attachCardSwipeGestures();">${escapeHtml(t.label)}</button>
       `).join("") + `<button class="pill-add" onclick="openAddTabModal('board')">+ Add</button>`;
 
-      let list = filterBySelectedIsland(items.filter(i => i.section === "board"));
+      let list = filterByLocation(items.filter(i => i.section === "board"));
       if (boardFilter !== "all") list = list.filter(i => i.category === boardFilter);
 
       document.getElementById("list-board").innerHTML = list.length
@@ -2831,10 +3387,9 @@
       `);
     }
 
-    // GAMES & SCOREKEEPER
+    // Games
     function renderGames() {
-      const body = document.getElementById("gamesBody");
-      body.innerHTML = `
+      document.getElementById("gamesBody").innerHTML = `
         <div class="glass-card cat-sports" style="margin-bottom:14px;">
           <div class="card-top">
             <span class="card-tag">Live Round Scoreboard</span>
@@ -2877,7 +3432,7 @@
 
     function adjustPlayerScore(idx, delta) {
       scorePlayers[idx].score += delta;
-      localStorage.setItem("ekueku_scores_v3", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v4", JSON.stringify(scorePlayers));
       renderGames();
     }
 
@@ -2885,13 +3440,13 @@
       const name = prompt("Player name:");
       if (!name) return;
       scorePlayers.push({ name: name.trim(), score: 0 });
-      localStorage.setItem("ekueku_scores_v3", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v4", JSON.stringify(scorePlayers));
       renderGames();
     }
 
     function resetScores() {
       scorePlayers = scorePlayers.map(p => ({ ...p, score: 0 }));
-      localStorage.setItem("ekueku_scores_v3", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v4", JSON.stringify(scorePlayers));
       renderGames();
     }
 
@@ -2916,27 +3471,8 @@
     }
 
     // =========================================================
-    // 5. ACTIONS & MODALS
+    // 6. ACTIONS & COMPOSERS (Minimal Keyboard Input)
     // =========================================================
-    function openIslandModal() {
-      const islands = ["Keyodhoo", "Felidhoo", "Thinadhoo", "Fulidhoo", "Malé", "All Islands"];
-      document.getElementById("islandOptionsList").innerHTML = islands.map(isl => `
-        <button class="${selectedIsland === isl ? "btn-primary" : "btn-glass"}" style="width:100%;justify-content:space-between;" onclick="selectIsland('${isl}')">
-          <span>${isl}</span>
-          <span>${selectedIsland === isl ? "Active" : ""}</span>
-        </button>
-      `).join("");
-      document.getElementById("islandModal").classList.add("open");
-    }
-
-    function selectIsland(isl) {
-      selectedIsland = isl;
-      document.getElementById("headerIslandLabel").textContent = isl;
-      document.getElementById("homeTitle").textContent = isl === "All Islands" ? "Today Across the Atoll" : `Today on ${isl}`;
-      closeModal("islandModal");
-      renderAll();
-    }
-
     function openSettingsHub() {
       updateSettingsSummary();
       document.getElementById("settingsModal").classList.add("open");
@@ -2958,10 +3494,107 @@
       showToast(p.userJoined ? "Confirmed" : "Updated");
     }
 
-    // Split Bill Modal (Two Buttons: Family Groups / Friends)
+    function toggleComplete(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      updateItemInDB(id, { completed: !it.completed });
+    }
+
+    function moveShoppingItem(id, direction) {
+      const gName = selectedWorkspaceGroup?.name || "Immediate Family";
+      const list = items
+        .filter(i => i.section === "shopping" && (i.payload?.groupName || "Immediate Family") === gName)
+        .sort((a, b) => (a.completed === b.completed ? (a.payload?.sortOrder ?? 99) - (b.payload?.sortOrder ?? 99) : (a.completed ? 1 : -1)));
+      const idx = list.findIndex(x => x.id === id);
+      const swapIdx = idx + direction;
+      if (idx < 0 || swapIdx < 0 || swapIdx >= list.length) return;
+      list.forEach((item, i) => { item.payload = { ...(item.payload || {}), sortOrder: i + 1 }; });
+      const tmp = list[idx].payload.sortOrder;
+      list[idx].payload.sortOrder = list[swapIdx].payload.sortOrder;
+      list[swapIdx].payload.sortOrder = tmp;
+      updateItemInDB(list[idx].id, { payload: list[idx].payload });
+      updateItemInDB(list[swapIdx].id, { payload: list[swapIdx].payload });
+    }
+
+    // Group Service Modal (Shopping or Medical)
+    let activeGroupServiceType = "shopping";
+    function openGroupServiceModal(type, preselectGroup = "") {
+      toggleFab(false);
+      activeGroupServiceType = type;
+      const defaultGroup = preselectGroup || selectedWorkspaceGroup?.name || "Immediate Family";
+
+      document.getElementById("gsModalTitle").textContent = type === "shopping" ? "Add Shopping Item" : "Add Medical / Care Reminder";
+      document.getElementById("gsTitleLabel").textContent = type === "shopping" ? "Item Name" : "Medication or Appointment";
+      document.getElementById("gsTitleInput").placeholder = type === "shopping" ? "e.g., Fresh Tuna & Coconut Milk" : "e.g., Morning Blood Pressure Med";
+      document.getElementById("gsTitleInput").value = "";
+
+      document.getElementById("gsShoppingRow").style.display = type === "shopping" ? "grid" : "none";
+      document.getElementById("gsMedicalRow").style.display = type === "health" ? "block" : "none";
+
+      const allGroups = [...familyGroups.map(f => f.name), ...friendCircles.map(f => f.name)];
+      const gSel = document.getElementById("gsGroupSelect");
+      gSel.innerHTML = allGroups.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("");
+      gSel.value = defaultGroup;
+
+      const members = ["Unassigned", "Ibrahim", "Sarah", "Mom", "Dad", "Tariq", "Zayan"];
+      document.getElementById("gsAssigneeSelect").innerHTML = members.map(m => `<option value="${escapeAttr(m)}">${escapeHtml(m)}</option>`).join("");
+
+      const medTimes = ["8:00 AM", "1:00 PM", "6:00 PM", "9:00 PM", "Before Bed"];
+      document.getElementById("gsTimeChips").innerHTML = medTimes.map(t => `
+        <button type="button" class="choice-chip ${t === selectedMedTime ? "active" : ""}" onclick="selectedMedTime='${t}';openGroupServiceModal('${type}', document.getElementById('gsGroupSelect').value);">${t}</button>
+      `).join("");
+
+      document.getElementById("groupServiceModal").classList.add("open");
+    }
+
+    function saveGroupServiceForm() {
+      const groupName = document.getElementById("gsGroupSelect").value;
+      const title = document.getElementById("gsTitleInput").value.trim();
+      if (!title) { showToast("Enter a title"); return; }
+      closeModal("groupServiceModal");
+
+      if (activeGroupServiceType === "shopping") {
+        const priority = document.getElementById("gsPrioritySelect").value;
+        const assignee = document.getElementById("gsAssigneeSelect").value;
+        createItemInDB({
+          section: "shopping",
+          category: "Groceries",
+          title,
+          meta: groupName,
+          amount: null,
+          completed: false,
+          payload: { groupName, priority, assignee, sortOrder: 0 }
+        });
+      } else {
+        const medType = document.getElementById("gsMedTypeSelect").value;
+        const medDate = document.getElementById("gsMedDateDisplay").textContent;
+        createItemInDB({
+          section: "health",
+          category: medType,
+          title,
+          meta: `${medDate} • ${selectedMedTime}`,
+          amount: null,
+          completed: false,
+          payload: { groupName }
+        });
+      }
+
+      const isFriend = friendCircles.some(f => f.name === groupName);
+      switchPage(1);
+      circleSegment = isFriend ? "friends" : "family";
+      openGroupWorkspace(isFriend ? "Friends" : "Family Groups", groupName, activeGroupServiceType === "shopping" ? "shopping" : "medical");
+      showToast("Saved to " + groupName);
+    }
+
+    // Split Bill Modal
     function openSplitBillModal(defaultType = "Family Groups", preselectName = "") {
       toggleFab(false);
-      setSplitBillCircleType(defaultType, preselectName);
+      const inferredType = preselectName
+        ? defaultType
+        : (selectedWorkspaceGroup?.type || defaultType);
+      const inferredName = preselectName || selectedWorkspaceGroup?.name || "";
+
+      setSplitBillCircleType(inferredType, inferredName);
       document.getElementById("sbTitleInput").value = "";
       document.getElementById("sbAmountInput").value = "";
       document.getElementById("sbAmountLabel").textContent = `Total Amount (${userAccount.currency || "MVR"})`;
@@ -2985,10 +3618,7 @@
       const title = document.getElementById("sbTitleInput").value.trim();
       const splitCount = Math.max(2, parseInt(document.getElementById("sbPeopleCount").value || "2", 10));
       const amount = parseFloat(document.getElementById("sbAmountInput").value || "0");
-      if (!title || amount <= 0) {
-        showToast("Enter bill title and amount");
-        return;
-      }
+      if (!title || amount <= 0) { showToast("Enter bill title and amount"); return; }
       closeModal("splitBillModal");
       createItemInDB({
         section: "expenses",
@@ -2999,17 +3629,17 @@
         completed: false,
         payload: { circleType: splitBillCircleType, circleName, splitCount }
       });
-      circleSegment = splitBillCircleType === "Family Groups" ? "family" : "friends";
       switchPage(1);
-      setCircleSegment(circleSegment);
+      circleSegment = splitBillCircleType === "Family Groups" ? "family" : "friends";
+      openGroupWorkspace(splitBillCircleType, circleName, "bills");
       showToast("Split bill saved");
     }
 
-    // Trips Modal & Expense Logger
+    // Trips
     function openTripModal() {
       toggleFab(false);
       document.getElementById("tripTitleInput").value = "";
-      document.getElementById("tripDatesInput").value = "";
+      document.getElementById("tripRangeDisplay").textContent = "Pick Start & End";
       document.getElementById("tripBudgetInput").value = "";
       document.getElementById("tripLegInput").value = "";
       document.getElementById("tripModal").classList.add("open");
@@ -3017,13 +3647,11 @@
 
     function saveTripForm() {
       const title = document.getElementById("tripTitleInput").value.trim();
-      const dates = document.getElementById("tripDatesInput").value.trim() || "Upcoming Trip";
+      const dates = document.getElementById("tripRangeDisplay").textContent !== "Pick Start & End"
+        ? document.getElementById("tripRangeDisplay").textContent : "Upcoming Trip";
       const budget = parseFloat(document.getElementById("tripBudgetInput").value || "1500");
       const leg = document.getElementById("tripLegInput").value.trim();
-      if (!title) {
-        showToast("Enter a trip title");
-        return;
-      }
+      if (!title) { showToast("Enter a trip title"); return; }
       closeModal("tripModal");
       createItemInDB({
         section: "events",
@@ -3033,7 +3661,7 @@
         amount: budget,
         completed: false,
         payload: {
-          island: selectedIsland === "All Islands" ? "Keyodhoo" : selectedIsland,
+          island: selectedLocationFilter.endsWith("Atoll") || selectedLocationFilter === "All Atolls" ? "Keyodhoo" : selectedLocationFilter,
           spent: 0,
           booked: "1/4",
           packed: "0/15",
@@ -3046,8 +3674,7 @@
     }
 
     function logTripExpensePrompt(id) {
-      const raw = prompt(`Add expense amount (${userAccount.currency || "MVR"}):`);
-      const addAmt = parseFloat(raw || "0");
+      const addAmt = parseFloat(prompt(`Expense amount (${userAccount.currency || "MVR"}):`) || "0");
       if (!addAmt || addAmt <= 0) return;
       const it = items.find(x => x.id === id);
       if (!it) return;
@@ -3056,8 +3683,8 @@
       showToast(`Logged ${formatMoney(addAmt)}`);
     }
 
-    // Generic Item Modal
-    function openItemModal(section, existing = null) {
+    // Create / Edit Circle, Event or Notice Card (Calendar + Time Chips)
+    function openItemModal(section, existing = null, preselectScope = "") {
       toggleFab(false);
       modalSection = section;
       editingItem = existing;
@@ -3067,18 +3694,29 @@
       const opts = (tabs[section] || []).filter(t => t.id !== "all" && t.id !== "favs").map(t => t.id);
       sel.innerHTML = opts.map(o => `<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join("");
 
-      document.getElementById("amountFieldGroup").style.display = section === "board" ? "flex" : "none";
-      if (existing) {
-        sel.value = existing.category || opts[0];
-        document.getElementById("itemTitleInput").value = existing.title || "";
-        document.getElementById("itemMetaInput").value = existing.meta || "";
-        document.getElementById("itemAmountInput").value = existing.amount ?? "";
-      } else {
-        document.getElementById("itemTitleInput").value = "";
-        document.getElementById("itemMetaInput").value = "";
-        document.getElementById("itemAmountInput").value = "";
+      const isEvent = section === "events";
+      document.getElementById("itemEventScopeGroup").style.display = isEvent ? "flex" : "none";
+      if (isEvent) {
+        const scopes = ["Public", ...familyGroups.map(f => f.name), ...friendCircles.map(f => f.name)];
+        const scSel = document.getElementById("itemEventScopeSelect");
+        scSel.innerHTML = scopes.map(s => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join("");
+        scSel.value = preselectScope || existing?.payload?.scope || selectedWorkspaceGroup?.name || "Public";
       }
+
+      document.getElementById("amountFieldGroup").style.display = section === "board" ? "flex" : "none";
+      document.getElementById("itemTitleInput").value = existing?.title || "";
+      document.getElementById("itemDateDisplay").textContent = "Dec 18, 2026";
+      document.getElementById("itemAmountInput").value = existing?.amount ?? "";
+
+      renderItemTimeChips();
       document.getElementById("itemModal").classList.add("open");
+    }
+
+    function renderItemTimeChips() {
+      const times = ["7:30 AM", "10:00 AM", "4:30 PM", "6:30 PM", "8:30 PM", "9:00 PM"];
+      document.getElementById("itemTimeChips").innerHTML = times.map(t => `
+        <button type="button" class="choice-chip ${t === selectedItemTime ? "active" : ""}" onclick="selectedItemTime='${t}';renderItemTimeChips();">${t}</button>
+      `).join("");
     }
 
     function openEditModal(id) {
@@ -3090,27 +3728,30 @@
     function saveItemForm() {
       const category = document.getElementById("itemCategorySelect").value;
       const title = document.getElementById("itemTitleInput").value.trim();
-      const meta = document.getElementById("itemMetaInput").value.trim();
+      const dateStr = document.getElementById("itemDateDisplay").textContent;
       const island = document.getElementById("itemIslandSelect").value;
+      const scope = modalSection === "events" ? document.getElementById("itemEventScopeSelect").value : undefined;
       const rawAmt = document.getElementById("itemAmountInput").value;
       const amount = rawAmt !== "" ? parseFloat(rawAmt) : null;
-      if (!title) {
-        showToast("Enter a title");
-        return;
-      }
+      if (!title) { showToast("Enter a title"); return; }
+
+      const meta = `${dateStr} • ${selectedItemTime} • ${island}`;
+      const atollObj = ATOLL_DIRECTORY.find(a => a.islands.includes(island));
+      const atoll = atollObj ? atollObj.atoll : "Vaavu Atoll";
+
       closeModal("itemModal");
       if (editingItem) {
-        updateItemInDB(editingItem.id, { category, title, meta, amount, payload: { ...(editingItem.payload || {}), island } });
+        updateItemInDB(editingItem.id, { category, title, meta, amount, payload: { ...(editingItem.payload || {}), island, atoll, ...(scope ? { scope } : {}) } });
         showToast("Updated");
       } else {
         createItemInDB({
           section: modalSection,
           category,
           title,
-          meta: meta || "Just added",
+          meta,
           amount,
           completed: false,
-          payload: { island }
+          payload: { island, atoll, ...(scope ? { scope } : {}) }
         });
         const map = { circles: 1, events: 2, board: 3 };
         if (map[modalSection] !== undefined) switchPage(map[modalSection]);
@@ -3128,7 +3769,7 @@
       const name = document.getElementById("newTabNameInput").value.trim();
       if (!name) return;
       tabs[tabTargetSection].push({ id: name, label: name });
-      localStorage.setItem("ekueku_tabs_v3", JSON.stringify(tabs));
+      localStorage.setItem("ekueku_tabs_v4", JSON.stringify(tabs));
       if (tabTargetSection === "circles") circleFilter = name;
       if (tabTargetSection === "events") eventFilter = name;
       if (tabTargetSection === "board") boardFilter = name;
@@ -3148,7 +3789,7 @@
       const members = document.getElementById("fgMembersInput").value.split(",").map(s => s.trim()).filter(Boolean);
       if (!name) return;
       familyGroups.push({ id: "fg-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
-      localStorage.setItem("ekueku_fg_v3", JSON.stringify(familyGroups));
+      localStorage.setItem("ekueku_fg_v4", JSON.stringify(familyGroups));
       closeModal("familyGroupModal");
       switchPage(1);
       setCircleSegment("family");
@@ -3190,7 +3831,7 @@
       document.querySelectorAll(".nav-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
     }
 
-    // Card-only swipe-to-reveal Edit/Delete (Page swipe removed)
+    // Card-only swipe-to-reveal Edit/Delete
     function attachCardSwipeGestures() {
       document.querySelectorAll(".swipe-shell").forEach(shell => {
         const fg = shell.querySelector(".glass-card, .check-row");
