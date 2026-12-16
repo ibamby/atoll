@@ -26,29 +26,31 @@
   <!-- Supabase JS Client -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-  <!-- Dynamic Web App Manifest -->
+  <!-- Safe Dynamic Web App Manifest -->
   <script>
     (function setupPWA() {
-      const baseUrl = new URL("./", window.location.href).href;
-      const manifest = {
-        name: "EKU-EKU — Island Friends, Circles & Trips",
-        short_name: "EKU-EKU",
-        start_url: baseUrl,
-        scope: baseUrl,
-        display: "standalone",
-        orientation: "portrait",
-        background_color: "#060A18",
-        theme_color: "#060A18",
-        icons: [
-          { src: new URL("./eku-eku_square.png", window.location.href).href, sizes: "512x512", type: "image/png", purpose: "any maskable" },
-          { src: new URL("./eku-eku_square.svg", window.location.href).href, sizes: "any", type: "image/svg+xml", purpose: "any" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const manifestLink = document.createElement("link");
-      manifestLink.rel = "manifest";
-      manifestLink.href = URL.createObjectURL(blob);
-      document.head.appendChild(manifestLink);
+      try {
+        const baseUrl = new URL("./", window.location.href).href;
+        const manifest = {
+          name: "EKU-EKU — Island Friends, Circles & Trips",
+          short_name: "EKU-EKU",
+          start_url: baseUrl,
+          scope: baseUrl,
+          display: "standalone",
+          orientation: "portrait",
+          background_color: "#060A18",
+          theme_color: "#060A18",
+          icons: [
+            { src: new URL("./eku-eku_square.png", window.location.href).href, sizes: "512x512", type: "image/png", purpose: "any maskable" },
+            { src: new URL("./eku-eku_square.svg", window.location.href).href, sizes: "any", type: "image/svg+xml", purpose: "any" }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestLink = document.createElement("link");
+        manifestLink.rel = "manifest";
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {}
     })();
   </script>
 
@@ -408,7 +410,7 @@
       font-weight: 700;
     }
 
-    /* Group Selector Row (Dropdown + New Group Button) */
+    /* Group Selector Row */
     .group-selector-row {
       display: flex;
       align-items: center;
@@ -847,9 +849,6 @@
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .check-row.prio-high { border-left: 3.5px solid var(--crimson); }
-    .check-row.prio-low { border-left: 3.5px solid var(--text-dim); }
-
     .check-left {
       display: flex;
       align-items: center;
@@ -877,23 +876,6 @@
       background: var(--emerald);
       border-color: var(--emerald);
     }
-
-    .reorder-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid rgba(148, 163, 184, 0.18);
-      background: rgba(255, 255, 255, 0.05);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-    }
-
-    .reorder-btn:disabled { opacity: 0.25; pointer-events: none; }
 
     /* Trip Timeline */
     .trip-timeline {
@@ -1654,7 +1636,7 @@
   </div>
 
   <!-- =========================================================
-       PUNKY EVENTS MODAL (Organizer-Listed Events in Communities)
+       PUNKY EVENTS MODAL
   ========================================================= -->
   <div id="punkyModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('punkyModal')">
     <div class="sheet">
@@ -1778,7 +1760,7 @@
             <div id="settingsAccountSub" style="font-size:12.5px;color:var(--text-muted);">Guest Mode • Tap to Register</div>
           </div>
         </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="settings-row" style="cursor:default;">
@@ -2046,7 +2028,7 @@
     </div>
   </div>
 
-  <!-- Create Group Modal (Community / Friends / Family) -->
+  <!-- Create Group Modal -->
   <div id="groupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('groupModal')">
     <div class="sheet">
       <div class="sheet-head">
@@ -2096,9 +2078,9 @@
     setTimeout(() => {
       const s = document.getElementById("splashScreen");
       if (s) s.classList.add("hidden");
-    }, 1050);
+    }, 900);
 
-    let userAccount = JSON.parse(localStorage.getItem("ekueku_account_v5")) || {
+    let userAccount = JSON.parse(localStorage.getItem("ekueku_account_v6")) || {
       registered: false,
       name: "Ibrahim Hassan",
       phone: "+960 777 1234",
@@ -2110,7 +2092,7 @@
     };
 
     let selectedLocationFilter = userAccount.island || "Keyodhoo";
-    let favoriteIslands = JSON.parse(localStorage.getItem("ekueku_fav_islands_v5")) || ["Keyodhoo", "Felidhoo"];
+    let favoriteIslands = JSON.parse(localStorage.getItem("ekueku_fav_islands_v6")) || ["Keyodhoo", "Felidhoo"];
     let discoverTab = "islands";
     let guestTimerHandle = null;
 
@@ -2197,7 +2179,7 @@
       const house = document.getElementById("profHouseInput").value.trim();
 
       userAccount = { ...userAccount, registered: true, name, phone, birthday, atoll, island, house };
-      localStorage.setItem("ekueku_account_v5", JSON.stringify(userAccount));
+      localStorage.setItem("ekueku_account_v6", JSON.stringify(userAccount));
       selectedLocationFilter = island;
       document.getElementById("headerIslandLabel").textContent = selectedLocationFilter;
       updateHomeLocationTitle();
@@ -2216,7 +2198,7 @@
 
     function changeCurrency(curr) {
       userAccount.currency = curr;
-      localStorage.setItem("ekueku_account_v5", JSON.stringify(userAccount));
+      localStorage.setItem("ekueku_account_v6", JSON.stringify(userAccount));
       renderAll();
       showToast(`Currency set to ${curr}`);
     }
@@ -2328,43 +2310,48 @@
     // =========================================================
     const SUPABASE_URL = "https://obojzjxvovqgkwutxyps.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_HHAp9AMaoJfZ-DWlrSl-pw_hp2QNbVj";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    let sb = null;
+    try {
+      if (window.supabase && typeof window.supabase.createClient === "function") {
+        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      }
+    } catch (e) {}
 
     let currentPage = 0;
 
     // Circles State: Community | Friends | Family
-    let circleSegment = "community"; // community | friends | family
+    let circleSegment = "community";
     let selectedCommunityGroup = "Keyodhoo Community";
     let selectedFriendGroup = "Weekend Divers";
     let selectedFamilyGroup = "Immediate Family";
-    let groupActivityTab = "all"; // 'all' | 'trips' | 'mini_events' | 'medical' | 'sports'
+    let groupActivityTab = "all";
 
-    let eventSegment = "events"; // events | trips
+    let eventSegment = "events";
     let eventFilter = "all";
     let boardFilter = "all";
     let splitBillCircleType = "Family Groups";
     let activeWeddingId = null;
     let selectedItemTime = "4:30 PM";
 
-    let communityGroups = JSON.parse(localStorage.getItem("ekueku_comm_groups_v5")) || [
+    let communityGroups = JSON.parse(localStorage.getItem("ekueku_comm_groups_v6")) || [
       { id: "cg-1", name: "Keyodhoo Community", island: "Keyodhoo" },
       { id: "cg-2", name: "Vaavu Atoll Hub", island: "Felidhoo" },
       { id: "cg-3", name: "Maafushi Circle", island: "Maafushi" }
     ];
 
-    let friendCircles = JSON.parse(localStorage.getItem("ekueku_friend_groups_v5")) || [
+    let friendCircles = JSON.parse(localStorage.getItem("ekueku_friend_groups_v6")) || [
       { id: "fr-1", name: "Weekend Divers", members: ["Ibrahim", "Tariq", "Nimal"] },
       { id: "fr-2", name: "Harbour Coffee Crew", members: ["Ibrahim", "Aiman", "Zain"] }
     ];
 
-    let familyGroups = JSON.parse(localStorage.getItem("ekueku_family_groups_v5")) || [
+    let familyGroups = JSON.parse(localStorage.getItem("ekueku_family_groups_v6")) || [
       { id: "fg-1", name: "Immediate Family", members: ["Ibrahim", "Sarah", "Zayan"] },
       { id: "fg-2", name: "Spouse's Family", members: ["Sarah", "Mariyam", "Hassan"] },
       { id: "fg-3", name: "Dad's Side", members: ["Ahmed", "Fathimath"] },
       { id: "fg-4", name: "Mom's Side", members: ["Amina", "Aminath"] }
     ];
 
-    let punkyEvents = JSON.parse(localStorage.getItem("ekueku_punky_v5")) || [
+    let punkyEvents = JSON.parse(localStorage.getItem("ekueku_punky_v6")) || [
       {
         id: "pk-1",
         title: "Keyodhoo Night Reef & BBQ Festival",
@@ -2383,7 +2370,7 @@
       }
     ];
 
-    let tabs = JSON.parse(localStorage.getItem("ekueku_tabs_v5")) || {
+    let tabs = JSON.parse(localStorage.getItem("ekueku_tabs_v6")) || {
       events: [
         { id: "all", label: "All" },
         { id: "Weddings", label: "Weddings" },
@@ -2409,7 +2396,7 @@
     let tabTargetSection = "events";
     let toastTimer = null;
 
-    let scorePlayers = JSON.parse(localStorage.getItem("ekueku_scores_v5")) || [
+    let scorePlayers = JSON.parse(localStorage.getItem("ekueku_scores_v6")) || [
       { name: "Ibrahim", score: 14 },
       { name: "Tariq", score: 11 },
       { name: "Sarah", score: 16 }
@@ -2419,7 +2406,6 @@
     let lastDiceRoll = null;
 
     const STARTER_ITEMS = [
-      // Community group activities (Favorites displayed by default)
       {
         section: "group_activity",
         category: "sports",
@@ -2447,7 +2433,6 @@
         completed: false,
         payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Get Together", fav: false, userJoined: false }
       },
-      // Friends group activities
       {
         section: "group_activity",
         category: "trips",
@@ -2466,7 +2451,6 @@
         completed: false,
         payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Birthday", fav: false, userJoined: false }
       },
-      // Family group activities (includes Medical: Medication, Appointments, Reports & Documents)
       {
         section: "group_activity",
         category: "trips",
@@ -2512,7 +2496,6 @@
         completed: false,
         payload: { groupType: "family", groupName: "Immediate Family", subType: "Swim", fav: false, userJoined: false }
       },
-      // Events & Trips Hub
       {
         section: "events",
         category: "Weddings",
@@ -2547,7 +2530,6 @@
           ]
         }
       },
-      // Split Bills
       {
         section: "expenses",
         category: "Split Bill",
@@ -2557,7 +2539,6 @@
         completed: false,
         payload: { circleType: "Family Groups", circleName: "Immediate Family", splitCount: 3 }
       },
-      // Notice Board
       {
         section: "board",
         category: "Lost & Found",
@@ -2570,11 +2551,16 @@
     ];
 
     async function initData() {
-      const cached = localStorage.getItem("ekueku_items_cache_v5");
+      const cached = localStorage.getItem("ekueku_items_cache_v6");
       if (cached) {
         items = JSON.parse(cached);
         renderAll();
+      } else {
+        items = STARTER_ITEMS.map((it, idx) => ({ ...it, id: "local-" + idx }));
+        renderAll();
       }
+
+      if (!sb) return;
       try {
         const { data, error } = await sb.from("atoll_items").select("*").order("created_at", { ascending: false });
         if (error) throw error;
@@ -2584,18 +2570,13 @@
         } else {
           items = data;
         }
-        localStorage.setItem("ekueku_items_cache_v5", JSON.stringify(items));
+        localStorage.setItem("ekueku_items_cache_v6", JSON.stringify(items));
         renderAll();
-      } catch (err) {
-        if (!items.length) {
-          items = STARTER_ITEMS.map((it, idx) => ({ ...it, id: "local-" + idx }));
-          renderAll();
-        }
-      }
+      } catch (err) {}
     }
 
     function persistCache() {
-      localStorage.setItem("ekueku_items_cache_v5", JSON.stringify(items));
+      localStorage.setItem("ekueku_items_cache_v6", JSON.stringify(items));
     }
 
     async function createItemInDB(newItem) {
@@ -2603,6 +2584,7 @@
       items.unshift({ ...newItem, id: tempId, created_at: new Date().toISOString() });
       persistCache();
       renderAll();
+      if (!sb) return;
       try {
         const { data, error } = await sb.from("atoll_items").insert([newItem]).select().single();
         if (!error && data) {
@@ -2617,6 +2599,7 @@
       items = items.map(i => (i.id === id ? { ...i, ...patch } : i));
       persistCache();
       renderAll();
+      if (!sb) return;
       if (!String(id).startsWith("temp-") && !String(id).startsWith("local-")) {
         try { await sb.from("atoll_items").update(patch).eq("id", id); } catch (e) {}
       }
@@ -2630,6 +2613,7 @@
       persistCache();
       renderAll();
       showToast("Removed item", true);
+      if (!sb) return;
       if (!String(id).startsWith("temp-") && !String(id).startsWith("local-")) {
         try { await sb.from("atoll_items").delete().eq("id", id); } catch (e) {}
       }
@@ -2649,6 +2633,10 @@
     async function resetDemoSeed() {
       closeModal("settingsModal");
       showToast("Restoring demo data...");
+      items = STARTER_ITEMS.map((it, idx) => ({ ...it, id: "local-" + idx }));
+      persistCache();
+      renderAll();
+      if (!sb) return;
       try {
         await sb.from("atoll_items").delete().neq("section", "_none_");
         const { data } = await sb.from("atoll_items").insert(STARTER_ITEMS).select();
@@ -2658,11 +2646,7 @@
           renderAll();
           showToast("Demo data restored");
         }
-      } catch (e) {
-        items = STARTER_ITEMS.map((it, idx) => ({ ...it, id: "local-" + idx }));
-        persistCache();
-        renderAll();
-      }
+      } catch (e) {}
     }
 
     // =========================================================
@@ -2685,7 +2669,7 @@
     }
 
     // =========================================================
-    // 4. PUNKY EVENTS (Organizer-Listed Events on Home)
+    // 4. PUNKY EVENTS
     // =========================================================
     function openPunkyEventsModal(focusForm = false) {
       toggleFab(false);
@@ -2717,7 +2701,7 @@
 
     function togglePunkyRSVP(id) {
       punkyEvents = punkyEvents.map(p => p.id === id ? { ...p, joined: !p.joined } : p);
-      localStorage.setItem("ekueku_punky_v5", JSON.stringify(punkyEvents));
+      localStorage.setItem("ekueku_punky_v6", JSON.stringify(punkyEvents));
       renderPunkyEventsList();
       showToast("Updated Punky RSVP");
     }
@@ -2736,7 +2720,7 @@
         fee,
         joined: false
       });
-      localStorage.setItem("ekueku_punky_v5", JSON.stringify(punkyEvents));
+      localStorage.setItem("ekueku_punky_v6", JSON.stringify(punkyEvents));
       document.getElementById("punkyTitleInput").value = "";
       document.getElementById("punkyFeeInput").value = "";
       renderPunkyEventsList();
@@ -2766,7 +2750,7 @@
     function toggleFavoriteIsland(islandName) {
       if (favoriteIslands.includes(islandName)) favoriteIslands = favoriteIslands.filter(x => x !== islandName);
       else favoriteIslands.push(islandName);
-      localStorage.setItem("ekueku_fav_islands_v5", JSON.stringify(favoriteIslands));
+      localStorage.setItem("ekueku_fav_islands_v6", JSON.stringify(favoriteIslands));
       renderDiscoverBody();
     }
 
@@ -2839,7 +2823,7 @@
     }
 
     // =========================================================
-    // 6. RENDERING SCREENS (Circles with Dropdown + Activity Tabs)
+    // 6. RENDERING SCREENS
     // =========================================================
     function renderAll() {
       renderHome();
@@ -2888,7 +2872,7 @@
 
     function setCircleSegment(seg) {
       circleSegment = seg;
-      groupActivityTab = "all"; // Display favorite activities by default for the selected group
+      groupActivityTab = "all";
       document.querySelectorAll("[data-cseg]").forEach(b => b.classList.toggle("active", b.dataset.cseg === seg));
       renderCircles();
       attachCardSwipeGestures();
@@ -2919,7 +2903,6 @@
 
       const activeGroup = getActiveGroupName();
 
-      // Group dropdown + New Group button
       const groupPickerHtml = `
         <div class="group-selector-row">
           <select class="glass-input" onchange="onGroupDropdownChange(this.value)" aria-label="Select Group">
@@ -2929,7 +2912,6 @@
         </div>
       `;
 
-      // Activity tabs: Trips | Mini Events | Medical (Family only) | Sports
       const activityTabs = [
         { id: "all", label: "Favourites" },
         { id: "trips", label: "Trips" },
@@ -2947,11 +2929,9 @@
         </div>
       `;
 
-      // Filter items for this group
       let list = items.filter(i => i.section === "group_activity" && i.payload?.groupName === activeGroup);
 
       if (groupActivityTab === "all") {
-        // Display favorite activities by default (fallback to all group items if none starred)
         const favs = list.filter(i => i.payload?.fav);
         if (favs.length) list = favs;
       } else {
@@ -2997,7 +2977,7 @@
       `);
     }
 
-    // EVENTS & TRIPS COMBINED
+    // EVENTS & TRIPS
     function setEventSegment(seg) {
       eventSegment = seg;
       document.querySelectorAll("[data-eseg]").forEach(b => b.classList.toggle("active", b.dataset.eseg === seg));
@@ -3251,7 +3231,7 @@
 
     function adjustPlayerScore(idx, delta) {
       scorePlayers[idx].score += delta;
-      localStorage.setItem("ekueku_scores_v5", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v6", JSON.stringify(scorePlayers));
       renderGames();
     }
 
@@ -3259,13 +3239,13 @@
       const name = prompt("Player name:");
       if (!name) return;
       scorePlayers.push({ name: name.trim(), score: 0 });
-      localStorage.setItem("ekueku_scores_v5", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v6", JSON.stringify(scorePlayers));
       renderGames();
     }
 
     function resetScores() {
       scorePlayers = scorePlayers.map(p => ({ ...p, score: 0 }));
-      localStorage.setItem("ekueku_scores_v5", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v6", JSON.stringify(scorePlayers));
       renderGames();
     }
 
@@ -3319,11 +3299,9 @@
       updateItemInDB(id, { completed: !it.completed });
     }
 
-    // Group Activity Modal (Trips, Mini Events, Medical for Family, Sports)
     function openGroupActivityModal() {
       toggleFab(false);
       const tSel = document.getElementById("gaTypeSelect");
-      // Hide medical if not in Family segment
       Array.from(tSel.options).forEach(opt => {
         if (opt.value === "medical") opt.disabled = (circleSegment !== "family");
       });
@@ -3543,7 +3521,7 @@
       const name = document.getElementById("newTabNameInput").value.trim();
       if (!name) return;
       tabs[tabTargetSection].push({ id: name, label: name });
-      localStorage.setItem("ekueku_tabs_v5", JSON.stringify(tabs));
+      localStorage.setItem("ekueku_tabs_v6", JSON.stringify(tabs));
       if (tabTargetSection === "events") eventFilter = name;
       if (tabTargetSection === "board") boardFilter = name;
       closeModal("tabModal");
@@ -3568,15 +3546,15 @@
 
       if (creatingGroupType === "community") {
         communityGroups.push({ id: "cg-" + Date.now(), name, island: selectedLocationFilter });
-        localStorage.setItem("ekueku_comm_groups_v5", JSON.stringify(communityGroups));
+        localStorage.setItem("ekueku_comm_groups_v6", JSON.stringify(communityGroups));
         selectedCommunityGroup = name;
       } else if (creatingGroupType === "friends") {
         friendCircles.push({ id: "fr-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
-        localStorage.setItem("ekueku_friend_groups_v5", JSON.stringify(friendCircles));
+        localStorage.setItem("ekueku_friend_groups_v6", JSON.stringify(friendCircles));
         selectedFriendGroup = name;
       } else {
         familyGroups.push({ id: "fg-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
-        localStorage.setItem("ekueku_family_groups_v5", JSON.stringify(familyGroups));
+        localStorage.setItem("ekueku_family_groups_v6", JSON.stringify(familyGroups));
         selectedFamilyGroup = name;
       }
 
