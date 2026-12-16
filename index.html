@@ -2075,10 +2075,21 @@
     // =========================================================
     // 0. SPLASH, INTRO & TIMED REGISTRATION GATE
     // =========================================================
-    setTimeout(() => {
-      const s = document.getElementById("splashScreen");
-      if (s) s.classList.add("hidden");
-    }, 900);
+    function dismissSplash() {
+      try {
+        var s = document.getElementById("splashScreen");
+        if (s) {
+          s.classList.add("hidden");
+          s.style.opacity = "0";
+          s.style.visibility = "hidden";
+          s.style.pointerEvents = "none";
+          s.style.display = "none";
+        }
+      } catch (e) {}
+    }
+    setTimeout(dismissSplash, 700);
+    window.addEventListener("load", function() { setTimeout(dismissSplash, 300); });
+    document.addEventListener("DOMContentLoaded", function() { setTimeout(dismissSplash, 500); });
 
     let userAccount = JSON.parse(localStorage.getItem("ekueku_account_v6")) || {
       registered: false,
@@ -3666,12 +3677,23 @@
     }
 
     function escapeAttr(str) {
-      return String(str).replace(/'/g, "\'").replace(/"/g, "&quot;");
+      return String(str).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
     }
 
     // Boot
     checkOnboardingState();
     initData();
+  </script>
+
+  <script>
+    setTimeout(function() {
+      var sp = document.getElementById("splashScreen");
+      if (sp) {
+        sp.style.display = "none";
+        sp.style.visibility = "hidden";
+        sp.style.pointerEvents = "none";
+      }
+    }, 1200);
   </script>
 </body>
 </html>
