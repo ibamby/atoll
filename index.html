@@ -2107,11 +2107,7 @@
     let discoverTab = "islands";
     let guestTimerHandle = null;
 
-    const ATOLL_DIRECTORY = [
-      { atoll: "Vaavu Atoll", islands: ["Keyodhoo", "Felidhoo", "Thinadhoo", "Fulidhoo", "Rakeedhoo"] },
-      { atoll: "Kaafu Atoll", islands: ["Maafushi", "Guraidhoo", "Thulusdhoo", "Malé"] },
-      { atoll: "Baa Atoll", islands: ["Eydhafushi", "Dharavandhoo", "Thulhaadhoo"] }
-    ];
+
 
     function checkOnboardingState() {
       document.getElementById("headerIslandLabel").textContent = selectedLocationFilter;
@@ -2319,6 +2315,11 @@
     // =========================================================
     // 2. SUPABASE & STATE
     // =========================================================
+    const ATOLL_DIRECTORY = [
+      { atoll: "Vaavu Atoll", islands: ["Keyodhoo", "Felidhoo", "Thinadhoo", "Fulidhoo", "Rakeedhoo"] },
+      { atoll: "Kaafu Atoll", islands: ["Maafushi", "Guraidhoo", "Thulusdhoo", "Malé"] },
+      { atoll: "Baa Atoll", islands: ["Eydhafushi", "Dharavandhoo", "Thulhaadhoo"] }
+    ];
     const SUPABASE_URL = "https://obojzjxvovqgkwutxyps.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_HHAp9AMaoJfZ-DWlrSl-pw_hp2QNbVj";
     let sb = null;
@@ -2741,11 +2742,7 @@
     // =========================================================
     // 5. DISCOVER COMMUNITY MODAL
     // =========================================================
-    const ATOLL_DIRECTORY = [
-      { atoll: "Vaavu Atoll", islands: ["Keyodhoo", "Felidhoo", "Thinadhoo", "Fulidhoo", "Rakeedhoo"] },
-      { atoll: "Kaafu Atoll", islands: ["Maafushi", "Guraidhoo", "Thulusdhoo", "Malé"] },
-      { atoll: "Baa Atoll", islands: ["Eydhafushi", "Dharavandhoo", "Thulhaadhoo"] }
-    ];
+
 
     function openDiscoverModal() {
       renderDiscoverBody();
@@ -2865,6 +2862,7 @@
       const grpActs = items.filter(i => i.section === "group_activity");
       const evs = items.filter(i => i.section === "events");
       const brd = items.filter(i => i.section === "board");
+      const bills = items.filter(i => i.section === "expenses");
 
       document.getElementById("statCircles").textContent = grpActs.length;
       document.getElementById("statEvents").textContent = evs.length;
@@ -2873,10 +2871,31 @@
       let html = "";
       const urgent = brd.find(i => i.payload?.urgent);
       if (urgent) html += renderBoardCard(urgent);
-      const favAct = grpActs.find(i => i.payload?.fav);
-      if (favAct) html += renderGroupActivityCard(favAct);
-      const ev = evs.find(i => i.category !== "Trips");
-      if (ev) html += renderEventCard(ev);
+
+      const favActs = grpActs.filter(i => i.payload?.fav);
+      favActs.slice(0, 2).forEach(act => {
+        html += renderGroupActivityCard(act);
+      });
+
+      evs.filter(i => i.category !== "Trips").slice(0, 1).forEach(ev => {
+        html += renderEventCard(ev);
+      });
+
+      const trip = evs.find(i => i.category === "Trips");
+      if (trip) html += renderTripCard(trip);
+
+      bills.slice(0, 1).forEach(b => {
+        html += wrapSwipeCard(b.id, `
+          <div class="glass-card cat-family">
+            <div class="card-top">
+              <span class="card-tag">${svgIcon("bill", 14)} ${escapeHtml(b.category || "Split Bill")}</span>
+              <span class="swipe-hint" onclick="nudgeSwipe('${b.id}')">Edit</span>
+            </div>
+            <h3 class="card-title">${escapeHtml(b.title)}</h3>
+            <p class="card-meta" style="margin-bottom:0;">${escapeHtml(b.meta || "")} • <strong>${formatMoney(b.amount)}</strong></p>
+          </div>
+        `);
+      });
 
       document.getElementById("homeFeed").innerHTML = html;
     }
