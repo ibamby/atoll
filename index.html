@@ -56,7 +56,7 @@
     :root {
       --bg-navy: #060A18;
       --bg-surface: rgba(14, 22, 46, 0.80);
-      --bg-glass: rgba(20, 31, 61, 0.70);
+      --bg-glass: rgba(20, 31, 61, 0.72);
       --border-glass: rgba(148, 163, 184, 0.17);
       --cyan: #00F5D4;
       --cobalt: #0052FF;
@@ -174,9 +174,7 @@
       padding: calc(18px + env(safe-area-inset-top)) 20px calc(28px + env(safe-area-inset-bottom));
     }
 
-    .full-overlay.open {
-      display: flex;
-    }
+    .full-overlay.open { display: flex; }
 
     .overlay-inner {
       width: 100%;
@@ -231,7 +229,7 @@
       overflow-x: hidden;
     }
 
-    /* Top Header with Larger EKU-EKU Logo & Location/Discover Dropdown */
+    /* Top Header */
     .app-header {
       flex-shrink: 0;
       display: flex;
@@ -277,11 +275,6 @@
       max-width: 165px;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .island-switcher-btn:active {
-      border-color: var(--cyan);
-      background: rgba(0, 245, 212, 0.12);
     }
 
     .header-actions {
@@ -354,13 +347,8 @@
       scrollbar-width: none;
     }
 
-    .screen::-webkit-scrollbar {
-      display: none;
-    }
-
-    .screen.active {
-      display: block;
-    }
+    .screen::-webkit-scrollbar { display: none; }
+    .screen.active { display: block; }
 
     .section-head {
       display: flex;
@@ -393,16 +381,10 @@
       border-radius: 16px;
       background: rgba(11, 18, 38, 0.92);
       border: 1px solid var(--border-glass);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
-    .segmented-bar.two-col {
-      grid-template-columns: repeat(2, 1fr);
-    }
-
-    .segmented-bar.four-col {
-      grid-template-columns: repeat(4, 1fr);
-    }
+    .segmented-bar.two-col { grid-template-columns: repeat(2, 1fr); }
 
     .seg-btn {
       padding: 10px 6px;
@@ -421,25 +403,31 @@
     }
 
     .seg-btn.active {
-      background: rgba(255, 255, 255, 0.13);
+      background: rgba(255, 255, 255, 0.14);
       color: #FFFFFF;
       font-weight: 700;
     }
 
-    /* Horizontal Filter Pill Bar (with full left padding so Favourites never clips) */
+    /* Group Selector Row (Dropdown + New Group Button) */
+    .group-selector-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* Horizontal Filter Pill Bar */
     .pill-bar {
       display: flex;
       align-items: center;
       gap: 8px;
       overflow-x: auto;
-      padding: 2px 4px 14px 4px;
+      padding: 2px 4px 12px 4px;
       scrollbar-width: none;
       -webkit-overflow-scrolling: touch;
     }
 
-    .pill-bar::-webkit-scrollbar {
-      display: none;
-    }
+    .pill-bar::-webkit-scrollbar { display: none; }
 
     .pill {
       flex-shrink: 0;
@@ -478,35 +466,6 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    /* Inline One-Tap Service Quick Bar inside Group Workspace */
-    .group-quick-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-      margin-bottom: 14px;
-    }
-
-    .quick-service-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 10px 4px;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      background: rgba(20, 31, 61, 0.78);
-      color: #F8FAFC;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .quick-service-btn:active {
-      border-color: var(--cyan);
-      background: rgba(0, 245, 212, 0.12);
     }
 
     /* Category Color-Coded Cards */
@@ -581,6 +540,10 @@
       background: linear-gradient(155deg, rgba(78, 52, 18, 0.55), rgba(11, 17, 36, 0.94));
       border-color: rgba(245, 158, 11, 0.36);
     }
+    .glass-card.cat-punky {
+      background: linear-gradient(155deg, rgba(88, 28, 76, 0.56), rgba(11, 17, 36, 0.94));
+      border-color: rgba(244, 114, 182, 0.42);
+    }
     .glass-card.cat-board {
       background: linear-gradient(155deg, rgba(52, 34, 88, 0.55), rgba(11, 17, 36, 0.94));
       border-color: rgba(167, 139, 250, 0.34);
@@ -619,6 +582,7 @@
     .cat-sports .card-tag { color: #6EE7B7; }
     .cat-outings .card-tag, .cat-trips .card-tag { color: #7DD3FC; }
     .cat-events .card-tag { color: #FCD34D; }
+    .cat-punky .card-tag { color: #F9A8D4; }
     .cat-board .card-tag { color: #C4B5FD; }
     .cat-urgent .card-tag { color: #FDA4AF; }
     .cat-family .card-tag { color: #6EE7B7; }
@@ -676,7 +640,6 @@
       margin: 0 0 12px;
     }
 
-    /* Buttons */
     .btn-row {
       display: flex;
       gap: 8px;
@@ -723,7 +686,6 @@
       white-space: nowrap;
     }
 
-    /* Progress & Roster */
     .roster-row {
       display: flex;
       align-items: center;
@@ -751,12 +713,12 @@
       transition: width 0.25s ease;
     }
 
-    /* Inputs & Date Picker Triggers */
+    /* Inputs & Calendar Triggers */
     .glass-input {
       flex: 1;
       min-width: 0;
       width: 100%;
-      padding: 12px 14px;
+      padding: 11px 14px;
       border-radius: 14px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background-color: #0B132B !important;
@@ -798,7 +760,6 @@
       text-align: left;
     }
 
-    /* Interactive Calendar Popup Grid */
     .cal-header {
       display: flex;
       align-items: center;
@@ -836,24 +797,18 @@
       cursor: pointer;
     }
 
-    .cal-day.empty {
-      background: transparent;
-      pointer-events: none;
-    }
-
+    .cal-day.empty { background: transparent; pointer-events: none; }
     .cal-day.selected, .cal-day.range-start, .cal-day.range-end {
       background: var(--cyan);
       color: #04101E;
       font-weight: 800;
     }
-
     .cal-day.in-range {
       background: rgba(0, 245, 212, 0.18);
       border-color: rgba(0, 245, 212, 0.35);
       color: #FFFFFF;
     }
 
-    /* Quick Time Chips (Zero keyboard typing) */
     .chip-select-row {
       display: flex;
       flex-wrap: wrap;
@@ -938,10 +893,7 @@
       cursor: pointer;
     }
 
-    .reorder-btn:disabled {
-      opacity: 0.25;
-      pointer-events: none;
-    }
+    .reorder-btn:disabled { opacity: 0.25; pointer-events: none; }
 
     /* Trip Timeline */
     .trip-timeline {
@@ -991,12 +943,12 @@
       color: var(--text-body);
     }
 
-    /* Home Pulse */
+    /* Home Pulse & Punky Events Strip */
     .pulse-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .pulse-tile {
@@ -1034,6 +986,19 @@
       margin-bottom: 14px;
       font-size: 13px;
       color: var(--text-body);
+    }
+
+    .punky-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(88, 28, 76, 0.52), rgba(20, 31, 61, 0.85));
+      border: 1px solid rgba(244, 114, 182, 0.36);
+      margin-bottom: 14px;
+      cursor: pointer;
     }
 
     /* FAB */
@@ -1370,8 +1335,8 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
           </div>
           <div>
-            <div style="font-weight:700;font-size:14.5px;">Unified Circles & Group Workspaces</div>
-            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Each family group and friend circle has its own shopping list, medical log, split bills, and events.</div>
+            <div style="font-weight:700;font-size:14.5px;">Group Workspaces & Activity Tabs</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Select any community, friend, or family group to view Trips, Mini Events, Sports, and Family Medical.</div>
           </div>
         </div>
         <div class="intro-feature">
@@ -1379,8 +1344,8 @@
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
           </div>
           <div>
-            <div style="font-weight:700;font-size:14.5px;">Discover Atolls & Islands</div>
-            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Browse nearby islands and atolls, bookmark favourites, and plan trips with calendar date pickers.</div>
+            <div style="font-weight:700;font-size:14.5px;">Discover Atolls, Islands & Punky Events</div>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:2px;">Browse islands and atolls, pin favourites, and explore organizer-listed Punky events.</div>
           </div>
         </div>
       </div>
@@ -1440,7 +1405,7 @@
           <input id="profPhoneInput" class="glass-input" type="tel" placeholder="+960 7XX XXXX" />
         </div>
         <div class="field-group" style="margin-bottom:0;">
-          <label class="field-label">Birthday (Tap to Pick)</label>
+          <label class="field-label">Birthday (Calendar)</label>
           <button type="button" class="picker-trigger" onclick="openCalendarPicker('single', 'profBirthday')">
             <span id="profBirthdayDisplay">Select Date</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
@@ -1455,9 +1420,6 @@
             <option value="Vaavu Atoll">Vaavu Atoll</option>
             <option value="Kaafu Atoll">Kaafu Atoll</option>
             <option value="Baa Atoll">Baa Atoll</option>
-            <option value="Alif Alif Atoll">Alif Alif Atoll</option>
-            <option value="Alif Dhaal Atoll">Alif Dhaal Atoll</option>
-            <option value="Addu Atoll">Addu Atoll</option>
             <option value="Malé City">Malé City</option>
           </select>
         </div>
@@ -1486,7 +1448,7 @@
 
   <!-- Main App Shell -->
   <div class="app-shell">
-    <!-- Top Header with Bigger EKU-EKU Logo + Discover / Island / Favourites Dropdown -->
+    <!-- Top Header -->
     <header class="app-header">
       <div class="brand-group">
         <img
@@ -1515,13 +1477,29 @@
 
     <!-- Main Viewport -->
     <main id="viewport" class="viewport">
-      <!-- SCREEN 0: HOME -->
+      <!-- SCREEN 0: HOME (With Punky Events Hub Access) -->
       <section id="screen-home" class="screen active" data-index="0">
         <div class="section-head">
           <div>
             <h1 id="homeTitle" class="section-title">Today on Keyodhoo</h1>
-            <p id="homeSub" class="section-sub">Island pulse, active circles & upcoming plans</p>
+            <p class="section-sub">Island pulse, punky events & active circles</p>
           </div>
+          <button class="icon-btn" onclick="openPunkyEventsModal()" aria-label="Punky Events" title="Punky Events">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F9A8D4" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </button>
+        </div>
+
+        <div class="punky-banner" onclick="openPunkyEventsModal()">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <div class="intro-icon-box" style="color:#F9A8D4;border-color:rgba(244,114,182,0.35);background:rgba(244,114,182,0.12);">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:14px;color:#FFFFFF;">Punky Events</div>
+              <div style="font-size:12px;color:#F9A8D4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Featured organizer listings in your communities</div>
+            </div>
+          </div>
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#F9A8D4" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
         </div>
 
         <div class="weather-strip">
@@ -1550,21 +1528,19 @@
         <div id="homeFeed" class="card-list"></div>
       </section>
 
-      <!-- SCREEN 1: UNIFIED CIRCLES (Community | Friends | Family Groups + Group Workspaces) -->
+      <!-- SCREEN 1: UNIFIED CIRCLES (Community | Friends | Family Groups + Group Dropdown & Activity Tabs) -->
       <section id="screen-circles" class="screen" data-index="1">
-        <div id="circlesTopBar">
-          <div class="section-head">
-            <div>
-              <h1 class="section-title">Circles</h1>
-              <p class="section-sub">Community, friends & family workspaces</p>
-            </div>
+        <div class="section-head">
+          <div>
+            <h1 class="section-title">Circles</h1>
+            <p class="section-sub">Choose a group & manage its activities</p>
           </div>
+        </div>
 
-          <div class="segmented-bar">
-            <button class="seg-btn active" data-cseg="community" onclick="setCircleSegment('community')">Community</button>
-            <button class="seg-btn" data-cseg="friends" onclick="setCircleSegment('friends')">Friends</button>
-            <button class="seg-btn" data-cseg="family" onclick="setCircleSegment('family')">Family Groups</button>
-          </div>
+        <div class="segmented-bar">
+          <button class="seg-btn active" data-cseg="community" onclick="setCircleSegment('community')">Community</button>
+          <button class="seg-btn" data-cseg="friends" onclick="setCircleSegment('friends')">Friends</button>
+          <button class="seg-btn" data-cseg="family" onclick="setCircleSegment('family')">Family</button>
         </div>
 
         <div id="circlesBody"></div>
@@ -1611,22 +1587,16 @@
       </section>
     </main>
 
-    <!-- Context-Aware Floating Action Button -->
+    <!-- Floating Action Button -->
     <div id="fabBackdrop" class="fab-backdrop" onclick="toggleFab(false)"></div>
     <div class="fab-wrap">
       <div id="fabMenu" class="fab-menu">
         <div class="fab-menu-label">Quick Create</div>
-        <button class="fab-item" onclick="openItemModal('circles')">
+        <button class="fab-item" onclick="openGroupActivityModal()">
           <span class="fab-item-icon">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
           </span>
-          <span>New Circle / Activity</span>
-        </button>
-        <button class="fab-item" onclick="openItemModal('events')">
-          <span class="fab-item-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          </span>
-          <span>New Event</span>
+          <span>New Group Activity</span>
         </button>
         <button class="fab-item" onclick="openTripModal()">
           <span class="fab-item-icon">
@@ -1640,17 +1610,11 @@
           </span>
           <span>New Split Bill</span>
         </button>
-        <button class="fab-item" onclick="openGroupServiceModal('shopping')">
-          <span class="fab-item-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <button class="fab-item" onclick="openPunkyEventsModal(true)">
+          <span class="fab-item-icon" style="color:#F9A8D4;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
           </span>
-          <span>Add Shopping Item</span>
-        </button>
-        <button class="fab-item" onclick="openGroupServiceModal('health')">
-          <span class="fab-item-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-          </span>
-          <span>Add Medical / Care</span>
+          <span>List Punky Event</span>
         </button>
         <button class="fab-item" onclick="openItemModal('board')">
           <span class="fab-item-icon">
@@ -1690,7 +1654,45 @@
   </div>
 
   <!-- =========================================================
-       DISCOVER COMMUNITY, ATOLLS, ISLANDS & FAVOURITES MODAL
+       PUNKY EVENTS MODAL (Organizer-Listed Events in Communities)
+  ========================================================= -->
+  <div id="punkyModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('punkyModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Punky Events</h2>
+        <button class="close-btn-lg" onclick="closeModal('punkyModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="card-meta">Paid organizer listings across communities you belong to or observe.</p>
+
+      <div id="punkyListContainer" class="card-list" style="margin-bottom:16px;"></div>
+
+      <div class="intro-hero-card" style="margin:0;padding:15px;">
+        <div style="font-weight:700;font-size:14px;margin-bottom:10px;color:#F9A8D4;">List a Paid Organizer Punky Event</div>
+        <div class="field-group">
+          <input id="punkyTitleInput" class="glass-input" type="text" placeholder="Event name (e.g., Sunset Reef DJ & BBQ)" />
+        </div>
+        <div class="field-row-2">
+          <div class="field-group" style="margin-bottom:0;">
+            <select id="punkyCommunitySelect" class="glass-input">
+              <option value="Keyodhoo Community">Keyodhoo Community</option>
+              <option value="Vaavu Atoll Hub">Vaavu Atoll Hub</option>
+              <option value="Maafushi Circle">Maafushi Circle</option>
+              <option value="Malé Nightlife">Malé Nightlife</option>
+            </select>
+          </div>
+          <div class="field-group" style="margin-bottom:0;">
+            <input id="punkyFeeInput" class="glass-input" type="number" placeholder="Listing Fee" />
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="addPunkyEventListing()">Publish Punky Listing</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       DISCOVER COMMUNITY MODAL
   ========================================================= -->
   <div id="discoverModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('discoverModal')">
     <div class="sheet">
@@ -1712,7 +1714,7 @@
   </div>
 
   <!-- =========================================================
-       POPUP CALENDAR PICKER (Single Date or Date Range)
+       POPUP CALENDAR PICKER
   ========================================================= -->
   <div id="calendarModal" class="modal-backdrop" style="z-index:130;" onclick="if(event.target===this) closeModal('calendarModal')">
     <div class="sheet">
@@ -1735,7 +1737,7 @@
         <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
       </div>
       <div id="calDaysGrid" class="cal-days"></div>
-      <div style="margin-top:16px;display:flex;gap:8px;">
+      <div style="margin-top:16px;">
         <button type="button" class="btn-primary" style="width:100%;" onclick="confirmCalendarSelection()">Done</button>
       </div>
     </div>
@@ -1776,7 +1778,7 @@
             <div id="settingsAccountSub" style="font-size:12.5px;color:var(--text-muted);">Guest Mode • Tap to Register</div>
           </div>
         </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
       </div>
 
       <div class="settings-row" style="cursor:default;">
@@ -1807,6 +1809,67 @@
           </div>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       GROUP ACTIVITY COMPOSER (Trips, Mini Events, Medical, Sports)
+  ========================================================= -->
+  <div id="groupActivityModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('groupActivityModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Add Group Activity</h2>
+        <button class="close-btn-lg" onclick="closeModal('groupActivityModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Activity Type</label>
+        <select id="gaTypeSelect" class="glass-input" onchange="onGaTypeChange()">
+          <option value="trips">Trips (Fishing Trip, Holiday, Picnic)</option>
+          <option value="mini_events">Mini Events (Birthday, Wedding, Get Together, Other)</option>
+          <option value="medical">Medical (Medication, Appointments, Reports & Documents)</option>
+          <option value="sports">Sports</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Sub-Category</label>
+        <select id="gaSubSelect" class="glass-input" onchange="onGaSubChange()"></select>
+      </div>
+
+      <div id="gaCustomSubGroup" class="field-group" style="display:none;">
+        <label class="field-label">Custom Event / Activity Name</label>
+        <input id="gaCustomSubInput" class="glass-input" type="text" placeholder="e.g., Coral Reef Cleanup, Eid Feast" />
+      </div>
+
+      <div class="field-group">
+        <label class="field-label">Title / Notes</label>
+        <input id="gaTitleInput" class="glass-input" type="text" placeholder="Enter title or details" />
+      </div>
+
+      <div class="field-row-2">
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Date (Calendar)</label>
+          <button type="button" class="picker-trigger" onclick="openCalendarPicker('single', 'gaDate')">
+            <span id="gaDateDisplay">Dec 18, 2026</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          </button>
+        </div>
+        <div class="field-group" style="margin-bottom:0;">
+          <label class="field-label">Time (Tap)</label>
+          <select id="gaTimeSelect" class="glass-input">
+            <option value="7:30 AM">7:30 AM</option>
+            <option value="8:00 AM">8:00 AM</option>
+            <option value="10:00 AM">10:00 AM</option>
+            <option value="4:30 PM" selected>4:30 PM</option>
+            <option value="7:30 PM">7:30 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="width:100%;margin-top:6px;" onclick="saveGroupActivity()">Save Activity</button>
     </div>
   </div>
 
@@ -1868,72 +1931,7 @@
   </div>
 
   <!-- =========================================================
-       GROUP SERVICE MODAL (Shopping Item or Medical / Care)
-  ========================================================= -->
-  <div id="groupServiceModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('groupServiceModal')">
-    <div class="sheet">
-      <div class="sheet-head">
-        <h2 id="gsModalTitle" class="sheet-title">Add Shopping Item</h2>
-        <button class="close-btn-lg" onclick="closeModal('groupServiceModal')" aria-label="Close">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-        </button>
-      </div>
-
-      <div class="field-group">
-        <label class="field-label">Group (Family or Friends)</label>
-        <select id="gsGroupSelect" class="glass-input"></select>
-      </div>
-
-      <div class="field-group">
-        <label id="gsTitleLabel" class="field-label">Item Name</label>
-        <input id="gsTitleInput" class="glass-input" type="text" placeholder="e.g., Yellowfin Tuna & Coconut Milk" />
-      </div>
-
-      <div id="gsShoppingRow" class="field-row-2">
-        <div class="field-group" style="margin-bottom:0;">
-          <label class="field-label">Priority</label>
-          <select id="gsPrioritySelect" class="glass-input">
-            <option value="High">High Priority</option>
-            <option value="Normal" selected>Normal</option>
-            <option value="Low">Low</option>
-          </select>
-        </div>
-        <div class="field-group" style="margin-bottom:0;">
-          <label class="field-label">Assign Member</label>
-          <select id="gsAssigneeSelect" class="glass-input"></select>
-        </div>
-      </div>
-
-      <div id="gsMedicalRow" style="display:none;">
-        <div class="field-row-2">
-          <div class="field-group" style="margin-bottom:0;">
-            <label class="field-label">Type</label>
-            <select id="gsMedTypeSelect" class="glass-input">
-              <option value="Medication">Medication</option>
-              <option value="Appointment">Appointment</option>
-              <option value="Checkup">Checkup</option>
-            </select>
-          </div>
-          <div class="field-group" style="margin-bottom:0;">
-            <label class="field-label">Date (Calendar)</label>
-            <button type="button" class="picker-trigger" onclick="openCalendarPicker('single', 'gsMedDate')">
-              <span id="gsMedDateDisplay">Daily / Today</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            </button>
-          </div>
-        </div>
-        <div class="field-group">
-          <label class="field-label">Time Slot (Tap to Select)</label>
-          <div class="chip-select-row" id="gsTimeChips"></div>
-        </div>
-      </div>
-
-      <button class="btn-primary" style="width:100%;" onclick="saveGroupServiceForm()">Save</button>
-    </div>
-  </div>
-
-  <!-- =========================================================
-       PLAN TRIP & DATE RANGE CALENDAR MODAL
+       PLAN TRIP MODAL
   ========================================================= -->
   <div id="tripModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('tripModal')">
     <div class="sheet">
@@ -1961,7 +1959,7 @@
         </div>
       </div>
       <div class="field-group">
-        <label class="field-label">First Flight / Ferry Leg</label>
+        <label class="field-label">First Leg / Route</label>
         <input id="tripLegInput" class="glass-input" type="text" placeholder="e.g., Malé (MLE) -> Kuala Lumpur (KUL)" />
       </div>
       <button class="btn-primary" style="width:100%;" onclick="saveTripForm()">Create Trip Plan</button>
@@ -1969,7 +1967,7 @@
   </div>
 
   <!-- =========================================================
-       CREATE / EDIT CIRCLE, EVENT OR BOARD ITEM (With Calendar & Quick Chips)
+       CREATE / EDIT ITEM MODAL
   ========================================================= -->
   <div id="itemModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('itemModal')">
     <div class="sheet">
@@ -1987,43 +1985,33 @@
         <label class="field-label">Title</label>
         <input id="itemTitleInput" class="glass-input" type="text" placeholder="Enter title" />
       </div>
-
-      <div id="itemEventScopeGroup" class="field-group" style="display:none;">
-        <label class="field-label">Visibility / Group</label>
-        <select id="itemEventScopeSelect" class="glass-input"></select>
-      </div>
-
       <div class="field-row-2">
         <div class="field-group" style="margin-bottom:0;">
           <label class="field-label">Date (Calendar)</label>
           <button type="button" class="picker-trigger" onclick="openCalendarPicker('single', 'itemDate')">
-            <span id="itemDateDisplay">Pick Date</span>
+            <span id="itemDateDisplay">Dec 18, 2026</span>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </button>
         </div>
         <div class="field-group" style="margin-bottom:0;">
-          <label class="field-label">Island / Atoll</label>
+          <label class="field-label">Island</label>
           <select id="itemIslandSelect" class="glass-input">
             <option value="Keyodhoo">Keyodhoo</option>
             <option value="Felidhoo">Felidhoo</option>
             <option value="Thinadhoo">Thinadhoo</option>
-            <option value="Fulidhoo">Fulidhoo</option>
             <option value="Maafushi">Maafushi</option>
             <option value="Malé">Malé</option>
           </select>
         </div>
       </div>
-
       <div class="field-group">
-        <label class="field-label">Time (Tap a Slot)</label>
+        <label class="field-label">Time (Tap)</label>
         <div class="chip-select-row" id="itemTimeChips"></div>
       </div>
-
       <div id="amountFieldGroup" class="field-group" style="display:none;">
         <label class="field-label">Price / Amount</label>
         <input id="itemAmountInput" class="glass-input" type="number" step="0.01" placeholder="0.00" />
       </div>
-
       <button class="btn-primary" style="width:100%;" onclick="saveItemForm()">Save</button>
     </div>
   </div>
@@ -2052,30 +2040,30 @@
       </div>
       <div class="field-group">
         <label class="field-label">Tab Name</label>
-        <input id="newTabNameInput" class="glass-input" type="text" placeholder="e.g., Diving, Charity, Graduation" />
+        <input id="newTabNameInput" class="glass-input" type="text" placeholder="e.g., Diving, Charity" />
       </div>
       <button class="btn-primary" style="width:100%;" onclick="confirmAddTab()">Add Tab</button>
     </div>
   </div>
 
-  <!-- Create Family Group Modal -->
-  <div id="familyGroupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('familyGroupModal')">
+  <!-- Create Group Modal (Community / Friends / Family) -->
+  <div id="groupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('groupModal')">
     <div class="sheet">
       <div class="sheet-head">
-        <h2 class="sheet-title">New Family Group</h2>
-        <button class="close-btn-lg" onclick="closeModal('familyGroupModal')" aria-label="Close">
+        <h2 id="groupModalTitle" class="sheet-title">Create New Group</h2>
+        <button class="close-btn-lg" onclick="closeModal('groupModal')" aria-label="Close">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
       <div class="field-group">
         <label class="field-label">Group Name</label>
-        <input id="fgNameInput" class="glass-input" type="text" placeholder="e.g., Spouse's Family, Dad's Side" />
+        <input id="newGroupNameInput" class="glass-input" type="text" placeholder="e.g., Dad's Side, Reef Anglers" />
       </div>
       <div class="field-group">
         <label class="field-label">Members (comma separated)</label>
-        <input id="fgMembersInput" class="glass-input" type="text" placeholder="e.g., Sarah, Mariyam, Hassan" />
+        <input id="newGroupMembersInput" class="glass-input" type="text" placeholder="e.g., Ibrahim, Sarah, Tariq" />
       </div>
-      <button class="btn-primary" style="width:100%;" onclick="saveNewFamilyGroup()">Create Family Group</button>
+      <button class="btn-primary" style="width:100%;" onclick="saveNewGroup()">Create Group</button>
     </div>
   </div>
 
@@ -2110,7 +2098,7 @@
       if (s) s.classList.add("hidden");
     }, 1050);
 
-    let userAccount = JSON.parse(localStorage.getItem("ekueku_account_v4")) || {
+    let userAccount = JSON.parse(localStorage.getItem("ekueku_account_v5")) || {
       registered: false,
       name: "Ibrahim Hassan",
       phone: "+960 777 1234",
@@ -2122,7 +2110,7 @@
     };
 
     let selectedLocationFilter = userAccount.island || "Keyodhoo";
-    let favoriteIslands = JSON.parse(localStorage.getItem("ekueku_fav_islands_v4")) || ["Keyodhoo", "Felidhoo"];
+    let favoriteIslands = JSON.parse(localStorage.getItem("ekueku_fav_islands_v5")) || ["Keyodhoo", "Felidhoo"];
     let discoverTab = "islands";
     let guestTimerHandle = null;
 
@@ -2209,7 +2197,7 @@
       const house = document.getElementById("profHouseInput").value.trim();
 
       userAccount = { ...userAccount, registered: true, name, phone, birthday, atoll, island, house };
-      localStorage.setItem("ekueku_account_v4", JSON.stringify(userAccount));
+      localStorage.setItem("ekueku_account_v5", JSON.stringify(userAccount));
       selectedLocationFilter = island;
       document.getElementById("headerIslandLabel").textContent = selectedLocationFilter;
       updateHomeLocationTitle();
@@ -2228,7 +2216,7 @@
 
     function changeCurrency(curr) {
       userAccount.currency = curr;
-      localStorage.setItem("ekueku_account_v4", JSON.stringify(userAccount));
+      localStorage.setItem("ekueku_account_v5", JSON.stringify(userAccount));
       renderAll();
       showToast(`Currency set to ${curr}`);
     }
@@ -2242,12 +2230,12 @@
     }
 
     // =========================================================
-    // 1. INTERACTIVE POPUP CALENDAR (Single Date & Date Range)
+    // 1. INTERACTIVE POPUP CALENDAR
     // =========================================================
-    let calMode = "single"; // "single" | "range"
+    let calMode = "single";
     let calTargetKey = "";
     let calViewYear = 2026;
-    let calViewMonth = 11; // 0-indexed (11 = December)
+    let calViewMonth = 11;
     let calSelectedStart = null;
     let calSelectedEnd = null;
 
@@ -2277,9 +2265,7 @@
       const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
 
       let cells = "";
-      for (let i = 0; i < firstDay; i++) {
-        cells += `<div class="cal-day empty"></div>`;
-      }
+      for (let i = 0; i < firstDay; i++) cells += `<div class="cal-day empty"></div>`;
       for (let d = 1; d <= daysInMonth; d++) {
         const ts = new Date(calViewYear, calViewMonth, d).getTime();
         let cls = "cal-day";
@@ -2325,8 +2311,8 @@
           document.getElementById("profBirthdayDisplay").textContent = formatTs(calSelectedStart);
         } else if (calTargetKey === "itemDate") {
           document.getElementById("itemDateDisplay").textContent = formatTs(calSelectedStart);
-        } else if (calTargetKey === "gsMedDate") {
-          document.getElementById("gsMedDateDisplay").textContent = formatTs(calSelectedStart);
+        } else if (calTargetKey === "gaDate") {
+          document.getElementById("gaDateDisplay").textContent = formatTs(calSelectedStart);
         } else if (calTargetKey === "tripRange") {
           const label = calSelectedEnd
             ? `${formatTsShort(calSelectedStart)} – ${formatTsShort(calSelectedEnd)}`
@@ -2338,35 +2324,66 @@
     }
 
     // =========================================================
-    // 2. SUPABASE & CORE DATA
+    // 2. SUPABASE & STATE
     // =========================================================
     const SUPABASE_URL = "https://obojzjxvovqgkwutxyps.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_HHAp9AMaoJfZ-DWlrSl-pw_hp2QNbVj";
     const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let currentPage = 0;
+
+    // Circles State: Community | Friends | Family
     let circleSegment = "community"; // community | friends | family
-    let selectedWorkspaceGroup = null; // { type: 'Family Groups' | 'Friends', name: string }
-    let workspaceTab = "shopping"; // shopping | medical | bills | events
+    let selectedCommunityGroup = "Keyodhoo Community";
+    let selectedFriendGroup = "Weekend Divers";
+    let selectedFamilyGroup = "Immediate Family";
+    let groupActivityTab = "all"; // 'all' | 'trips' | 'mini_events' | 'medical' | 'sports'
 
     let eventSegment = "events"; // events | trips
-    let eventGroupFilter = "all"; // 'all' | 'Public' | '<Group Name>'
-    let circleFilter = "all";
     let eventFilter = "all";
     let boardFilter = "all";
     let splitBillCircleType = "Family Groups";
     let activeWeddingId = null;
-
     let selectedItemTime = "4:30 PM";
-    let selectedMedTime = "8:00 AM";
 
-    const defaultTabs = {
-      circles: [
-        { id: "favs", label: "Favourites" },
-        { id: "all", label: "All" },
-        { id: "Sports", label: "Sports" },
-        { id: "Outings", label: "Outings" }
-      ],
+    let communityGroups = JSON.parse(localStorage.getItem("ekueku_comm_groups_v5")) || [
+      { id: "cg-1", name: "Keyodhoo Community", island: "Keyodhoo" },
+      { id: "cg-2", name: "Vaavu Atoll Hub", island: "Felidhoo" },
+      { id: "cg-3", name: "Maafushi Circle", island: "Maafushi" }
+    ];
+
+    let friendCircles = JSON.parse(localStorage.getItem("ekueku_friend_groups_v5")) || [
+      { id: "fr-1", name: "Weekend Divers", members: ["Ibrahim", "Tariq", "Nimal"] },
+      { id: "fr-2", name: "Harbour Coffee Crew", members: ["Ibrahim", "Aiman", "Zain"] }
+    ];
+
+    let familyGroups = JSON.parse(localStorage.getItem("ekueku_family_groups_v5")) || [
+      { id: "fg-1", name: "Immediate Family", members: ["Ibrahim", "Sarah", "Zayan"] },
+      { id: "fg-2", name: "Spouse's Family", members: ["Sarah", "Mariyam", "Hassan"] },
+      { id: "fg-3", name: "Dad's Side", members: ["Ahmed", "Fathimath"] },
+      { id: "fg-4", name: "Mom's Side", members: ["Amina", "Aminath"] }
+    ];
+
+    let punkyEvents = JSON.parse(localStorage.getItem("ekueku_punky_v5")) || [
+      {
+        id: "pk-1",
+        title: "Keyodhoo Night Reef & BBQ Festival",
+        community: "Keyodhoo Community",
+        meta: "Dec 20, 2026 • 6:00 PM • Sponsored Organizer Listing",
+        fee: 450,
+        joined: false
+      },
+      {
+        id: "pk-2",
+        title: "Atoll Surf & Boduberu Showcase",
+        community: "Vaavu Atoll Hub",
+        meta: "Dec 22, 2026 • 5:00 PM • Featured Organizer Event",
+        fee: 600,
+        joined: false
+      }
+    ];
+
+    let tabs = JSON.parse(localStorage.getItem("ekueku_tabs_v5")) || {
       events: [
         { id: "all", label: "All" },
         { id: "Weddings", label: "Weddings" },
@@ -2385,29 +2402,14 @@
       ]
     };
 
-    let tabs = JSON.parse(localStorage.getItem("ekueku_tabs_v4")) || defaultTabs;
-
-    let familyGroups = JSON.parse(localStorage.getItem("ekueku_fg_v4")) || [
-      { id: "fg-1", name: "Immediate Family", members: ["Ibrahim", "Sarah", "Zayan"] },
-      { id: "fg-2", name: "Spouse's Family", members: ["Sarah", "Mariyam", "Hassan"] },
-      { id: "fg-3", name: "Dad's Side", members: ["Ahmed", "Fathimath", "Nizam"] },
-      { id: "fg-4", name: "Mom's Side", members: ["Amina", "Aminath", "Shiyaz"] },
-      { id: "fg-5", name: "Extended Family", members: ["Ali", "Noora"] }
-    ];
-
-    let friendCircles = [
-      { id: "fr-1", name: "Weekend Divers", members: ["Ibrahim", "Tariq", "Nimal", "Rishwan"] },
-      { id: "fr-2", name: "Harbour Coffee Crew", members: ["Ibrahim", "Aiman", "Zain", "Sama"] }
-    ];
-
     let items = [];
     let lastDeletedItem = null;
     let editingItem = null;
-    let modalSection = "circles";
+    let modalSection = "events";
     let tabTargetSection = "events";
     let toastTimer = null;
 
-    let scorePlayers = JSON.parse(localStorage.getItem("ekueku_scores_v4")) || [
+    let scorePlayers = JSON.parse(localStorage.getItem("ekueku_scores_v5")) || [
       { name: "Ibrahim", score: 14 },
       { name: "Tariq", score: 11 },
       { name: "Sarah", score: 16 }
@@ -2417,42 +2419,100 @@
     let lastDiceRoll = null;
 
     const STARTER_ITEMS = [
+      // Community group activities (Favorites displayed by default)
       {
-        section: "circles",
-        category: "Sports",
+        section: "group_activity",
+        category: "sports",
         title: "Friday 7-a-Side Futsal Match",
         meta: "Dec 18, 2026 • 4:30 PM • Island Sports Ground",
         amount: null,
         completed: false,
-        payload: { island: "Keyodhoo", atoll: "Vaavu Atoll", fav: true, joinedCount: 8, maxCount: 14, userJoined: false }
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Futsal", fav: true, userJoined: false }
       },
       {
-        section: "circles",
-        category: "Outings",
+        section: "group_activity",
+        category: "trips",
         title: "Sandbank Picnic & Reef Fishing",
         meta: "Dec 19, 2026 • 7:30 AM • Main Jetty 2",
         amount: null,
         completed: false,
-        payload: { island: "Keyodhoo", atoll: "Vaavu Atoll", fav: false, goingCount: 14, userJoined: false }
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Fishing Trip", fav: true, userJoined: false }
       },
       {
-        section: "circles",
-        category: "Outings",
-        title: "Felidhoo Lagoon Night Fishing",
-        meta: "Dec 20, 2026 • 8:00 PM • Felidhoo Harbour",
+        section: "group_activity",
+        category: "mini_events",
+        title: "Harbour Sunset Get Together",
+        meta: "Dec 20, 2026 • 6:00 PM • Harbour Deck",
         amount: null,
         completed: false,
-        payload: { island: "Felidhoo", atoll: "Vaavu Atoll", fav: false, goingCount: 9, userJoined: false }
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Get Together", fav: false, userJoined: false }
+      },
+      // Friends group activities
+      {
+        section: "group_activity",
+        category: "trips",
+        title: "Outer Reef Fishing Trip",
+        meta: "Dec 19, 2026 • 7:30 AM • Speedboat Pier",
+        amount: null,
+        completed: false,
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Fishing Trip", fav: true, userJoined: true }
       },
       {
-        section: "circles",
-        category: "Sports",
-        title: "Maafushi Sunset Beach Volleyball",
-        meta: "Dec 21, 2026 • 5:00 PM • Maafushi North Beach",
+        section: "group_activity",
+        category: "mini_events",
+        title: "Tariq's Birthday Hangout",
+        meta: "Dec 21, 2026 • 8:30 PM • Lagoon Cafe",
         amount: null,
         completed: false,
-        payload: { island: "Maafushi", atoll: "Kaafu Atoll", fav: false, joinedCount: 10, maxCount: 12, userJoined: false }
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Birthday", fav: false, userJoined: false }
       },
+      // Family group activities (includes Medical: Medication, Appointments, Reports & Documents)
+      {
+        section: "group_activity",
+        category: "trips",
+        title: "Family Sandbank Picnic",
+        meta: "Dec 20, 2026 • 9:00 AM • South Sandbank",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Picnic", fav: true, userJoined: true }
+      },
+      {
+        section: "group_activity",
+        category: "medical",
+        title: "Amina — Morning Blood Pressure Med",
+        meta: "Dec 17, 2026 • 8:00 AM",
+        amount: null,
+        completed: true,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Medication", fav: true, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "medical",
+        title: "Zayan Pediatric Clinic Appointment",
+        meta: "Dec 22, 2026 • 10:00 AM",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Appointments", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "medical",
+        title: "Annual Blood Test & Lab PDF",
+        meta: "Dec 10, 2026 • 9:00 AM • Clinic File #104",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Reports & Documents", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "sports",
+        title: "Morning Lagoon Swim",
+        meta: "Dec 18, 2026 • 7:00 AM • North Beach",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Swim", fav: false, userJoined: false }
+      },
+      // Events & Trips Hub
       {
         section: "events",
         category: "Weddings",
@@ -2462,7 +2522,6 @@
         completed: false,
         payload: {
           island: "Keyodhoo",
-          scope: "Public",
           goingCount: 72,
           userJoined: false,
           wishlist: [
@@ -2470,24 +2529,6 @@
             { item: "King Bamboo Bed Sheet Set", price: 1200, claimedBy: "Sarah" }
           ]
         }
-      },
-      {
-        section: "events",
-        category: "Birthdays",
-        title: "Zayan's 6th Family Birthday Dinner",
-        meta: "Dec 20, 2026 • 7:30 PM • Coral Villa",
-        amount: null,
-        completed: false,
-        payload: { island: "Keyodhoo", scope: "Immediate Family", goingCount: 12, userJoined: true }
-      },
-      {
-        section: "events",
-        category: "Live Performances",
-        title: "Acoustic Boduberu & Harbour Night",
-        meta: "Dec 19, 2026 • 9:00 PM • East Harbour Stage",
-        amount: null,
-        completed: false,
-        payload: { island: "Keyodhoo", scope: "Public", goingCount: 41, userJoined: false }
       },
       {
         section: "events",
@@ -2502,74 +2543,21 @@
           booked: "3/8",
           packed: "12/30",
           legs: [
-            { route: "Malé (MLE) → Kuala Lumpur (KUL)", detail: "Dec 23 • 10:45 – 18:25 • Ref: HGKSJQ" },
-            { route: "KL City Suites (3 Nights)", detail: "Dec 23 – Dec 26 • Airport transfer booked" }
+            { route: "Malé (MLE) → Kuala Lumpur (KUL)", detail: "Dec 23 • 10:45 – 18:25 • Ref: HGKSJQ" }
           ]
         }
       },
-      {
-        section: "shopping",
-        category: "Groceries",
-        title: "Yellowfin Tuna & Coconut Milk",
-        meta: "Immediate Family",
-        amount: null,
-        completed: false,
-        payload: { groupName: "Immediate Family", priority: "High", assignee: "Ibrahim", sortOrder: 1 }
-      },
-      {
-        section: "shopping",
-        category: "Groceries",
-        title: "Roshi Flour, Onions & Chilli",
-        meta: "Immediate Family",
-        amount: null,
-        completed: false,
-        payload: { groupName: "Immediate Family", priority: "Normal", assignee: "Sarah", sortOrder: 2 }
-      },
-      {
-        section: "shopping",
-        category: "Outing Gear",
-        title: "Reef Fishing Bait, Ice & Snacks",
-        meta: "Weekend Divers",
-        amount: null,
-        completed: false,
-        payload: { groupName: "Weekend Divers", priority: "High", assignee: "Tariq", sortOrder: 1 }
-      },
-      {
-        section: "health",
-        category: "Medication",
-        title: "Amina — Morning Blood Pressure Med",
-        meta: "Daily • 8:00 AM",
-        amount: null,
-        completed: true,
-        payload: { groupName: "Mom's Side" }
-      },
-      {
-        section: "health",
-        category: "Appointment",
-        title: "Zayan — Pediatric Dental Checkup",
-        meta: "Dec 22, 2026 • 10:00 AM",
-        amount: null,
-        completed: false,
-        payload: { groupName: "Immediate Family" }
-      },
+      // Split Bills
       {
         section: "expenses",
         category: "Split Bill",
         title: "Monthly House Rent & STELCO Power",
-        meta: "Immediate Family • Split 3 ways",
+        meta: "Family Groups • Immediate Family • Split 3 ways",
         amount: 14500,
         completed: false,
         payload: { circleType: "Family Groups", circleName: "Immediate Family", splitCount: 3 }
       },
-      {
-        section: "expenses",
-        category: "Split Bill",
-        title: "Boat Fuel & Harbour Coffee",
-        meta: "Weekend Divers • Split 4 ways",
-        amount: 1600,
-        completed: false,
-        payload: { circleType: "Friends", circleName: "Weekend Divers", splitCount: 4 }
-      },
+      // Notice Board
       {
         section: "board",
         category: "Lost & Found",
@@ -2578,20 +2566,11 @@
         amount: null,
         completed: false,
         payload: { island: "Keyodhoo", urgent: true }
-      },
-      {
-        section: "board",
-        category: "For Rent",
-        title: "2-BR Beachside Cottage (Furnished)",
-        meta: "Available 1st of month • 5 mins to ferry",
-        amount: 12500,
-        completed: false,
-        payload: { island: "Keyodhoo" }
       }
     ];
 
     async function initData() {
-      const cached = localStorage.getItem("ekueku_items_cache_v4");
+      const cached = localStorage.getItem("ekueku_items_cache_v5");
       if (cached) {
         items = JSON.parse(cached);
         renderAll();
@@ -2605,7 +2584,7 @@
         } else {
           items = data;
         }
-        localStorage.setItem("ekueku_items_cache_v4", JSON.stringify(items));
+        localStorage.setItem("ekueku_items_cache_v5", JSON.stringify(items));
         renderAll();
       } catch (err) {
         if (!items.length) {
@@ -2616,7 +2595,7 @@
     }
 
     function persistCache() {
-      localStorage.setItem("ekueku_items_cache_v4", JSON.stringify(items));
+      localStorage.setItem("ekueku_items_cache_v5", JSON.stringify(items));
     }
 
     async function createItemInDB(newItem) {
@@ -2692,35 +2671,87 @@
     function svgIcon(name, size = 15) {
       const icons = {
         sports: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>`,
-        outings: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
+        trips: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`,
         events: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>`,
-        trips: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>`,
+        medical: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`,
         board: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`,
         alert: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>`,
         family: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
         star: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
         starOutline: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`,
-        bill: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>`,
-        shop: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>`,
-        med: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>`
+        bill: `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></svg>`
       };
       return icons[name] || icons.board;
     }
 
-    function filterByLocation(list) {
-      if (selectedLocationFilter === "All Atolls") return list;
-      if (selectedLocationFilter === "Favourites") {
-        return list.filter(i => i.payload?.fav || favoriteIslands.includes(i.payload?.island));
+    // =========================================================
+    // 4. PUNKY EVENTS (Organizer-Listed Events on Home)
+    // =========================================================
+    function openPunkyEventsModal(focusForm = false) {
+      toggleFab(false);
+      renderPunkyEventsList();
+      document.getElementById("punkyModal").classList.add("open");
+      if (focusForm) {
+        setTimeout(() => {
+          const inp = document.getElementById("punkyTitleInput");
+          if (inp) inp.focus();
+        }, 120);
       }
-      if (selectedLocationFilter.endsWith("Atoll")) {
-        return list.filter(i => i.payload?.atoll === selectedLocationFilter);
-      }
-      return list.filter(i => !i.payload?.island || i.payload.island === selectedLocationFilter);
+    }
+
+    function renderPunkyEventsList() {
+      document.getElementById("punkyListContainer").innerHTML = punkyEvents.map(pk => `
+        <div class="glass-card cat-punky">
+          <div class="card-top">
+            <span class="card-tag">Punky Event • ${escapeHtml(pk.community)}</span>
+            <span style="font-size:12px;font-weight:700;color:#F9A8D4;">${formatMoney(pk.fee)}</span>
+          </div>
+          <h3 class="card-title">${escapeHtml(pk.title)}</h3>
+          <p class="card-meta">${escapeHtml(pk.meta)}</p>
+          <button class="btn-primary ${pk.joined ? "joined" : ""}" style="width:100%;" onclick="togglePunkyRSVP('${pk.id}')">
+            ${pk.joined ? "Going" : "RSVP to Punky Event"}
+          </button>
+        </div>
+      `).join("");
+    }
+
+    function togglePunkyRSVP(id) {
+      punkyEvents = punkyEvents.map(p => p.id === id ? { ...p, joined: !p.joined } : p);
+      localStorage.setItem("ekueku_punky_v5", JSON.stringify(punkyEvents));
+      renderPunkyEventsList();
+      showToast("Updated Punky RSVP");
+    }
+
+    function addPunkyEventListing() {
+      const title = document.getElementById("punkyTitleInput").value.trim();
+      const community = document.getElementById("punkyCommunitySelect").value;
+      const fee = parseFloat(document.getElementById("punkyFeeInput").value || "500") || 500;
+      if (!title) { showToast("Enter an event name"); return; }
+
+      punkyEvents.unshift({
+        id: "pk-" + Date.now(),
+        title,
+        community,
+        meta: "Sponsored Organizer Listing • Community Spotlight",
+        fee,
+        joined: false
+      });
+      localStorage.setItem("ekueku_punky_v5", JSON.stringify(punkyEvents));
+      document.getElementById("punkyTitleInput").value = "";
+      document.getElementById("punkyFeeInput").value = "";
+      renderPunkyEventsList();
+      showToast("Punky event listed");
     }
 
     // =========================================================
-    // 4. DISCOVER COMMUNITY MODAL (Islands, Atolls & Favourites)
+    // 5. DISCOVER COMMUNITY MODAL
     // =========================================================
+    const ATOLL_DIRECTORY = [
+      { atoll: "Vaavu Atoll", islands: ["Keyodhoo", "Felidhoo", "Thinadhoo", "Fulidhoo", "Rakeedhoo"] },
+      { atoll: "Kaafu Atoll", islands: ["Maafushi", "Guraidhoo", "Thulusdhoo", "Malé"] },
+      { atoll: "Baa Atoll", islands: ["Eydhafushi", "Dharavandhoo", "Thulhaadhoo"] }
+    ];
+
     function openDiscoverModal() {
       renderDiscoverBody();
       document.getElementById("discoverModal").classList.add("open");
@@ -2733,12 +2764,9 @@
     }
 
     function toggleFavoriteIsland(islandName) {
-      if (favoriteIslands.includes(islandName)) {
-        favoriteIslands = favoriteIslands.filter(x => x !== islandName);
-      } else {
-        favoriteIslands.push(islandName);
-      }
-      localStorage.setItem("ekueku_fav_islands_v4", JSON.stringify(favoriteIslands));
+      if (favoriteIslands.includes(islandName)) favoriteIslands = favoriteIslands.filter(x => x !== islandName);
+      else favoriteIslands.push(islandName);
+      localStorage.setItem("ekueku_fav_islands_v5", JSON.stringify(favoriteIslands));
       renderDiscoverBody();
     }
 
@@ -2781,37 +2809,37 @@
           </div>
         `).join("");
       } else if (discoverTab === "favs") {
-        const favCircles = items.filter(i => i.section === "circles" && i.payload?.fav);
+        const favActs = items.filter(i => i.section === "group_activity" && i.payload?.fav);
         body.innerHTML = `
           <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Favourite Islands</div>
           <div class="card-list" style="margin-bottom:16px;">
-            ${favoriteIslands.length ? favoriteIslands.map(isl => `
+            ${favoriteIslands.map(isl => `
               <button class="btn-glass" style="width:100%;justify-content:space-between;" onclick="chooseLocationFilter('${escapeAttr(isl)}')">
                 <span>${escapeHtml(isl)}</span>
                 <span style="color:var(--gold);">${svgIcon("star", 14)}</span>
               </button>
-            `).join("") : `<p class="card-meta">No favourite islands saved yet.</p>`}
+            `).join("")}
           </div>
-          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Favourite Circles (${favCircles.length})</div>
+          <div style="font-size:12px;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:8px;">Favourite Activities (${favActs.length})</div>
           <div class="card-list">
-            ${favCircles.map(c => `
-              <div class="glass-card cat-sports" style="padding:12px;" onclick="closeModal('discoverModal');switchPage(1);setCircleSegment('community');">
-                <div style="font-weight:700;font-size:14.5px;">${escapeHtml(c.title)}</div>
-                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(c.payload?.island || "Keyodhoo")}</div>
+            ${favActs.map(a => `
+              <div class="glass-card cat-sports" style="padding:12px;" onclick="closeModal('discoverModal');switchPage(1);">
+                <div style="font-weight:700;font-size:14.5px;">${escapeHtml(a.title)}</div>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(a.payload?.groupName || "")}</div>
               </div>
             `).join("")}
           </div>
         `;
       } else {
         body.innerHTML = `
-          <p class="card-meta">View public circles, events, and notice board pins across all Maldivian atolls at once.</p>
+          <p class="card-meta">Browse public listings and events across all Maldivian atolls.</p>
           <button class="btn-primary" style="width:100%;" onclick="chooseLocationFilter('All Atolls')">Show All Atolls & Islands</button>
         `;
       }
     }
 
     // =========================================================
-    // 5. RENDERING SCREENS & GROUP WORKSPACES
+    // 6. RENDERING SCREENS (Circles with Dropdown + Activity Tabs)
     // =========================================================
     function renderAll() {
       renderHome();
@@ -2839,293 +2867,121 @@
     }
 
     function renderHome() {
-      const cList = filterByLocation(items.filter(i => i.section === "circles"));
-      const eList = filterByLocation(items.filter(i => i.section === "events"));
-      const bList = filterByLocation(items.filter(i => i.section === "board"));
+      const grpActs = items.filter(i => i.section === "group_activity");
+      const evs = items.filter(i => i.section === "events");
+      const brd = items.filter(i => i.section === "board");
 
-      document.getElementById("statCircles").textContent = cList.length;
-      document.getElementById("statEvents").textContent = eList.length;
-      document.getElementById("statBoard").textContent = bList.length;
+      document.getElementById("statCircles").textContent = grpActs.length;
+      document.getElementById("statEvents").textContent = evs.length;
+      document.getElementById("statBoard").textContent = brd.length;
 
       let html = "";
-      const urgent = bList.find(i => i.payload?.urgent);
+      const urgent = brd.find(i => i.payload?.urgent);
       if (urgent) html += renderBoardCard(urgent);
-      cList.slice(0, 2).forEach(it => { html += renderCircleCard(it); });
-      const nonTrip = eList.find(i => i.category !== "Trips");
-      if (nonTrip) html += renderEventCard(nonTrip);
-      const trip = eList.find(i => i.category === "Trips");
-      if (trip) html += renderTripCard(trip);
+      const favAct = grpActs.find(i => i.payload?.fav);
+      if (favAct) html += renderGroupActivityCard(favAct);
+      const ev = evs.find(i => i.category !== "Trips");
+      if (ev) html += renderEventCard(ev);
 
-      document.getElementById("homeFeed").innerHTML = html || `<p class="card-meta" style="text-align:center;padding:24px 0;">No items in ${escapeHtml(selectedLocationFilter)} yet.</p>`;
+      document.getElementById("homeFeed").innerHTML = html;
     }
 
-    // CIRCLES: Dashboard + Individual Group Workspace (Shopping, Medical, Split Bills, Events)
     function setCircleSegment(seg) {
       circleSegment = seg;
-      selectedWorkspaceGroup = null;
+      groupActivityTab = "all"; // Display favorite activities by default for the selected group
       document.querySelectorAll("[data-cseg]").forEach(b => b.classList.toggle("active", b.dataset.cseg === seg));
       renderCircles();
       attachCardSwipeGestures();
     }
 
-    function openGroupWorkspace(type, name, initialTab = "shopping") {
-      selectedWorkspaceGroup = { type, name };
-      workspaceTab = initialTab;
-      renderCircles();
-      attachCardSwipeGestures();
+    function getActiveGroupName() {
+      if (circleSegment === "community") return selectedCommunityGroup;
+      if (circleSegment === "friends") return selectedFriendGroup;
+      return selectedFamilyGroup;
     }
 
-    function closeGroupWorkspace() {
-      selectedWorkspaceGroup = null;
+    function onGroupDropdownChange(val) {
+      if (circleSegment === "community") selectedCommunityGroup = val;
+      else if (circleSegment === "friends") selectedFriendGroup = val;
+      else selectedFamilyGroup = val;
+      groupActivityTab = "all";
       renderCircles();
       attachCardSwipeGestures();
-    }
-
-    function jumpToGroupEvents(groupName) {
-      eventSegment = "events";
-      eventGroupFilter = groupName;
-      switchPage(2);
-      setEventSegment("events");
     }
 
     function renderCircles() {
-      const topBar = document.getElementById("circlesTopBar");
       const body = document.getElementById("circlesBody");
+      const groupList = circleSegment === "community"
+        ? communityGroups.map(g => g.name)
+        : circleSegment === "friends"
+          ? friendCircles.map(g => g.name)
+          : familyGroups.map(g => g.name);
 
-      // INDIVIDUAL GROUP WORKSPACE (e.g., Immediate Family or Weekend Divers)
-      if (selectedWorkspaceGroup) {
-        topBar.style.display = "none";
-        const gName = selectedWorkspaceGroup.name;
-        const gType = selectedWorkspaceGroup.type;
-        const grpObj = (gType === "Family Groups" ? familyGroups : friendCircles).find(x => x.name === gName);
-        const membersText = grpObj ? grpObj.members.join(" • ") : "";
+      const activeGroup = getActiveGroupName();
 
-        const shopItems = items
-          .filter(i => i.section === "shopping" && (i.payload?.groupName || "Immediate Family") === gName)
-          .sort((a, b) => (a.completed === b.completed ? (a.payload?.sortOrder ?? 99) - (b.payload?.sortOrder ?? 99) : (a.completed ? 1 : -1)));
+      // Group dropdown + New Group button
+      const groupPickerHtml = `
+        <div class="group-selector-row">
+          <select class="glass-input" onchange="onGroupDropdownChange(this.value)" aria-label="Select Group">
+            ${groupList.map(name => `<option value="${escapeAttr(name)}" ${name === activeGroup ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}
+          </select>
+          <button type="button" class="btn-glass" style="flex-shrink:0;" onclick="openGroupModal('${circleSegment}')">+ Group</button>
+        </div>
+      `;
 
-        const medItems = items.filter(i => i.section === "health" && (i.payload?.groupName || "Immediate Family") === gName);
-        const billItems = items.filter(i => i.section === "expenses" && i.payload?.circleName === gName);
-        const groupEvents = items.filter(i => i.section === "events" && i.payload?.scope === gName);
+      // Activity tabs: Trips | Mini Events | Medical (Family only) | Sports
+      const activityTabs = [
+        { id: "all", label: "Favourites" },
+        { id: "trips", label: "Trips" },
+        { id: "mini_events", label: "Mini Events" },
+        ...(circleSegment === "family" ? [{ id: "medical", label: "Medical" }] : []),
+        { id: "sports", label: "Sports" }
+      ];
 
-        let tabContent = "";
-        if (workspaceTab === "shopping") {
-          tabContent = `
-            <div class="card-list">
-              ${shopItems.length ? shopItems.map((it, idx) => {
-                const prio = (it.payload?.priority || "Normal").toLowerCase();
-                const assignee = it.payload?.assignee && it.payload.assignee !== "Unassigned" ? `@${it.payload.assignee}` : "";
-                return wrapSwipeCard(it.id, `
-                  <div class="check-row prio-${prio}">
-                    <div class="check-left" onclick="toggleComplete('${it.id}')">
-                      <div class="check-box ${it.completed ? "checked" : ""}">${it.completed ? "✓" : ""}</div>
-                      <div style="min-width:0;flex:1;">
-                        <div style="font-size:15px;font-weight:600;color:${it.completed ? "var(--text-dim)" : "#FFF"};text-decoration:${it.completed ? "line-through" : "none"};">${escapeHtml(it.title)}</div>
-                        <div style="font-size:11.5px;color:var(--text-muted);margin-top:3px;">${escapeHtml(it.payload?.priority || "Normal")} Priority ${assignee ? "• " + escapeHtml(assignee) : ""}</div>
-                      </div>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:4px;">
-                      <button class="reorder-btn" onclick="moveShoppingItem('${it.id}', -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
-                      <button class="reorder-btn" onclick="moveShoppingItem('${it.id}', 1)" ${idx === shopItems.length - 1 ? "disabled" : ""}>↓</button>
-                      <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
-                    </div>
-                  </div>
-                `);
-              }).join("") : `<p class="card-meta" style="text-align:center;padding:20px 0;">No shopping items for ${escapeHtml(gName)} yet.</p>`}
-            </div>
-          `;
-        } else if (workspaceTab === "medical") {
-          tabContent = `
-            <div class="card-list">
-              ${medItems.length ? medItems.map(it => wrapSwipeCard(it.id, `
-                <div class="check-row">
-                  <div class="check-left" onclick="toggleComplete('${it.id}')">
-                    <div class="check-box ${it.completed ? "checked" : ""}">${it.completed ? "✓" : ""}</div>
-                    <div style="min-width:0;">
-                      <div style="font-size:15px;font-weight:600;color:${it.completed ? "var(--text-dim)" : "#FFF"};text-decoration:${it.completed ? "line-through" : "none"};">${escapeHtml(it.title)}</div>
-                      <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">${escapeHtml(it.meta || "")}</div>
-                    </div>
-                  </div>
-                  <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
-                </div>
-              `)).join("") : `<p class="card-meta" style="text-align:center;padding:20px 0;">No medical reminders for ${escapeHtml(gName)} yet.</p>`}
-            </div>
-          `;
-        } else if (workspaceTab === "bills") {
-          tabContent = `
-            <div class="card-list">
-              ${billItems.length ? billItems.map(renderSplitBillCard).join("") : `<p class="card-meta" style="text-align:center;padding:20px 0;">No split bills in ${escapeHtml(gName)} yet.</p>`}
-            </div>
-          `;
-        } else {
-          tabContent = `
-            <button class="btn-primary" style="width:100%;margin-bottom:12px;" onclick="jumpToGroupEvents('${escapeAttr(gName)}')">
-              Open in Main Events Hub
-            </button>
-            <div class="card-list">
-              ${groupEvents.length ? groupEvents.map(renderEventCard).join("") : `<p class="card-meta" style="text-align:center;padding:16px 0;">No private events scheduled for ${escapeHtml(gName)} yet.</p>`}
-            </div>
-          `;
-        }
+      const actTabsHtml = `
+        <div class="pill-bar">
+          ${activityTabs.map(t => `
+            <button class="pill ${groupActivityTab === t.id ? "active" : ""}" onclick="groupActivityTab='${t.id}';renderCircles();attachCardSwipeGestures();">${t.label}</button>
+          `).join("")}
+          <button class="pill-add" onclick="openGroupActivityModal()">+ Add</button>
+        </div>
+      `;
 
-        body.innerHTML = `
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-            <button class="btn-glass" style="padding:8px 12px;" onclick="closeGroupWorkspace()">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>All Groups</span>
-            </button>
-            <span style="font-size:12px;font-weight:700;color:var(--cyan);">${escapeHtml(gType)}</span>
-          </div>
+      // Filter items for this group
+      let list = items.filter(i => i.section === "group_activity" && i.payload?.groupName === activeGroup);
 
-          <div style="margin-bottom:14px;">
-            <h1 class="section-title">${escapeHtml(gName)}</h1>
-            <p class="section-sub">${escapeHtml(membersText)}</p>
-          </div>
-
-          <!-- One-Tap Service Quick Bar (No deep menu hopping) -->
-          <div class="group-quick-strip">
-            <button class="quick-service-btn" onclick="openGroupServiceModal('shopping', '${escapeAttr(gName)}')">
-              ${svgIcon("shop", 17)}
-              <span>+ Shop</span>
-            </button>
-            <button class="quick-service-btn" onclick="openGroupServiceModal('health', '${escapeAttr(gName)}')">
-              ${svgIcon("med", 17)}
-              <span>+ Medical</span>
-            </button>
-            <button class="quick-service-btn" onclick="openSplitBillModal('${escapeAttr(gType)}', '${escapeAttr(gName)}')">
-              ${svgIcon("bill", 17)}
-              <span>+ Split Bill</span>
-            </button>
-            <button class="quick-service-btn" onclick="openItemModal('events', null, '${escapeAttr(gName)}')">
-              ${svgIcon("events", 17)}
-              <span>+ Event</span>
-            </button>
-          </div>
-
-          <div class="segmented-bar four-col">
-            <button class="seg-btn ${workspaceTab === "shopping" ? "active" : ""}" onclick="workspaceTab='shopping';renderCircles();attachCardSwipeGestures();">Shopping (${shopItems.length})</button>
-            <button class="seg-btn ${workspaceTab === "medical" ? "active" : ""}" onclick="workspaceTab='medical';renderCircles();attachCardSwipeGestures();">Medical (${medItems.length})</button>
-            <button class="seg-btn ${workspaceTab === "bills" ? "active" : ""}" onclick="workspaceTab='bills';renderCircles();attachCardSwipeGestures();">Bills (${billItems.length})</button>
-            <button class="seg-btn ${workspaceTab === "events" ? "active" : ""}" onclick="workspaceTab='events';renderCircles();attachCardSwipeGestures();">Events (${groupEvents.length})</button>
-          </div>
-
-          ${tabContent}
-        `;
-        return;
-      }
-
-      // TOP-LEVEL CIRCLES DASHBOARDS
-      topBar.style.display = "block";
-
-      if (circleSegment === "community") {
-        const pillHtml = `<div class="pill-bar">` +
-          tabs.circles.map(t => `<button class="pill ${circleFilter === t.id ? "active" : ""}" onclick="circleFilter='${escapeAttr(t.id)}';renderCircles();attachCardSwipeGestures();">${escapeHtml(t.label)}</button>`).join("") +
-          `<button class="pill-add" onclick="openAddTabModal('circles')">+ Add</button></div>`;
-
-        let list = filterByLocation(items.filter(i => i.section === "circles"));
-        if (circleFilter === "favs") list = list.filter(i => i.payload?.fav);
-        else if (circleFilter !== "all") list = list.filter(i => i.category === circleFilter);
-
-        body.innerHTML = `
-          ${pillHtml}
-          <div style="margin-bottom:12px;">
-            <button class="btn-glass" style="width:100%;" onclick="jumpToGroupEvents('Public')">
-              ${svgIcon("events", 15)} View Community Events in Events Hub
-            </button>
-          </div>
-          <div class="card-list">
-            ${list.length ? list.map(renderCircleCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No circles matching this filter.</p>`}
-          </div>
-        `;
-      } else if (circleSegment === "friends") {
-        body.innerHTML = `
-          <div class="card-list">
-            ${friendCircles.map(fc => {
-              const sCount = items.filter(i => i.section === "shopping" && i.payload?.groupName === fc.name).length;
-              const mCount = items.filter(i => i.section === "health" && i.payload?.groupName === fc.name).length;
-              const bCount = items.filter(i => i.section === "expenses" && i.payload?.circleName === fc.name).length;
-              return `
-                <div class="glass-card cat-outings">
-                  <div class="card-top">
-                    <span class="card-tag">${svgIcon("family", 14)} Friends Circle</span>
-                    <span style="font-size:12px;color:var(--text-muted);">${fc.members.length} members</span>
-                  </div>
-                  <h3 class="card-title" style="cursor:pointer;" onclick="openGroupWorkspace('Friends', '${escapeAttr(fc.name)}')">${escapeHtml(fc.name)}</h3>
-                  <p class="card-meta" style="margin-bottom:10px;">${fc.members.map(escapeHtml).join(" • ")}</p>
-                  <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-                    ${sCount} Shopping • ${mCount} Care • ${bCount} Split Bills
-                  </div>
-                  <div class="btn-row">
-                    <button class="btn-primary" onclick="openGroupWorkspace('Friends', '${escapeAttr(fc.name)}')">Open Workspace</button>
-                    <button class="btn-glass" onclick="jumpToGroupEvents('${escapeAttr(fc.name)}')">${svgIcon("events", 15)} Events</button>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        `;
+      if (groupActivityTab === "all") {
+        // Display favorite activities by default (fallback to all group items if none starred)
+        const favs = list.filter(i => i.payload?.fav);
+        if (favs.length) list = favs;
       } else {
-        // FAMILY GROUPS DASHBOARD
-        body.innerHTML = `
-          <div style="display:flex;gap:8px;margin-bottom:12px;">
-            <button class="btn-glass" style="flex:1;" onclick="openFamilyGroupModal()">+ New Family Group</button>
-            <button class="btn-primary" style="flex:1;" onclick="openSplitBillModal('Family Groups')">${svgIcon("bill", 15)} Split Bill</button>
-          </div>
-          <div class="card-list">
-            ${familyGroups.map(fg => {
-              const sCount = items.filter(i => i.section === "shopping" && i.payload?.groupName === fg.name).length;
-              const mCount = items.filter(i => i.section === "health" && i.payload?.groupName === fg.name).length;
-              const bCount = items.filter(i => i.section === "expenses" && i.payload?.circleName === fg.name).length;
-              return `
-                <div class="glass-card cat-family">
-                  <div class="card-top">
-                    <span class="card-tag">${svgIcon("family", 14)} Family Group</span>
-                    <span style="font-size:12px;color:var(--text-muted);">${fg.members.length} members</span>
-                  </div>
-                  <h3 class="card-title" style="cursor:pointer;" onclick="openGroupWorkspace('Family Groups', '${escapeAttr(fg.name)}')">${escapeHtml(fg.name)}</h3>
-                  <p class="card-meta" style="margin-bottom:10px;">${fg.members.map(escapeHtml).join(" • ")}</p>
-                  <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">
-                    ${sCount} Shopping • ${mCount} Medical • ${bCount} Split Bills
-                  </div>
-                  <div class="btn-row">
-                    <button class="btn-primary" onclick="openGroupWorkspace('Family Groups', '${escapeAttr(fg.name)}')">Open Workspace</button>
-                    <button class="btn-glass" onclick="jumpToGroupEvents('${escapeAttr(fg.name)}')">${svgIcon("events", 15)} Events</button>
-                  </div>
-                </div>
-              `;
-            }).join("")}
-          </div>
-        `;
+        list = list.filter(i => i.category === groupActivityTab);
       }
+
+      body.innerHTML = `
+        ${groupPickerHtml}
+        ${actTabsHtml}
+        <div class="card-list">
+          ${list.length ? list.map(renderGroupActivityCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No items in this tab yet. Tap + Add.</p>`}
+        </div>
+      `;
     }
 
-    function renderCircleCard(it) {
+    function renderGroupActivityCard(it) {
       const p = it.payload || {};
-      const isSports = it.category === "Sports";
-      const catClass = isSports ? "cat-sports" : "cat-outings";
-      const joined = Boolean(p.userJoined);
+      const cat = it.category || "trips";
       const isFav = Boolean(p.fav);
-
-      let rosterHtml = "";
-      if (isSports) {
-        const max = p.maxCount || 14;
-        const count = Math.min(max, (p.joinedCount || 8) + (joined ? 1 : 0));
-        const pct = Math.round((count / max) * 100);
-        rosterHtml = `
-          <div class="roster-row">
-            <span>${count} / ${max} joined</span>
-            <span style="color:#6EE7B7;">${max - count} spots open</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
-        `;
-      }
+      const isMedical = cat === "medical";
+      const catClass = cat === "sports" ? "cat-sports" : cat === "trips" ? "cat-trips" : cat === "medical" ? "cat-family" : "cat-events";
+      const iconName = cat === "sports" ? "sports" : cat === "trips" ? "trips" : cat === "medical" ? "medical" : "events";
+      const subLabel = p.subType || cat;
 
       return wrapSwipeCard(it.id, `
         <div class="glass-card ${catClass}">
           <div class="card-top">
-            <span class="card-tag">${svgIcon(isSports ? "sports" : "outings", 14)} ${escapeHtml(it.category)} • ${escapeHtml(p.island || "Keyodhoo")}</span>
+            <span class="card-tag">${svgIcon(iconName, 14)} ${escapeHtml(subLabel)} • ${escapeHtml(p.groupName || "")}</span>
             <div class="card-top-right">
-              <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavCircle('${it.id}')" aria-label="Favourite">
+              <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavActivity('${it.id}')" aria-label="Favourite">
                 ${isFav ? svgIcon("star", 14) : svgIcon("starOutline", 14)}
               </button>
               <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
@@ -3133,33 +2989,15 @@
           </div>
           <h3 class="card-title">${escapeHtml(it.title)}</h3>
           <p class="card-meta">${escapeHtml(it.meta || "")}</p>
-          ${rosterHtml}
-          <button class="btn-primary ${joined ? "joined" : ""}" style="width:100%;" onclick="toggleRSVP('${it.id}')">
-            ${joined ? "Joined" : (isSports ? "Opt In to Play" : "Count Me In")}
-          </button>
+          ${isMedical
+            ? `<button class="btn-glass ${it.completed ? "joined" : ""}" style="width:100%;" onclick="toggleComplete('${it.id}')">${it.completed ? "Completed / Taken" : "Mark Done"}</button>`
+            : `<button class="btn-primary ${p.userJoined ? "joined" : ""}" style="width:100%;" onclick="toggleRSVP('${it.id}')">${p.userJoined ? "Counted In" : "Join Activity"}</button>`
+          }
         </div>
       `);
     }
 
-    function renderSplitBillCard(it) {
-      const p = it.payload || {};
-      const splitCount = p.splitCount || 3;
-      const each = (Number(it.amount || 0) / splitCount).toFixed(0);
-      return wrapSwipeCard(it.id, `
-        <div class="glass-card cat-family">
-          <div class="card-top">
-            <span class="card-tag">${svgIcon("bill", 14)} Split Bill • ${escapeHtml(p.circleName || it.category)}</span>
-            <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
-          </div>
-          <h3 class="card-title">${escapeHtml(it.title)}</h3>
-          <p class="card-meta" style="margin-bottom:0;">
-            Total <strong>${formatMoney(it.amount)}</strong> • ${formatMoney(each)} per person (${splitCount} people)
-          </p>
-        </div>
-      `);
-    }
-
-    // EVENTS & TRIPS HUB (Cohesive Public + Private Group Events)
+    // EVENTS & TRIPS COMBINED
     function setEventSegment(seg) {
       eventSegment = seg;
       document.querySelectorAll("[data-eseg]").forEach(b => b.classList.toggle("active", b.dataset.eseg === seg));
@@ -3169,34 +3007,20 @@
 
     function renderEventsAndTrips() {
       const body = document.getElementById("eventsTripsBody");
-      const allEvents = filterByLocation(items.filter(i => i.section === "events"));
+      const allEvents = items.filter(i => i.section === "events");
 
       if (eventSegment === "events") {
-        // Scope filter bar (All | Public | Immediate Family | Weekend Divers | etc.)
-        const scopeOptions = ["all", "Public", ...familyGroups.map(f => f.name), ...friendCircles.map(f => f.name)];
-        const scopeBar = `<div class="pill-bar" style="padding-bottom:8px;">` +
-          scopeOptions.map(sc => {
-            const label = sc === "all" ? "All Scopes" : sc;
-            return `<button class="pill ${eventGroupFilter === sc ? "active" : ""}" onclick="eventGroupFilter='${escapeAttr(sc)}';renderEventsAndTrips();attachCardSwipeGestures();">${escapeHtml(label)}</button>`;
-          }).join("") + `</div>`;
-
-        const catBar = `<div class="pill-bar">` +
+        const pillHtml = `<div class="pill-bar">` +
           tabs.events.map(t => `<button class="pill ${eventFilter === t.id ? "active" : ""}" onclick="eventFilter='${escapeAttr(t.id)}';renderEventsAndTrips();attachCardSwipeGestures();">${escapeHtml(t.label)}</button>`).join("") +
           `<button class="pill-add" onclick="openAddTabModal('events')">+ Add</button></div>`;
 
         let list = allEvents.filter(i => i.category !== "Trips");
-        if (eventGroupFilter !== "all") {
-          list = list.filter(i => (i.payload?.scope || "Public") === eventGroupFilter);
-        }
-        if (eventFilter !== "all") {
-          list = list.filter(i => i.category === eventFilter);
-        }
+        if (eventFilter !== "all") list = list.filter(i => i.category === eventFilter);
 
         body.innerHTML = `
-          ${scopeBar}
-          ${catBar}
+          ${pillHtml}
           <div class="card-list">
-            ${list.length ? list.map(renderEventCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No events in this filter yet.</p>`}
+            ${list.length ? list.map(renderEventCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No events in this category yet.</p>`}
           </div>
         `;
       } else {
@@ -3206,7 +3030,7 @@
             ${svgIcon("trips", 16)} Plan New Trip & Budget
           </button>
           <div class="card-list">
-            ${trips.length ? trips.map(renderTripCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No trips planned yet.</p>`}
+            ${trips.map(renderTripCard).join("")}
           </div>
         `;
       }
@@ -3217,12 +3041,11 @@
       const joined = Boolean(p.userJoined);
       const count = (p.goingCount || 20) + (joined ? 1 : 0);
       const isWedding = it.category === "Weddings";
-      const scope = p.scope || "Public";
 
       return wrapSwipeCard(it.id, `
         <div class="glass-card cat-events">
           <div class="card-top">
-            <span class="card-tag">${svgIcon("events", 14)} ${escapeHtml(it.category)} • ${escapeHtml(scope)}</span>
+            <span class="card-tag">${svgIcon("events", 14)} ${escapeHtml(it.category)}</span>
             <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
           </div>
           <h3 class="card-title">${escapeHtml(it.title)}</h3>
@@ -3253,13 +3076,11 @@
           </div>
           <h3 class="card-title">${escapeHtml(it.title)}</h3>
           <p class="card-meta" style="margin-bottom:8px;">${escapeHtml(it.meta || "")}</p>
-
           <div class="trip-stats-bar">
             <div class="trip-stat-pill">Booked ${escapeHtml(p.booked || "1/4")}</div>
             <div class="trip-stat-pill">Packed ${escapeHtml(p.packed || "4/15")}</div>
             <div class="trip-stat-pill">${formatMoney(left)} left</div>
           </div>
-
           <div style="margin-top:12px;">
             <div class="roster-row" style="font-size:12.5px;">
               <span>Budget: ${formatMoney(budget)}</span>
@@ -3267,7 +3088,6 @@
             </div>
             <div class="progress-track" style="margin-bottom:10px;"><div class="progress-fill" style="width:${pct}%"></div></div>
           </div>
-
           ${legs.length ? `
             <div class="trip-timeline">
               ${legs.map(l => `
@@ -3278,10 +3098,9 @@
               `).join("")}
             </div>
           ` : ""}
-
           <div class="btn-row">
             <button class="btn-glass" style="flex:1;" onclick="logTripExpensePrompt('${it.id}')">+ Log Expense</button>
-            <button class="btn-primary" style="flex:1;" onclick="showToast('Trip itinerary link copied')">Share Trip</button>
+            <button class="btn-primary" style="flex:1;" onclick="showToast('Trip link copied')">Share Trip</button>
           </div>
         </div>
       `);
@@ -3355,14 +3174,14 @@
       renderWeddingHubBody();
     }
 
-    // Notice Board
+    // Board
     function renderBoard() {
       const pillContainer = document.getElementById("pills-board");
       pillContainer.innerHTML = tabs.board.map(t => `
         <button class="pill ${boardFilter === t.id ? "active" : ""}" onclick="boardFilter='${escapeAttr(t.id)}';renderBoard();attachCardSwipeGestures();">${escapeHtml(t.label)}</button>
       `).join("") + `<button class="pill-add" onclick="openAddTabModal('board')">+ Add</button>`;
 
-      let list = filterByLocation(items.filter(i => i.section === "board"));
+      let list = items.filter(i => i.section === "board");
       if (boardFilter !== "all") list = list.filter(i => i.category === boardFilter);
 
       document.getElementById("list-board").innerHTML = list.length
@@ -3432,7 +3251,7 @@
 
     function adjustPlayerScore(idx, delta) {
       scorePlayers[idx].score += delta;
-      localStorage.setItem("ekueku_scores_v4", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v5", JSON.stringify(scorePlayers));
       renderGames();
     }
 
@@ -3440,13 +3259,13 @@
       const name = prompt("Player name:");
       if (!name) return;
       scorePlayers.push({ name: name.trim(), score: 0 });
-      localStorage.setItem("ekueku_scores_v4", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v5", JSON.stringify(scorePlayers));
       renderGames();
     }
 
     function resetScores() {
       scorePlayers = scorePlayers.map(p => ({ ...p, score: 0 }));
-      localStorage.setItem("ekueku_scores_v4", JSON.stringify(scorePlayers));
+      localStorage.setItem("ekueku_scores_v5", JSON.stringify(scorePlayers));
       renderGames();
     }
 
@@ -3471,19 +3290,19 @@
     }
 
     // =========================================================
-    // 6. ACTIONS & COMPOSERS (Minimal Keyboard Input)
+    // 7. MODALS & COMPOSERS
     // =========================================================
     function openSettingsHub() {
       updateSettingsSummary();
       document.getElementById("settingsModal").classList.add("open");
     }
 
-    function toggleFavCircle(id) {
+    function toggleFavActivity(id) {
       const it = items.find(x => x.id === id);
       if (!it) return;
       const p = { ...(it.payload || {}), fav: !it.payload?.fav };
       updateItemInDB(id, { payload: p });
-      showToast(p.fav ? "Added to favourites" : "Removed from favourites");
+      showToast(p.fav ? "Pinned to favourites" : "Unpinned from favourites");
     }
 
     function toggleRSVP(id) {
@@ -3500,101 +3319,76 @@
       updateItemInDB(id, { completed: !it.completed });
     }
 
-    function moveShoppingItem(id, direction) {
-      const gName = selectedWorkspaceGroup?.name || "Immediate Family";
-      const list = items
-        .filter(i => i.section === "shopping" && (i.payload?.groupName || "Immediate Family") === gName)
-        .sort((a, b) => (a.completed === b.completed ? (a.payload?.sortOrder ?? 99) - (b.payload?.sortOrder ?? 99) : (a.completed ? 1 : -1)));
-      const idx = list.findIndex(x => x.id === id);
-      const swapIdx = idx + direction;
-      if (idx < 0 || swapIdx < 0 || swapIdx >= list.length) return;
-      list.forEach((item, i) => { item.payload = { ...(item.payload || {}), sortOrder: i + 1 }; });
-      const tmp = list[idx].payload.sortOrder;
-      list[idx].payload.sortOrder = list[swapIdx].payload.sortOrder;
-      list[swapIdx].payload.sortOrder = tmp;
-      updateItemInDB(list[idx].id, { payload: list[idx].payload });
-      updateItemInDB(list[swapIdx].id, { payload: list[swapIdx].payload });
-    }
-
-    // Group Service Modal (Shopping or Medical)
-    let activeGroupServiceType = "shopping";
-    function openGroupServiceModal(type, preselectGroup = "") {
+    // Group Activity Modal (Trips, Mini Events, Medical for Family, Sports)
+    function openGroupActivityModal() {
       toggleFab(false);
-      activeGroupServiceType = type;
-      const defaultGroup = preselectGroup || selectedWorkspaceGroup?.name || "Immediate Family";
-
-      document.getElementById("gsModalTitle").textContent = type === "shopping" ? "Add Shopping Item" : "Add Medical / Care Reminder";
-      document.getElementById("gsTitleLabel").textContent = type === "shopping" ? "Item Name" : "Medication or Appointment";
-      document.getElementById("gsTitleInput").placeholder = type === "shopping" ? "e.g., Fresh Tuna & Coconut Milk" : "e.g., Morning Blood Pressure Med";
-      document.getElementById("gsTitleInput").value = "";
-
-      document.getElementById("gsShoppingRow").style.display = type === "shopping" ? "grid" : "none";
-      document.getElementById("gsMedicalRow").style.display = type === "health" ? "block" : "none";
-
-      const allGroups = [...familyGroups.map(f => f.name), ...friendCircles.map(f => f.name)];
-      const gSel = document.getElementById("gsGroupSelect");
-      gSel.innerHTML = allGroups.map(g => `<option value="${escapeAttr(g)}">${escapeHtml(g)}</option>`).join("");
-      gSel.value = defaultGroup;
-
-      const members = ["Unassigned", "Ibrahim", "Sarah", "Mom", "Dad", "Tariq", "Zayan"];
-      document.getElementById("gsAssigneeSelect").innerHTML = members.map(m => `<option value="${escapeAttr(m)}">${escapeHtml(m)}</option>`).join("");
-
-      const medTimes = ["8:00 AM", "1:00 PM", "6:00 PM", "9:00 PM", "Before Bed"];
-      document.getElementById("gsTimeChips").innerHTML = medTimes.map(t => `
-        <button type="button" class="choice-chip ${t === selectedMedTime ? "active" : ""}" onclick="selectedMedTime='${t}';openGroupServiceModal('${type}', document.getElementById('gsGroupSelect').value);">${t}</button>
-      `).join("");
-
-      document.getElementById("groupServiceModal").classList.add("open");
+      const tSel = document.getElementById("gaTypeSelect");
+      // Hide medical if not in Family segment
+      Array.from(tSel.options).forEach(opt => {
+        if (opt.value === "medical") opt.disabled = (circleSegment !== "family");
+      });
+      tSel.value = groupActivityTab === "all" ? "trips" : (groupActivityTab === "medical" && circleSegment !== "family" ? "trips" : groupActivityTab);
+      document.getElementById("gaTitleInput").value = "";
+      document.getElementById("gaCustomSubInput").value = "";
+      document.getElementById("gaDateDisplay").textContent = "Dec 18, 2026";
+      onGaTypeChange();
+      document.getElementById("groupActivityModal").classList.add("open");
     }
 
-    function saveGroupServiceForm() {
-      const groupName = document.getElementById("gsGroupSelect").value;
-      const title = document.getElementById("gsTitleInput").value.trim();
-      if (!title) { showToast("Enter a title"); return; }
-      closeModal("groupServiceModal");
+    function onGaTypeChange() {
+      const type = document.getElementById("gaTypeSelect").value;
+      const subSel = document.getElementById("gaSubSelect");
+      let opts = [];
+      if (type === "trips") opts = ["Fishing Trip", "Holiday", "Picnic"];
+      else if (type === "mini_events") opts = ["Birthday", "Wedding", "Get Together", "Other"];
+      else if (type === "medical") opts = ["Medication", "Appointments", "Reports & Documents"];
+      else opts = ["Futsal", "Volleyball", "Swim", "Fishing"];
 
-      if (activeGroupServiceType === "shopping") {
-        const priority = document.getElementById("gsPrioritySelect").value;
-        const assignee = document.getElementById("gsAssigneeSelect").value;
-        createItemInDB({
-          section: "shopping",
-          category: "Groceries",
-          title,
-          meta: groupName,
-          amount: null,
-          completed: false,
-          payload: { groupName, priority, assignee, sortOrder: 0 }
-        });
-      } else {
-        const medType = document.getElementById("gsMedTypeSelect").value;
-        const medDate = document.getElementById("gsMedDateDisplay").textContent;
-        createItemInDB({
-          section: "health",
-          category: medType,
-          title,
-          meta: `${medDate} • ${selectedMedTime}`,
-          amount: null,
-          completed: false,
-          payload: { groupName }
-        });
+      subSel.innerHTML = opts.map(o => `<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join("");
+      onGaSubChange();
+    }
+
+    function onGaSubChange() {
+      const val = document.getElementById("gaSubSelect").value;
+      document.getElementById("gaCustomSubGroup").style.display = val === "Other" ? "flex" : "none";
+    }
+
+    function saveGroupActivity() {
+      const category = document.getElementById("gaTypeSelect").value;
+      let subType = document.getElementById("gaSubSelect").value;
+      if (subType === "Other") {
+        const custom = document.getElementById("gaCustomSubInput").value.trim();
+        if (custom) subType = custom;
       }
+      const title = document.getElementById("gaTitleInput").value.trim() || subType;
+      const dateStr = document.getElementById("gaDateDisplay").textContent;
+      const timeStr = document.getElementById("gaTimeSelect").value;
+      const activeGroup = getActiveGroupName();
 
-      const isFriend = friendCircles.some(f => f.name === groupName);
+      closeModal("groupActivityModal");
+      createItemInDB({
+        section: "group_activity",
+        category,
+        title,
+        meta: `${dateStr} • ${timeStr}`,
+        amount: null,
+        completed: false,
+        payload: {
+          groupType: circleSegment,
+          groupName: activeGroup,
+          subType,
+          fav: true,
+          userJoined: false
+        }
+      });
       switchPage(1);
-      circleSegment = isFriend ? "friends" : "family";
-      openGroupWorkspace(isFriend ? "Friends" : "Family Groups", groupName, activeGroupServiceType === "shopping" ? "shopping" : "medical");
-      showToast("Saved to " + groupName);
+      showToast(`Added to ${activeGroup}`);
     }
 
     // Split Bill Modal
     function openSplitBillModal(defaultType = "Family Groups", preselectName = "") {
       toggleFab(false);
-      const inferredType = preselectName
-        ? defaultType
-        : (selectedWorkspaceGroup?.type || defaultType);
-      const inferredName = preselectName || selectedWorkspaceGroup?.name || "";
-
-      setSplitBillCircleType(inferredType, inferredName);
+      setSplitBillCircleType(defaultType, preselectName);
       document.getElementById("sbTitleInput").value = "";
       document.getElementById("sbAmountInput").value = "";
       document.getElementById("sbAmountLabel").textContent = `Total Amount (${userAccount.currency || "MVR"})`;
@@ -3629,9 +3423,6 @@
         completed: false,
         payload: { circleType: splitBillCircleType, circleName, splitCount }
       });
-      switchPage(1);
-      circleSegment = splitBillCircleType === "Family Groups" ? "family" : "friends";
-      openGroupWorkspace(splitBillCircleType, circleName, "bills");
       showToast("Split bill saved");
     }
 
@@ -3661,7 +3452,6 @@
         amount: budget,
         completed: false,
         payload: {
-          island: selectedLocationFilter.endsWith("Atoll") || selectedLocationFilter === "All Atolls" ? "Keyodhoo" : selectedLocationFilter,
           spent: 0,
           booked: "1/4",
           packed: "0/15",
@@ -3683,31 +3473,19 @@
       showToast(`Logged ${formatMoney(addAmt)}`);
     }
 
-    // Create / Edit Circle, Event or Notice Card (Calendar + Time Chips)
-    function openItemModal(section, existing = null, preselectScope = "") {
+    // Create / Edit Event or Board Item
+    function openItemModal(section, existing = null) {
       toggleFab(false);
       modalSection = section;
       editingItem = existing;
-
       document.getElementById("itemModalTitle").textContent = existing ? "Edit Item" : "Create New";
       const sel = document.getElementById("itemCategorySelect");
-      const opts = (tabs[section] || []).filter(t => t.id !== "all" && t.id !== "favs").map(t => t.id);
+      const opts = (tabs[section] || []).filter(t => t.id !== "all").map(t => t.id);
       sel.innerHTML = opts.map(o => `<option value="${escapeAttr(o)}">${escapeHtml(o)}</option>`).join("");
-
-      const isEvent = section === "events";
-      document.getElementById("itemEventScopeGroup").style.display = isEvent ? "flex" : "none";
-      if (isEvent) {
-        const scopes = ["Public", ...familyGroups.map(f => f.name), ...friendCircles.map(f => f.name)];
-        const scSel = document.getElementById("itemEventScopeSelect");
-        scSel.innerHTML = scopes.map(s => `<option value="${escapeAttr(s)}">${escapeHtml(s)}</option>`).join("");
-        scSel.value = preselectScope || existing?.payload?.scope || selectedWorkspaceGroup?.name || "Public";
-      }
-
       document.getElementById("amountFieldGroup").style.display = section === "board" ? "flex" : "none";
       document.getElementById("itemTitleInput").value = existing?.title || "";
       document.getElementById("itemDateDisplay").textContent = "Dec 18, 2026";
       document.getElementById("itemAmountInput").value = existing?.amount ?? "";
-
       renderItemTimeChips();
       document.getElementById("itemModal").classList.add("open");
     }
@@ -3730,18 +3508,14 @@
       const title = document.getElementById("itemTitleInput").value.trim();
       const dateStr = document.getElementById("itemDateDisplay").textContent;
       const island = document.getElementById("itemIslandSelect").value;
-      const scope = modalSection === "events" ? document.getElementById("itemEventScopeSelect").value : undefined;
       const rawAmt = document.getElementById("itemAmountInput").value;
       const amount = rawAmt !== "" ? parseFloat(rawAmt) : null;
       if (!title) { showToast("Enter a title"); return; }
-
       const meta = `${dateStr} • ${selectedItemTime} • ${island}`;
-      const atollObj = ATOLL_DIRECTORY.find(a => a.islands.includes(island));
-      const atoll = atollObj ? atollObj.atoll : "Vaavu Atoll";
 
       closeModal("itemModal");
       if (editingItem) {
-        updateItemInDB(editingItem.id, { category, title, meta, amount, payload: { ...(editingItem.payload || {}), island, atoll, ...(scope ? { scope } : {}) } });
+        updateItemInDB(editingItem.id, { category, title, meta, amount });
         showToast("Updated");
       } else {
         createItemInDB({
@@ -3751,9 +3525,9 @@
           meta,
           amount,
           completed: false,
-          payload: { island, atoll, ...(scope ? { scope } : {}) }
+          payload: { island }
         });
-        const map = { circles: 1, events: 2, board: 3 };
+        const map = { events: 2, board: 3 };
         if (map[modalSection] !== undefined) switchPage(map[modalSection]);
         showToast("Added");
       }
@@ -3769,8 +3543,7 @@
       const name = document.getElementById("newTabNameInput").value.trim();
       if (!name) return;
       tabs[tabTargetSection].push({ id: name, label: name });
-      localStorage.setItem("ekueku_tabs_v4", JSON.stringify(tabs));
-      if (tabTargetSection === "circles") circleFilter = name;
+      localStorage.setItem("ekueku_tabs_v5", JSON.stringify(tabs));
       if (tabTargetSection === "events") eventFilter = name;
       if (tabTargetSection === "board") boardFilter = name;
       closeModal("tabModal");
@@ -3778,22 +3551,41 @@
       showToast(`Added ${name} tab`);
     }
 
-    function openFamilyGroupModal() {
-      document.getElementById("fgNameInput").value = "";
-      document.getElementById("fgMembersInput").value = "";
-      document.getElementById("familyGroupModal").classList.add("open");
+    let creatingGroupType = "family";
+    function openGroupModal(type = "family") {
+      creatingGroupType = type;
+      const labels = { community: "New Community Group", friends: "New Friends Group", family: "New Family Group" };
+      document.getElementById("groupModalTitle").textContent = labels[type] || "New Group";
+      document.getElementById("newGroupNameInput").value = "";
+      document.getElementById("newGroupMembersInput").value = "";
+      document.getElementById("groupModal").classList.add("open");
     }
 
-    function saveNewFamilyGroup() {
-      const name = document.getElementById("fgNameInput").value.trim();
-      const members = document.getElementById("fgMembersInput").value.split(",").map(s => s.trim()).filter(Boolean);
+    function saveNewGroup() {
+      const name = document.getElementById("newGroupNameInput").value.trim();
       if (!name) return;
-      familyGroups.push({ id: "fg-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
-      localStorage.setItem("ekueku_fg_v4", JSON.stringify(familyGroups));
-      closeModal("familyGroupModal");
+      const members = document.getElementById("newGroupMembersInput").value.split(",").map(s => s.trim()).filter(Boolean);
+
+      if (creatingGroupType === "community") {
+        communityGroups.push({ id: "cg-" + Date.now(), name, island: selectedLocationFilter });
+        localStorage.setItem("ekueku_comm_groups_v5", JSON.stringify(communityGroups));
+        selectedCommunityGroup = name;
+      } else if (creatingGroupType === "friends") {
+        friendCircles.push({ id: "fr-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
+        localStorage.setItem("ekueku_friend_groups_v5", JSON.stringify(friendCircles));
+        selectedFriendGroup = name;
+      } else {
+        familyGroups.push({ id: "fg-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
+        localStorage.setItem("ekueku_family_groups_v5", JSON.stringify(familyGroups));
+        selectedFamilyGroup = name;
+      }
+
+      closeModal("groupModal");
+      circleSegment = creatingGroupType;
+      groupActivityTab = "all";
       switchPage(1);
-      setCircleSegment("family");
-      showToast("Family group created");
+      setCircleSegment(creatingGroupType);
+      showToast(`Created ${name}`);
     }
 
     function openMsgModal(title) {
@@ -3831,7 +3623,6 @@
       document.querySelectorAll(".nav-btn").forEach((b, i) => b.classList.toggle("active", i === idx));
     }
 
-    // Card-only swipe-to-reveal Edit/Delete
     function attachCardSwipeGestures() {
       document.querySelectorAll(".swipe-shell").forEach(shell => {
         const fg = shell.querySelector(".glass-card, .check-row");
