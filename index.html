@@ -1289,6 +1289,184 @@
       border-radius: var(--radius-pill);
       cursor: pointer;
     }
+
+    /* === V8 UPDATES === */
+    /* Hide swipe actions until card is swiped open */
+    .swipe-actions {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease, visibility 0.18s ease;
+    }
+    .swipe-shell.swiped .swipe-actions {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+    /* Solid-backed glass cards so nothing bleeds through */
+    .glass-card {
+      background: linear-gradient(155deg, #141F3C, #0B1124);
+    }
+    .glass-card.cat-sports { background: linear-gradient(155deg, #103E34, #0B1124); }
+    .glass-card.cat-outings, .glass-card.cat-trips { background: linear-gradient(155deg, #0E3656, #0B1124); }
+    .glass-card.cat-events { background: linear-gradient(155deg, #4E3412, #0B1124); }
+    .glass-card.cat-punky { background: linear-gradient(155deg, #581C4C, #0B1124); }
+    .glass-card.cat-board { background: linear-gradient(155deg, #342258, #0B1124); }
+    .glass-card.cat-urgent { background: linear-gradient(155deg, #541226, #100D1E); }
+    .glass-card.cat-family { background: linear-gradient(155deg, #12383E, #0B1124); }
+
+    /* 4-Button Big Single-Line Bottom Dock */
+    .bottom-nav {
+      grid-template-columns: repeat(4, 1fr) !important;
+      padding: 10px 6px calc(12px + env(safe-area-inset-bottom)) !important;
+      min-height: 66px;
+    }
+    .nav-btn {
+      gap: 5px;
+      padding: 8px 4px;
+      font-size: 11.5px;
+      white-space: nowrap !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn span {
+      white-space: nowrap;
+      line-height: 1.1;
+    }
+    .nav-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    /* Large Activity Icon Tiles Grid */
+    .activity-section-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 6px 0 10px;
+      letter-spacing: -0.01em;
+    }
+    .activity-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .activity-tile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 14px 13px;
+      border-radius: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      background: #0F172E;
+      color: #F8FAFC;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, transform 0.12s ease, background 0.15s ease;
+    }
+    .activity-tile:active { transform: scale(0.98); }
+    .activity-tile.active {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 1px rgba(0, 245, 212, 0.25);
+    }
+    .activity-tile.t-mini_events { background: linear-gradient(135deg, #3A2512, #121829); border-color: rgba(245, 158, 11, 0.35); }
+    .activity-tile.t-mini_events svg { color: #FBBF24; }
+    .activity-tile.t-sports { background: linear-gradient(135deg, #0D3528, #121829); border-color: rgba(16, 185, 129, 0.38); }
+    .activity-tile.t-sports svg { color: #34D399; }
+    .activity-tile.t-games { background: linear-gradient(135deg, #271A4D, #121829); border-color: rgba(167, 139, 250, 0.38); }
+    .activity-tile.t-games svg { color: #A78BFA; }
+    .activity-tile.t-invitations { background: linear-gradient(135deg, #102A4B, #121829); border-color: rgba(56, 189, 248, 0.38); }
+    .activity-tile.t-invitations svg { color: #38BDF8; }
+    .activity-tile.t-trips { background: linear-gradient(135deg, #0C324B, #121829); border-color: rgba(56, 189, 248, 0.38); }
+    .activity-tile.t-trips svg { color: #7DD3FC; }
+    .activity-tile.t-buy_sell { background: linear-gradient(135deg, #362C0E, #121829); border-color: rgba(234, 179, 8, 0.35); }
+    .activity-tile.t-buy_sell svg { color: #FACC15; }
+    .activity-tile.t-rentals { background: linear-gradient(135deg, #0D323E, #121829); border-color: rgba(45, 212, 191, 0.35); }
+    .activity-tile.t-rentals svg { color: #2DD4BF; }
+    .activity-tile.t-services { background: linear-gradient(135deg, #0D3439, #121829); border-color: rgba(6, 182, 212, 0.35); }
+    .activity-tile.t-services svg { color: #22D3EE; }
+    .activity-tile.t-medical { background: linear-gradient(135deg, #3B1225, #121829); border-color: rgba(244, 63, 94, 0.38); }
+    .activity-tile.t-medical svg { color: #FB7185; }
+    .activity-tile.t-split_bill, .activity-tile.t-shared_expenses { background: linear-gradient(135deg, #102B3F, #121829); border-color: rgba(0, 245, 212, 0.32); }
+    .activity-tile.t-split_bill svg, .activity-tile.t-shared_expenses svg { color: #00F5D4; }
+    .activity-tile.t-other { background: linear-gradient(135deg, #1C253B, #121829); border-color: rgba(148, 163, 184, 0.32); }
+    .activity-tile.t-other svg { color: #CBD5E1; }
+
+    /* Vertically Scrolling Calendar */
+    .cal-scroll-container {
+      max-height: 360px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-right: 4px;
+    }
+    .cal-month-block {
+      margin-bottom: 20px;
+    }
+    .cal-month-heading {
+      font-size: 15px;
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 0 0 8px;
+      position: sticky;
+      top: 0;
+      background: #0B1226;
+      padding: 6px 0;
+      z-index: 2;
+    }
+
+    /* Contact Picker List */
+    .contact-list-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: #101A33;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      cursor: pointer;
+    }
+    .contact-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0, 245, 212, 0.14);
+      color: var(--cyan);
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sb-member-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #101A33;
+      border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+    }
+    .status-pill.paid { background: rgba(16, 185, 129, 0.22); color: #6EE7B7; }
+    .status-pill.due { background: rgba(245, 158, 11, 0.22); color: #FCD34D; }
+
+    /* Remove floating FAB */
+    .fab-wrap, .fab-backdrop { display: none !important; }
+    .screen { padding-bottom: 100px !important; }
+
   </style>
 </head>
 <body>
@@ -1610,27 +1788,23 @@
       </button>
     </div>
 
-    <!-- Bottom 5-Tab Navigation -->
+    <!-- Bottom 4-Tab Navigation (Single-Line Aligned) -->
     <nav class="bottom-nav">
       <button class="nav-btn active" data-nav="0" onclick="switchPage(0)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </button>
       <button class="nav-btn" data-nav="1" onclick="switchPage(1)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><line x1="10.5" y1="7.5" x2="6.5" y2="16.5"/><line x1="13.5" y1="7.5" x2="17.5" y2="16.5"/></svg>
         <span>Circles</span>
       </button>
       <button class="nav-btn" data-nav="2" onclick="switchPage(2)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
         <span>Events & Trips</span>
       </button>
       <button class="nav-btn" data-nav="3" onclick="switchPage(3)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
         <span>Board</span>
-      </button>
-      <button class="nav-btn" data-nav="4" onclick="switchPage(4)">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
-        <span>Games</span>
       </button>
     </nav>
   </div>
@@ -1706,19 +1880,10 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
       </div>
-      <div class="cal-header">
-        <button type="button" class="icon-btn" onclick="shiftCalendarMonth(-1)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
-        </button>
-        <span id="calMonthLabel" style="font-weight:800;font-size:16px;">December 2026</span>
-        <button type="button" class="icon-btn" onclick="shiftCalendarMonth(1)">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
-        </button>
-      </div>
-      <div class="cal-weekdays">
+      <div class="cal-weekdays" style="padding-bottom:6px;border-bottom:1px solid rgba(148,163,184,0.16);margin-bottom:8px;">
         <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
       </div>
-      <div id="calDaysGrid" class="cal-days"></div>
+      <div id="calScrollBody" class="cal-scroll-container"></div>
       <div style="margin-top:16px;">
         <button type="button" class="btn-primary" style="width:100%;" onclick="confirmCalendarSelection()">Done</button>
       </div>
@@ -1809,10 +1974,16 @@
       <div class="field-group">
         <label class="field-label">Activity Type</label>
         <select id="gaTypeSelect" class="glass-input" onchange="onGaTypeChange()">
-          <option value="trips">Trips (Fishing Trip, Holiday, Picnic)</option>
-          <option value="mini_events">Mini Events (Birthday, Wedding, Get Together, Other)</option>
-          <option value="medical">Medical (Medication, Appointments, Reports & Documents)</option>
+          <option value="mini_events">Mini Events</option>
           <option value="sports">Sports</option>
+          <option value="games">Games</option>
+          <option value="invitations">Invitations</option>
+          <option value="trips">Trips</option>
+          <option value="buy_sell">Buy/Sell</option>
+          <option value="rentals">Rentals</option>
+          <option value="services">Services</option>
+          <option value="medical">Medical</option>
+          <option value="other">Other</option>
         </select>
       </div>
 
@@ -2042,8 +2213,11 @@
         <input id="newGroupNameInput" class="glass-input" type="text" placeholder="e.g., Dad's Side, Reef Anglers" />
       </div>
       <div class="field-group">
-        <label class="field-label">Pick Members from Contacts (Tap to Select)</label>
-        <div id="contactPickerChips" class="chip-select-row"></div>
+        <label class="field-label">Members</label>
+        <button type="button" class="picker-trigger" onclick="openContactPickerModal()">
+          <span id="groupMembersSummary">Ibrahim (1 selected)</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.2"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
       </div>
       <div class="field-group">
         <label class="field-label">Invite via Link or Join Code</label>
@@ -2069,6 +2243,56 @@
         <input id="msgInput" class="glass-input" type="text" placeholder="Write a private message..." />
       </div>
       <button class="btn-primary" style="width:100%;" onclick="closeModal('msgModal'); showToast('Direct message sent');">Send Message</button>
+    </div>
+  </div>
+
+
+  <!-- Searchable Contact Picker Modal -->
+  <div id="contactPickerModal" class="modal-backdrop" style="z-index:135;" onclick="if(event.target===this) closeModal('contactPickerModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Pick Members from Contacts</h2>
+        <button class="close-btn-lg" onclick="closeModal('contactPickerModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="field-group">
+        <input id="contactSearchInput" class="glass-input" type="text" placeholder="Search name or phone number..." oninput="renderContactPickerList()" />
+      </div>
+      <div id="contactSelectedChips" class="chip-select-row" style="margin-bottom:10px;"></div>
+      <div id="contactPickerList" style="display:flex;flex-direction:column;gap:8px;max-height:300px;overflow-y:auto;margin-bottom:14px;"></div>
+      <button type="button" class="btn-primary" style="width:100%;" id="contactDoneBtn" onclick="confirmContactPicker()">Done</button>
+    </div>
+  </div>
+
+  <!-- Share Activity Modal -->
+  <div id="shareModal" class="modal-backdrop" style="z-index:135;" onclick="if(event.target===this) closeModal('shareModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Share Activity</h2>
+        <button class="close-btn-lg" onclick="closeModal('shareModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p id="shareActivityTitle" class="card-meta"></p>
+      <div class="field-group">
+        <label class="field-label">Share to Friends or Family Group</label>
+        <div id="shareGroupTargets" style="display:flex;flex-direction:column;gap:8px;"></div>
+      </div>
+      <button type="button" class="btn-glass" style="width:100%;" onclick="closeModal('shareModal'); openContactPickerModal();">Share to Individual Contact</button>
+    </div>
+  </div>
+
+  <!-- Sports Scoreboard Modal -->
+  <div id="scoreboardModal" class="modal-backdrop" style="z-index:135;" onclick="if(event.target===this) closeModal('scoreboardModal')">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Sports Scoreboard</h2>
+        <button class="close-btn-lg" onclick="closeModal('scoreboardModal')" aria-label="Close">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="scoreboardBody"></div>
     </div>
   </div>
 
@@ -3745,6 +3969,407 @@
 
     function escapeAttr(str) {
       return String(str).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+    }
+
+
+    // =========================================================
+    // V8 UPGRADED CIRCLES, SCROLLING CALENDAR, CONTACT PICKER,
+    // SPLIT BILL, SHARE & SPORTS SCOREBOARD
+    // =========================================================
+    const CIRCLE_ACTIVITIES = {
+      community: [
+        { id: "mini_events", label: "Mini Events", icon: "events" },
+        { id: "sports", label: "Sports", icon: "sports" },
+        { id: "games", label: "Games", icon: "games" },
+        { id: "invitations", label: "Invitations", icon: "invite" },
+        { id: "buy_sell", label: "Buy/Sell", icon: "bag" },
+        { id: "rentals", label: "Rentals", icon: "key" },
+        { id: "services", label: "Services", icon: "wrench" },
+        { id: "other", label: "Other", icon: "plus" }
+      ],
+      friends: [
+        { id: "mini_events", label: "Mini Events", icon: "events" },
+        { id: "sports", label: "Sports", icon: "sports" },
+        { id: "games", label: "Games", icon: "games" },
+        { id: "trips", label: "Trips", icon: "trips" },
+        { id: "invitations", label: "Invitations", icon: "invite" },
+        { id: "split_bill", label: "Split Bill", icon: "bill" }
+      ],
+      family: [
+        { id: "mini_events", label: "Mini Events", icon: "events" },
+        { id: "sports", label: "Sports", icon: "sports" },
+        { id: "games", label: "Games", icon: "games" },
+        { id: "trips", label: "Trips", icon: "trips" },
+        { id: "invitations", label: "Invitations", icon: "invite" },
+        { id: "medical", label: "Medical", icon: "medical" },
+        { id: "split_bill", label: "Split Bill", icon: "bill" },
+        { id: "shared_expenses", label: "Shared Expenses", icon: "bill" }
+      ]
+    };
+
+    const V8_ICONS = {
+      games: (s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="4"/><path d="M6 12h4"/><path d="M8 10v4"/><circle cx="15" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>`,
+      invite: (s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
+      bag: (s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>`,
+      key: (s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>`,
+      wrench: (s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>`,
+      plus: (s=20) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>`,
+      share: (s=15) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>`
+    };
+
+    function getActIcon(name, size=20) {
+      if (V8_ICONS[name]) return V8_ICONS[name](size);
+      return svgIcon(name, size);
+    }
+
+    // Override renderCircles with large Activities icon tile grid
+    renderCircles = function() {
+      const body = document.getElementById("circlesBody");
+      const groupList = circleSegment === "community"
+        ? communityGroups.map(g => g.name)
+        : circleSegment === "friends"
+          ? friendCircles.map(g => g.name)
+          : familyGroups.map(g => g.name);
+      const activeGroup = getActiveGroupName();
+      const tiles = CIRCLE_ACTIVITIES[circleSegment] || CIRCLE_ACTIVITIES.community;
+
+      const groupPickerHtml = `
+        <div class="group-selector-row">
+          <select class="glass-input" onchange="onGroupDropdownChange(this.value)" aria-label="Select Group">
+            ${groupList.map(name => `<option value="${escapeAttr(name)}" ${name === activeGroup ? "selected" : ""}>${escapeHtml(name)}</option>`).join("")}
+          </select>
+          <button type="button" class="btn-glass" style="flex-shrink:0;" onclick="openGroupModal('${circleSegment}')">+ Group</button>
+        </div>
+      `;
+
+      const tilesHtml = `
+        <div class="activity-section-label">Activities</div>
+        <div class="activity-grid">
+          ${tiles.map(t => `
+            <button type="button" class="activity-tile t-${t.id} ${groupActivityTab === t.id ? "active" : ""}" onclick="onActivityTileClick('${t.id}')">
+              ${getActIcon(t.icon, 21)}
+              <span>${escapeHtml(t.label)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+
+      let actionRowHtml = "";
+      if (groupActivityTab && groupActivityTab !== "all") {
+        const activeTile = tiles.find(x => x.id === groupActivityTab);
+        const label = activeTile ? activeTile.label : "Activity";
+        actionRowHtml = `
+          <div class="btn-row" style="margin-bottom:12px;">
+            <button type="button" class="btn-primary" onclick="openCreateForTile('${groupActivityTab}')">+ New ${escapeHtml(label)}</button>
+            ${groupActivityTab === "sports" ? `<button type="button" class="btn-glass" onclick="openSportsScoreboard()">Scoreboard</button>` : ""}
+            ${groupActivityTab === "games" ? `<button type="button" class="btn-glass" onclick="switchPage(4)">Pass & Play</button>` : ""}
+            <button type="button" class="btn-glass" onclick="groupActivityTab='all';renderCircles();attachCardSwipeGestures();">Show All</button>
+          </div>
+        `;
+      }
+
+      let list = items.filter(i => i.section === "group_activity" && i.payload?.groupName === activeGroup);
+      if (groupActivityTab !== "all") {
+        if (groupActivityTab === "split_bill" || groupActivityTab === "shared_expenses") {
+          list = items.filter(i => i.section === "expenses" && i.payload?.circleName === activeGroup);
+        } else {
+          list = list.filter(i => i.category === groupActivityTab);
+        }
+      }
+
+      body.innerHTML = `
+        ${groupPickerHtml}
+        ${tilesHtml}
+        ${actionRowHtml}
+        <div class="card-list">
+          ${list.length ? list.map(it => it.section === "expenses" ? renderExpenseCardV8(it) : renderGroupActivityCard(it)).join("") : `<p class="card-meta" style="text-align:center;padding:18px 0;">No items yet in this section.</p>`}
+        </div>
+      `;
+    };
+
+    function onActivityTileClick(tileId) {
+      if (tileId === "split_bill" || tileId === "shared_expenses") {
+        groupActivityTab = tileId;
+        renderCircles();
+        attachCardSwipeGestures();
+        return;
+      }
+      groupActivityTab = (groupActivityTab === tileId) ? "all" : tileId;
+      renderCircles();
+      attachCardSwipeGestures();
+    }
+
+    function openCreateForTile(tileId) {
+      if (tileId === "split_bill" || tileId === "shared_expenses") {
+        openSplitBillModal(circleSegment === "family" ? "Family Groups" : "Friends", getActiveGroupName());
+        return;
+      }
+      openGroupActivityModal(tileId);
+    }
+
+    // Add Share button to Group Activity Cards
+    renderGroupActivityCard = function(it) {
+      const p = it.payload || {};
+      const cat = it.category || "trips";
+      const isFav = Boolean(p.fav);
+      const isMedical = cat === "medical";
+      const catClass = cat === "sports" ? "cat-sports" : cat === "trips" ? "cat-trips" : cat === "medical" ? "cat-family" : "cat-events";
+      const subLabel = p.subType || cat;
+
+      return wrapSwipeCard(it.id, `
+        <div class="glass-card ${catClass}">
+          <div class="card-top">
+            <span class="card-tag">${getActIcon(cat === "mini_events" ? "events" : cat, 14)} ${escapeHtml(subLabel)} • ${escapeHtml(p.groupName || "")}</span>
+            <div class="card-top-right">
+              <button class="fav-btn ${isFav ? "active" : ""}" onclick="toggleFavActivity('${it.id}')" aria-label="Favourite">
+                ${isFav ? svgIcon("star", 14) : svgIcon("starOutline", 14)}
+              </button>
+            </div>
+          </div>
+          <h3 class="card-title">${escapeHtml(it.title)}</h3>
+          <p class="card-meta">${escapeHtml(it.meta || "")}</p>
+          <div class="btn-row">
+            ${isMedical
+              ? `<button class="btn-glass ${it.completed ? "joined" : ""}" style="flex:1;" onclick="toggleComplete('${it.id}')">${it.completed ? "Completed / Taken" : "Mark Done"}</button>`
+              : `<button class="btn-primary ${p.userJoined ? "joined" : ""}" onclick="toggleRSVP('${it.id}')">${p.userJoined ? "Counted In" : "Join Activity"}</button>`
+            }
+            <button class="btn-glass" onclick="openShareModal('${it.id}')">${V8_ICONS.share(15)} Share</button>
+          </div>
+        </div>
+      `);
+    };
+
+    function renderExpenseCardV8(it) {
+      const p = it.payload || {};
+      const shares = Array.isArray(p.shares) ? p.shares : [];
+      const paidTotal = shares.filter(s => s.paid).reduce((acc, s) => acc + Number(s.amount || 0), 0);
+      const dueTotal = Math.max(0, Number(it.amount || 0) - paidTotal);
+      return wrapSwipeCard(it.id, `
+        <div class="glass-card cat-family">
+          <div class="card-top">
+            <span class="card-tag">${svgIcon("bill", 14)} ${escapeHtml(it.category || "Split Bill")}</span>
+            <span style="font-size:12px;font-weight:700;color:#6EE7B7;">${formatMoney(it.amount)}</span>
+          </div>
+          <h3 class="card-title">${escapeHtml(it.title)}</h3>
+          <p class="card-meta">${escapeHtml(it.meta || "")} • Due: ${formatMoney(dueTotal)}</p>
+          ${shares.length ? `
+            <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:10px;">
+              ${shares.map((s, idx) => `
+                <div class="sb-member-row">
+                  <span style="font-size:13.5px;font-weight:600;">${escapeHtml(s.name)}</span>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span style="font-size:13px;font-weight:700;">${formatMoney(s.amount)}</span>
+                    <button type="button" class="status-pill ${s.paid ? "paid" : "due"}" onclick="toggleSharePaid('${it.id}', ${idx})">${s.paid ? "Paid" : "Due"}</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </div>
+      `);
+    }
+
+    function toggleSharePaid(id, idx) {
+      const it = items.find(x => x.id === id);
+      if (!it || !it.payload?.shares) return;
+      const shares = it.payload.shares.map((s, i) => i === idx ? { ...s, paid: !s.paid } : s);
+      updateItemInDB(id, { payload: { ...it.payload, shares } });
+    }
+
+    // Override Swipe gesture handler to toggle .swiped class so actions appear ONLY on swipe
+    attachCardSwipeGestures = function() {
+      document.querySelectorAll(".swipe-shell").forEach(shell => {
+        const fg = shell.querySelector(".glass-card, .check-row");
+        if (!fg) return;
+        let startX = 0, startY = 0, offset = 0, dragging = false;
+
+        fg.addEventListener("touchstart", e => {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+          dragging = true;
+          fg.style.transition = "none";
+        }, { passive: true });
+
+        fg.addEventListener("touchmove", e => {
+          if (!dragging) return;
+          const dx = e.touches[0].clientX - startX;
+          const dy = e.touches[0].clientY - startY;
+          if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 10) {
+            dragging = false;
+            fg.style.transition = "";
+            fg.style.transform = "translateX(0px)";
+            shell.classList.remove("swiped");
+            return;
+          }
+          if (dx < -8) {
+            shell.classList.add("swiped");
+            offset = Math.max(-116, dx);
+            fg.style.transform = `translateX(${offset}px)`;
+          } else if (offset < 0) {
+            offset = Math.min(0, -116 + dx);
+            fg.style.transform = `translateX(${offset}px)`;
+            if (offset >= -8) shell.classList.remove("swiped");
+          }
+        }, { passive: true });
+
+        fg.addEventListener("touchend", () => {
+          if (!dragging) return;
+          dragging = false;
+          fg.style.transition = "";
+          if (offset < -52) {
+            offset = -116;
+            fg.style.transform = "translateX(-116px)";
+            shell.classList.add("swiped");
+          } else {
+            offset = 0;
+            fg.style.transform = "translateX(0px)";
+            shell.classList.remove("swiped");
+          }
+        }, { passive: true });
+      });
+    };
+
+    // Vertically Scrolling Calendar Renderer
+    renderCalendarGrid = function() {
+      const container = document.getElementById("calScrollBody");
+      if (!container) return;
+      let html = "";
+      let y = 2026, m = 11; // Start Dec 2026, scroll 13 months forward
+      for (let count = 0; count < 13; count++) {
+        const firstDay = new Date(y, m, 1).getDay();
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        let cells = "";
+        for (let i = 0; i < firstDay; i++) cells += `<div class="cal-day empty"></div>`;
+        for (let d = 1; d <= daysInMonth; d++) {
+          const ts = new Date(y, m, d).getTime();
+          let cls = "cal-day";
+          if (calSelectedStart && ts === calSelectedStart) cls += " selected range-start";
+          if (calSelectedEnd && ts === calSelectedEnd) cls += " selected range-end";
+          if (calSelectedStart && calSelectedEnd && ts > calSelectedStart && ts < calSelectedEnd) cls += " in-range";
+          cells += `<button type="button" class="${cls}" onclick="pickCalendarDay(${ts})">${d}</button>`;
+        }
+        html += `<div class="cal-month-block"><div class="cal-month-heading">${MONTH_NAMES[m]} ${y}</div><div class="cal-days">${cells}</div></div>`;
+        m++;
+        if (m > 11) { m = 0; y++; }
+      }
+      container.innerHTML = html;
+    };
+
+    // Searchable Contact Picker Modal
+    function openContactPickerModal() {
+      document.getElementById("contactSearchInput").value = "";
+      renderContactPickerList();
+      document.getElementById("contactPickerModal").classList.add("open");
+    }
+
+    function renderContactPickerList() {
+      const q = (document.getElementById("contactSearchInput").value || "").toLowerCase().trim();
+      const filtered = CONTACT_DIRECTORY.filter(name => name.toLowerCase().includes(q));
+      document.getElementById("contactSelectedChips").innerHTML = selectedContactMembers.map(p =>
+        `<span class="choice-chip active" onclick="toggleContactV8('${escapeAttr(p)}')">✓ ${escapeHtml(p)} ×</span>`
+      ).join("");
+      document.getElementById("contactPickerList").innerHTML = filtered.map(name => {
+        const active = selectedContactMembers.includes(name);
+        const initials = name.slice(0, 2).toUpperCase();
+        return `
+          <div class="contact-list-item" onclick="toggleContactV8('${escapeAttr(name)}')">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="contact-avatar">${initials}</div>
+              <span style="font-weight:700;font-size:14.5px;color:#FFFFFF;">${escapeHtml(name)}</span>
+            </div>
+            <div class="check-box ${active ? "checked" : ""}">${active ? "✓" : ""}</div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("contactDoneBtn").textContent = `Done (${selectedContactMembers.length} Selected)`;
+    }
+
+    function toggleContactV8(person) {
+      if (selectedContactMembers.includes(person)) {
+        if (selectedContactMembers.length > 1) selectedContactMembers = selectedContactMembers.filter(x => x !== person);
+      } else {
+        selectedContactMembers.push(person);
+      }
+      renderContactPickerList();
+    }
+
+    function confirmContactPicker() {
+      const el = document.getElementById("groupMembersSummary");
+      if (el) {
+        const preview = selectedContactMembers.slice(0, 2).join(", ");
+        el.textContent = selectedContactMembers.length > 2
+          ? `${preview} +${selectedContactMembers.length - 2} more`
+          : `${preview} (${selectedContactMembers.length} selected)`;
+      }
+      closeModal("contactPickerModal");
+    }
+
+    // Override openGroupModal to not call removed inline chips
+    openGroupModal = function(type = "family") {
+      creatingGroupType = type;
+      selectedContactMembers = ["Ibrahim"];
+      currentInviteCode = "EKU-" + Math.floor(100 + Math.random() * 900);
+      const labels = { community: "New Community Group", friends: "New Friends Group", family: "New Family Group" };
+      document.getElementById("groupModalTitle").textContent = labels[type] || "New Group";
+      document.getElementById("newGroupNameInput").value = "";
+      document.getElementById("groupInviteCodeBox").textContent = `${window.location.origin}${window.location.pathname}?join=${currentInviteCode}`;
+      const el = document.getElementById("groupMembersSummary");
+      if (el) el.textContent = "Ibrahim (1 selected)";
+      document.getElementById("groupModal").classList.add("open");
+    };
+
+    // Share Activity Modal
+    function openShareModal(id) {
+      const it = items.find(x => x.id === id);
+      if (!it) return;
+      document.getElementById("shareActivityTitle").textContent = `Share "${it.title}"`;
+      const allGroups = [
+        ...friendCircles.map(g => ({ label: `Friends • ${g.name}` })),
+        ...familyGroups.map(g => ({ label: `Family • ${g.name}` }))
+      ];
+      document.getElementById("shareGroupTargets").innerHTML = allGroups.map(g =>
+        `<button type="button" class="btn-glass" style="width:100%;justify-content:space-between;" onclick="closeModal('shareModal');showToast('Shared to ${escapeAttr(g.label)}');"><span>${escapeHtml(g.label)}</span><span>Send</span></button>`
+      ).join("");
+      document.getElementById("shareModal").classList.add("open");
+    }
+
+    // Sports Scoreboard Modal
+    let sbHomeScore = 4, sbAwayScore = 2;
+    function openSportsScoreboard() {
+      renderScoreboardBody();
+      document.getElementById("scoreboardModal").classList.add("open");
+    }
+    function adjustMatchScore(team, delta) {
+      if (team === "home") sbHomeScore = Math.max(0, sbHomeScore + delta);
+      else sbAwayScore = Math.max(0, sbAwayScore + delta);
+      renderScoreboardBody();
+    }
+    function renderScoreboardBody() {
+      document.getElementById("scoreboardBody").innerHTML = `
+        <div class="glass-card cat-sports" style="text-align:center;margin-bottom:14px;">
+          <div style="font-size:11.5px;font-weight:700;color:#6EE7B7;margin-bottom:8px;">LIVE MATCH • KEYODHOO FUTSAL</div>
+          <div style="display:flex;align-items:center;justify-content:space-around;margin:10px 0;">
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Red Reef FC</div>
+              <div style="font-size:32px;font-weight:800;">${sbHomeScore}</div>
+              <div style="display:flex;gap:6px;justify-content:center;margin-top:6px;">
+                <button class="icon-btn" style="width:32px;height:32px;" onclick="adjustMatchScore('home',-1)">-</button>
+                <button class="icon-btn" style="width:32px;height:32px;" onclick="adjustMatchScore('home',1)">+</button>
+              </div>
+            </div>
+            <div style="font-weight:800;color:var(--text-muted);">VS</div>
+            <div>
+              <div style="font-weight:700;font-size:14px;margin-bottom:6px;">Blue Lagoon FC</div>
+              <div style="font-size:32px;font-weight:800;">${sbAwayScore}</div>
+              <div style="display:flex;gap:6px;justify-content:center;margin-top:6px;">
+                <button class="icon-btn" style="width:32px;height:32px;" onclick="adjustMatchScore('away',-1)">-</button>
+                <button class="icon-btn" style="width:32px;height:32px;" onclick="adjustMatchScore('away',1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;" onclick="closeModal('scoreboardModal');showToast('Scoreboard shared');">Share Scoreboard</button>
+      `;
     }
 
     // Boot
