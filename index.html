@@ -2028,7 +2028,7 @@
     </div>
   </div>
 
-  <!-- Create Group Modal -->
+  <!-- Create Group Modal (Pick from Contacts + Shareable Invite Link/Code) -->
   <div id="groupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('groupModal')">
     <div class="sheet">
       <div class="sheet-head">
@@ -2042,8 +2042,15 @@
         <input id="newGroupNameInput" class="glass-input" type="text" placeholder="e.g., Dad's Side, Reef Anglers" />
       </div>
       <div class="field-group">
-        <label class="field-label">Members (comma separated)</label>
-        <input id="newGroupMembersInput" class="glass-input" type="text" placeholder="e.g., Ibrahim, Sarah, Tariq" />
+        <label class="field-label">Pick Members from Contacts (Tap to Select)</label>
+        <div id="contactPickerChips" class="chip-select-row"></div>
+      </div>
+      <div class="field-group">
+        <label class="field-label">Invite via Link or Join Code</label>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <div id="groupInviteCodeBox" class="picker-trigger" style="flex:1;font-size:13px;color:var(--cyan);font-weight:700;" onclick="copyGroupInviteLink()">EKU-JOIN-408</div>
+          <button type="button" class="btn-glass" onclick="copyGroupInviteLink()">Copy Link</button>
+        </div>
       </div>
       <button class="btn-primary" style="width:100%;" onclick="saveNewGroup()">Create Group</button>
     </div>
@@ -2135,11 +2142,8 @@
     }
 
     function armGuestRegistrationGate() {
-      if (userAccount.registered) return;
+      // Disabled during testing phase so guest exploration is uninterrupted
       clearTimeout(guestTimerHandle);
-      guestTimerHandle = setTimeout(() => {
-        if (!userAccount.registered) openAuthOverlay(true);
-      }, 120000);
     }
 
     function openAuthOverlay(forcedByTimer = false) {
@@ -2959,6 +2963,15 @@
         </div>
       `;
 
+      const directCreateBar = `
+        <div class="btn-row" style="margin-bottom:12px;">
+          <button type="button" class="btn-primary" onclick="openGroupActivityModal('mini_events')">+ Mini Event</button>
+          <button type="button" class="btn-glass" onclick="openGroupActivityModal('trips')">+ Trip</button>
+          <button type="button" class="btn-glass" onclick="openGroupActivityModal('sports')">+ Sport</button>
+          ${circleSegment === "family" ? `<button type="button" class="btn-glass" onclick="openGroupActivityModal('medical')">+ Medical</button>` : ""}
+        </div>
+      `;
+
       let list = items.filter(i => i.section === "group_activity" && i.payload?.groupName === activeGroup);
 
       if (groupActivityTab === "all") {
@@ -2971,8 +2984,9 @@
       body.innerHTML = `
         ${groupPickerHtml}
         ${actTabsHtml}
+        ${directCreateBar}
         <div class="card-list">
-          ${list.length ? list.map(renderGroupActivityCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No items in this tab yet. Tap + Add.</p>`}
+          ${list.length ? list.map(renderGroupActivityCard).join("") : `<p class="card-meta" style="text-align:center;padding:24px 0;">No items in this tab yet. Tap + Mini Event or + Add.</p>`}
         </div>
       `;
     }
@@ -3329,13 +3343,14 @@
       updateItemInDB(id, { completed: !it.completed });
     }
 
-    function openGroupActivityModal() {
+    function openGroupActivityModal(presetCategory = null) {
       toggleFab(false);
       const tSel = document.getElementById("gaTypeSelect");
       Array.from(tSel.options).forEach(opt => {
         if (opt.value === "medical") opt.disabled = (circleSegment !== "family");
       });
-      tSel.value = groupActivityTab === "all" ? "trips" : (groupActivityTab === "medical" && circleSegment !== "family" ? "trips" : groupActivityTab);
+      const chosen = presetCategory || (groupActivityTab === "all" ? "mini_events" : groupActivityTab);
+      tSel.value = (chosen === "medical" && circleSegment !== "family") ? "mini_events" : chosen;
       document.getElementById("gaTitleInput").value = "";
       document.getElementById("gaCustomSubInput").value = "";
       document.getElementById("gaDateDisplay").textContent = "Dec 18, 2026";
@@ -3560,30 +3575,63 @@
     }
 
     let creatingGroupType = "family";
+    let selectedContactMembers = ["Ibrahim"];
+    let currentInviteCode = "EKU-408";
+    const CONTACT_DIRECTORY = ["Ibrahim", "Sarah", "Tariq", "Nimal", "Aiman", "Zain", "Sama", "Mariyam", "Hassan", "Ahmed", "Fathimath", "Amina", "Aminath", "Zayan"];
+
     function openGroupModal(type = "family") {
       creatingGroupType = type;
+      selectedContactMembers = ["Ibrahim"];
+      currentInviteCode = "EKU-" + Math.floor(100 + Math.random() * 900);
       const labels = { community: "New Community Group", friends: "New Friends Group", family: "New Family Group" };
       document.getElementById("groupModalTitle").textContent = labels[type] || "New Group";
       document.getElementById("newGroupNameInput").value = "";
-      document.getElementById("newGroupMembersInput").value = "";
+      document.getElementById("groupInviteCodeBox").textContent = `${window.location.origin}${window.location.pathname}?join=${currentInviteCode}`;
+      renderContactPickerChips();
       document.getElementById("groupModal").classList.add("open");
+    }
+
+    function renderContactPickerChips() {
+      document.getElementById("contactPickerChips").innerHTML = CONTACT_DIRECTORY.map(person => {
+        const active = selectedContactMembers.includes(person);
+        return `<button type="button" class="choice-chip ${active ? "active" : ""}" onclick="toggleContactMember('${escapeAttr(person)}')">${active ? "✓ " : ""}${escapeHtml(person)}</button>`;
+      }).join("");
+    }
+
+    function toggleContactMember(person) {
+      if (selectedContactMembers.includes(person)) {
+        if (selectedContactMembers.length > 1) {
+          selectedContactMembers = selectedContactMembers.filter(p => p !== person);
+        }
+      } else {
+        selectedContactMembers.push(person);
+      }
+      renderContactPickerChips();
+    }
+
+    function copyGroupInviteLink() {
+      const link = document.getElementById("groupInviteCodeBox").textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).catch(() => {});
+      }
+      showToast("Invite link & code copied");
     }
 
     function saveNewGroup() {
       const name = document.getElementById("newGroupNameInput").value.trim();
-      if (!name) return;
-      const members = document.getElementById("newGroupMembersInput").value.split(",").map(s => s.trim()).filter(Boolean);
+      if (!name) { showToast("Enter a group name"); return; }
+      const members = selectedContactMembers.length ? [...selectedContactMembers] : ["Ibrahim"];
 
       if (creatingGroupType === "community") {
         communityGroups.push({ id: "cg-" + Date.now(), name, island: selectedLocationFilter });
         localStorage.setItem("ekueku_comm_groups_v6", JSON.stringify(communityGroups));
         selectedCommunityGroup = name;
       } else if (creatingGroupType === "friends") {
-        friendCircles.push({ id: "fr-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
+        friendCircles.push({ id: "fr-" + Date.now(), name, members });
         localStorage.setItem("ekueku_friend_groups_v6", JSON.stringify(friendCircles));
         selectedFriendGroup = name;
       } else {
-        familyGroups.push({ id: "fg-" + Date.now(), name, members: members.length ? members : ["Ibrahim"] });
+        familyGroups.push({ id: "fg-" + Date.now(), name, members });
         localStorage.setItem("ekueku_family_groups_v6", JSON.stringify(familyGroups));
         selectedFamilyGroup = name;
       }
