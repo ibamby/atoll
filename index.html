@@ -6,20 +6,20 @@
   <title>EKU-EKU — Island Community App</title>
   <style>
     :root {
-      --bg: #0f1622;
-      --bg-elev: #151e2e;
-      --card: #1a2436;
-      --card-2: #222e44;
-      --border: rgba(255, 255, 255, 0.09);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --text: #f3f7fc;
-      --muted: #9aa9c0;
-      --dim: #71829b;
-      --teal: #0b9e96;
-      --teal-dark: #09867f;
-      --cyan: #0ea5c6;
-      --cyan-bright: #14b8c4;
-      --teal-glow: rgba(14, 165, 198, 0.32);
+      --bg: #0b1320;
+      --bg-elev: #111d30;
+      --card: #132136;
+      --card-2: #1b2d47;
+      --border: rgba(125, 211, 252, 0.12);
+      --border-strong: rgba(125, 211, 252, 0.22);
+      --text: #f3f8ff;
+      --muted: #9db2cc;
+      --dim: #6f86a3;
+      --teal: #0d9c8e;
+      --teal-dark: #097c72;
+      --cyan: #00a8cc;
+      --cyan-bright: #18c5db;
+      --teal-glow: rgba(24, 197, 219, 0.34);
       --coral: #f08050;
       --amber: #f5b72f;
       --sky: #38bdf8;
@@ -44,10 +44,13 @@
       max-width: 440px;
       min-height: 100dvh;
       margin: 0 auto;
-      background: var(--bg);
+      background:
+        radial-gradient(ellipse 95% 42% at 50% 100%, rgba(14, 116, 144, 0.28), transparent 72%),
+        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(20, 184, 196, 0.14), transparent 70%),
+        linear-gradient(180deg, #0b1320 0%, #0d192b 52%, #0e2236 100%);
       position: relative;
       padding-bottom: calc(82px + var(--safe-bottom));
-      box-shadow: 0 0 60px rgba(0,0,0,0.7);
+      box-shadow: 0 0 60px rgba(0,0,0,0.75);
     }
 
     /* Trip.com-style photographic hero header */
@@ -884,6 +887,14 @@
   <div id="toast" class="toast"></div>
 
   <script>
+    window.addEventListener("error", function (e) {
+      var bar = document.getElementById("toast");
+      if (bar) {
+        bar.textContent = "Notice: " + (e.message || "Script error");
+        bar.classList.add("show");
+      }
+    });
+
     const ISLANDS = [
       { name: "Keyodhoo", atoll: "Vaavu Atoll", lat: 3.4622, lng: 73.5494, placeId: "mock_keyodhoo" },
       { name: "Malé", atoll: "Kaafu Atoll", lat: 4.1755, lng: 73.5093, placeId: "mock_male" },
@@ -988,7 +999,7 @@
         }
       ],
       board: [
-        { id: "b1", tag: "Lost & Found", title: "Lost: Ginger Cat "Mango"", island: "Keyodhoo", meta: "Blue collar • West Jetty", when: "2h ago", ageH: 2, tint: "tint-coral" },
+        { id: "b1", tag: "Lost & Found", title: "Lost: Ginger Cat &quot;Mango&quot;", island: "Keyodhoo", meta: "Blue collar • West Jetty", when: "2h ago", ageH: 2, tint: "tint-coral" },
         { id: "b2", tag: "For Sale", title: "Fresh Yellowfin Tuna Catch", island: "Keyodhoo", meta: "Rf 150/kg • At harbor now", when: "4h ago", ageH: 4, tint: "tint-amber" },
         { id: "b3", tag: "For Rent", title: "24ft Speedboat Charter", island: "Keyodhoo", meta: "Rf 1,800/hr • Skipper included", when: "1d ago", ageH: 24, tint: "tint-teal" },
         { id: "b4", tag: "Help", title: "Outboard Motor Mechanic Needed", island: "Felidhoo", meta: "15HP Yamaha quick tune-up", when: "1d ago", ageH: 28, tint: "tint-sky" }
