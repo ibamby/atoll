@@ -6,7 +6,7 @@
   <title>EKU-EKU — Island Friends, Circles & Trips</title>
 
   <!-- Full-Screen Mobile PWA Meta Tags -->
-  <meta name="theme-color" content="#1C180D" />
+  <meta name="theme-color" content="#131B29" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -56,21 +56,21 @@
 
   <style>
     :root {
-      --bg-navy: #14120B;
-      --bg-surface: rgba(28, 24, 13, 0.94);
-      --bg-glass: rgba(35, 31, 20, 0.88);
-      --border-glass: rgba(212, 208, 201, 0.18);
-      --cyan: #CCFF00;
-      --cobalt: #B4E600;
-      --emerald: #CCFF00;
-      --sky: #D4D0C9;
-      --gold: #CCFF00;
-      --violet: #B4B1AB;
+      --bg-navy: #131B29;
+      --bg-surface: #1B2537;
+      --bg-glass: #1E293D;
+      --border-glass: rgba(219, 219, 219, 0.14);
+      --cyan: #4AD1B0;
+      --cobalt: #E1FF7C;
+      --emerald: #4AD1B0;
+      --sky: #94A3B8;
+      --gold: #E1FF7C;
+      --violet: #94A3B8;
       --crimson: #F43F5E;
-      --text-main: #F4F2EE;
-      --text-body: #D4D0C9;
-      --text-muted: #B4B1AB;
-      --text-dim: #8A8783;
+      --text-main: #F1F5F9;
+      --text-body: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
       --radius-card: 20px;
       --radius-pill: 999px;
     }
@@ -1504,34 +1504,41 @@
     }
 
 
-    /* === THEME 1: ROBIN NEON (#CCFF00) & HEATHER (#8A8783 / #B4B1AB / #D4D0C9) === */
-    html, body { background-color: #14120B !important; }
+  
+    /* === V13: CLEAN MOCKUP UI (Soft Navy + Calm Mint + Lime Signal) === */
+    html, body { background-color: #131B29 !important; }
+    .ambient-bg {
+      background:
+        radial-gradient(ellipse 90% 35% at 50% 0%, rgba(74, 209, 176, 0.08), transparent 65%),
+        linear-gradient(180deg, #162032 0%, #131B29 100%) !important;
+    }
     .app-header {
-      background: rgba(28, 24, 13, 0.92) !important;
-      border-bottom: 1px solid rgba(212, 208, 201, 0.14) !important;
+      background: rgba(19, 27, 41, 0.94) !important;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
     .bottom-nav {
-      background: rgba(22, 19, 11, 0.96) !important;
-      border-top: 1px solid rgba(212, 208, 201, 0.14) !important;
+      background: rgba(19, 27, 41, 0.97) !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
     }
-    .nav-btn.active { color: #CCFF00 !important; }
-    .nav-btn.active::before { background: #CCFF00 !important; }
+    .nav-btn.active { color: #E1FF7C !important; }
+    .nav-btn.active::before { background: #E1FF7C !important; }
 
     .section-head {
+      padding: 18px 16px !important;
+      border-radius: 18px !important;
       background:
-        linear-gradient(180deg, rgba(28, 24, 13, 0.35) 0%, rgba(20, 18, 11, 0.92) 100%),
-        radial-gradient(circle at 80% 25%, rgba(204, 255, 0, 0.14), transparent 52%),
-        linear-gradient(135deg, #252116 0%, #1C180D 100%) !important;
-      border: 1px solid rgba(212, 208, 201, 0.18) !important;
+        linear-gradient(180deg, rgba(19, 27, 41, 0.35) 0%, rgba(19, 27, 41, 0.92) 100%),
+        url('https://images.unsplash.com/photo-1514282401047-d79a71a590e8?auto=format&fit=crop&w=900&q=70') center/cover !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
     }
-
     .segmented-bar {
-      background: #1C180D !important;
-      border: 1px solid rgba(212, 208, 201, 0.16) !important;
+      background: #1B2537 !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
     }
     .seg-btn.active {
-      background: #CCFF00 !important;
-      color: #1C180D !important;
+      background: rgba(74, 209, 176, 0.18) !important;
+      color: #E1FF7C !important;
+      border: 1px solid rgba(74, 209, 176, 0.35) !important;
     }
 
     .glass-card,
@@ -1542,109 +1549,97 @@
     .glass-card.cat-punky,
     .glass-card.cat-board,
     .glass-card.cat-family {
-      background: #1C180D !important;
-      border: 1px solid rgba(212, 208, 201, 0.16) !important;
+      background: #1B2537 !important;
+      border: 1px solid rgba(255, 255, 255, 0.09) !important;
     }
     .glass-card.cat-urgent {
-      background: #241916 !important;
-      border: 1px solid rgba(244, 63, 94, 0.5) !important;
+      background: #231D29 !important;
+      border: 1px solid rgba(244, 63, 94, 0.38) !important;
     }
-
-    .card-tag,
-    .cat-sports .card-tag,
-    .cat-outings .card-tag,
-    .cat-trips .card-tag,
-    .cat-events .card-tag,
-    .cat-board .card-tag,
-    .cat-family .card-tag {
-      color: #D4D0C9 !important;
-    }
-    .cat-punky .card-tag { color: #CCFF00 !important; }
 
     .btn-primary,
     .stretch-action-row .btn-primary {
-      background: #CCFF00 !important;
-      color: #1C180D !important;
-      font-weight: 800 !important;
+      background: #E1FF7C !important;
+      color: #131B29 !important;
+      font-weight: 700 !important;
       border: none !important;
     }
     .btn-primary.joined {
-      background: rgba(204, 255, 0, 0.16) !important;
-      border: 1px solid #CCFF00 !important;
-      color: #CCFF00 !important;
+      background: rgba(74, 209, 176, 0.18) !important;
+      border: 1px solid #4AD1B0 !important;
+      color: #4AD1B0 !important;
     }
     .btn-glass,
     .sf-icon-btn {
-      background: #252116 !important;
-      border: 1px solid rgba(212, 208, 201, 0.2) !important;
-      color: #D4D0C9 !important;
+      background: #222F45 !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #E2E8F0 !important;
     }
     .sf-icon-btn.active-filter {
-      border-color: #CCFF00 !important;
-      color: #CCFF00 !important;
+      border-color: #4AD1B0 !important;
+      color: #4AD1B0 !important;
     }
 
     .pill {
-      background: #1C180D !important;
-      border: 1px solid rgba(212, 208, 201, 0.2) !important;
-      color: #B4B1AB !important;
+      background: #1B2537 !important;
+      border: 1px solid rgba(255, 255, 255, 0.12) !important;
+      color: #CBD5E1 !important;
     }
     .pill.active {
-      background: #CCFF00 !important;
-      border-color: #CCFF00 !important;
-      color: #1C180D !important;
+      background: rgba(74, 209, 176, 0.18) !important;
+      border-color: #4AD1B0 !important;
+      color: #E1FF7C !important;
     }
     .choice-chip.active {
-      background: rgba(204, 255, 0, 0.16) !important;
-      border-color: #CCFF00 !important;
-      color: #CCFF00 !important;
+      background: rgba(74, 209, 176, 0.18) !important;
+      border-color: #4AD1B0 !important;
+      color: #E1FF7C !important;
     }
 
     .activity-tile {
-      background: #1C180D !important;
-      border: 1px solid rgba(212, 208, 201, 0.18) !important;
-      color: #F4F2EE !important;
+      background: #1B2537 !important;
+      border: 1px solid rgba(255, 255, 255, 0.1) !important;
+      color: #F1F5F9 !important;
+      min-height: 54px !important;
     }
-    .activity-tile svg { color: #B4B1AB !important; }
+    .activity-tile svg { color: #4AD1B0 !important; }
     .activity-tile.active {
-      border-color: #CCFF00 !important;
-      box-shadow: 0 0 0 1px #CCFF00 !important;
-      background: #252116 !important;
+      border-color: #E1FF7C !important;
+      background: #222F45 !important;
+      box-shadow: 0 0 0 1px rgba(225, 255, 124, 0.5) !important;
     }
-    .activity-tile.active svg { color: #CCFF00 !important; }
+    .activity-tile.active svg { color: #E1FF7C !important; }
 
-    .progress-fill {
-      background: #CCFF00 !important;
-    }
+    .progress-fill { background: #4AD1B0 !important; }
     .sheet {
-      background: #14120B !important;
-      border-top: 1px solid rgba(212, 208, 201, 0.24) !important;
+      background: #131B29 !important;
+      border-top: 1px solid rgba(255, 255, 255, 0.14) !important;
     }
     .glass-input,
     .picker-trigger,
     .contact-list-item,
     .sb-member-row,
     .settings-row {
-      background: #1C180D !important;
-      border-color: rgba(212, 208, 201, 0.22) !important;
+      background: #1B2537 !important;
+      border-color: rgba(255, 255, 255, 0.14) !important;
     }
     .status-pill.paid {
-      background: rgba(204, 255, 0, 0.18) !important;
-      color: #CCFF00 !important;
+      background: rgba(74, 209, 176, 0.2) !important;
+      color: #4AD1B0 !important;
     }
     .status-pill.due {
-      background: rgba(180, 177, 171, 0.18) !important;
-      color: #D4D0C9 !important;
+      background: rgba(225, 255, 124, 0.18) !important;
+      color: #E1FF7C !important;
     }
     .cal-day.selected, .cal-day.range-start, .cal-day.range-end {
-      background: #CCFF00 !important;
-      color: #1C180D !important;
+      background: #E1FF7C !important;
+      color: #131B29 !important;
     }
     .cal-day.in-range {
-      background: rgba(204, 255, 0, 0.16) !important;
-      border-color: rgba(204, 255, 0, 0.35) !important;
+      background: rgba(74, 209, 176, 0.18) !important;
+      border-color: rgba(74, 209, 176, 0.4) !important;
     }
-    .cal-month-heading { background: #14120B !important; }
+    .cal-month-heading { background: #131B29 !important; }
 
   </style>
 </head>
@@ -1889,8 +1884,8 @@
       <section id="screen-events" class="screen" data-index="2">
         <div class="section-head">
           <div>
-            <h1 class="section-title">Events & Trips</h1>
-            <p class="section-sub">Public & private events, weddings & travel</p>
+            <h1 class="section-title">Calendar</h1>
+            <p class="section-sub">Your schedule, trips & island dates</p>
           </div>
         </div>
 
@@ -1979,7 +1974,7 @@
       </button>
       <button class="nav-btn" data-nav="2" onclick="switchPage(2)">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        <span>Events & Trips</span>
+        <span>Calendar</span>
       </button>
       <button class="nav-btn" data-nav="3" onclick="switchPage(3)">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2877,24 +2872,7 @@
     let lastDiceRoll = null;
 
     const STARTER_ITEMS = [
-      {
-        section: "group_activity",
-        category: "sports",
-        title: "Friday 7-a-Side Futsal Match",
-        meta: "Dec 18, 2026 • 4:30 PM • Island Sports Ground",
-        amount: null,
-        completed: false,
-        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Futsal", fav: true, userJoined: false }
-      },
-      {
-        section: "group_activity",
-        category: "trips",
-        title: "Sandbank Picnic & Reef Fishing",
-        meta: "Dec 19, 2026 • 7:30 AM • Main Jetty 2",
-        amount: null,
-        completed: false,
-        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Fishing Trip", fav: true, userJoined: false }
-      },
+      // ---------------- COMMUNITY: Keyodhoo Community ----------------
       {
         section: "group_activity",
         category: "mini_events",
@@ -2902,61 +2880,229 @@
         meta: "Dec 20, 2026 • 6:00 PM • Harbour Deck",
         amount: null,
         completed: false,
-        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Get Together", fav: false, userJoined: false }
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Get Together", venue: "Harbour Deck", capacity: 30, fav: false, userJoined: false }
       },
+      {
+        section: "group_activity",
+        category: "mini_events",
+        title: "Beachfront Boduberu & BBQ Night",
+        meta: "Dec 24, 2026 • 7:30 PM • South Beach",
+        amount: 120,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "BBQ", venue: "South Beach", capacity: 40, extraNote: "Rf 120/head • Live Boduberu", fav: true, userJoined: true }
+      },
+      {
+        section: "group_activity",
+        category: "sports",
+        title: "Friday 7-a-Side Futsal Match",
+        meta: "Dec 18, 2026 • 4:30 PM • Island Sports Ground",
+        amount: null,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Futsal", venue: "Island Sports Ground", capacity: 14, fav: true, userJoined: true }
+      },
+      {
+        section: "group_activity",
+        category: "sports",
+        title: "Sunset Beach Volleyball",
+        meta: "Dec 21, 2026 • 5:00 PM • North Beach Court",
+        amount: null,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Volleyball", venue: "North Beach Court", capacity: 12, fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "games",
+        title: "Friday Night Carrom Knockout",
+        meta: "Dec 20, 2026 • 8:30 PM • Youth Centre Hall",
+        amount: null,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Carrom", venue: "Youth Centre Hall", capacity: 16, extraNote: "Doubles • Best of 3", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "invitations",
+        title: "Coral House Opening Dinner",
+        meta: "Dec 26, 2026 • 7:30 PM • Coral Villa",
+        amount: null,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Housewarming", venue: "Coral Villa, East Ward", joinCode: "EKU-VAA-742", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "buy_sell",
+        title: "Fresh Morning Reef Fish Catch",
+        meta: "Dec 20, 2026 • 9:00 AM • Main Harbour Jetty • Rf 150",
+        amount: 150,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Fresh Catch", venue: "Main Harbour Jetty", extraNote: "Red snapper & jobfish available", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "buy_sell",
+        title: "Shimano Jigging Rod & Reel Set",
+        meta: "Dec 19, 2026 • Near Mosque Rd • Rf 1,850",
+        amount: 1850,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Gear & Tackle", venue: "Near Mosque Rd", extraNote: "Used like new • Negotiable", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "rentals",
+        title: "Palm Beach Guest Room",
+        meta: "Dec 24–28 • With Breakfast (BB) • Rf 570/night",
+        amount: 570,
+        completed: false,
+        payload: {
+          groupType: "community",
+          groupName: "Keyodhoo Community",
+          subType: "Guest Room",
+          mealPlan: "With Breakfast (BB)",
+          venue: "Beach Road, East Ward • Keyodhoo",
+          extraNote: "2 Beds • AC • WiFi • Full Board option available",
+          photo: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=800&q=70",
+          fav: true,
+          userJoined: false
+        }
+      },
+      {
+        section: "group_activity",
+        category: "rentals",
+        title: "Wave Runner Dhoni Charter",
+        meta: "Dec 29 • 8:00 AM • Keyodhoo Jetty • Rf 1,200/day",
+        amount: 1200,
+        completed: false,
+        payload: {
+          groupType: "community",
+          groupName: "Keyodhoo Community",
+          subType: "Boat / Charter",
+          venue: "Keyodhoo Main Harbor Jetty",
+          capacity: 12,
+          extraNote: "Twin 200HP Yamaha • Captain + 1 included • Cooler & rod holders",
+          photo: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=70",
+          fav: false,
+          userJoined: false
+        }
+      },
+      {
+        section: "group_activity",
+        category: "services",
+        title: "Outboard Engine & Boat Repair",
+        meta: "Mon–Sat • 8:00 AM – 6:00 PM • Harbour Workshop",
+        amount: 350,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Boat Repair", venue: "Harbour Workshop", extraNote: "Tariq • Yamaha & Suzuki servicing", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "services",
+        title: "Home AC & Electrical Servicing",
+        meta: "Daily • 9:00 AM – 8:00 PM • Island-wide",
+        amount: 250,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "AC / Electrical", venue: "Island-wide", extraNote: "Nimal • Deep clean & gas refill", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "other",
+        title: "Harbour Clean-up Volunteer Poll",
+        meta: "Dec 27, 2026 • 7:00 AM • West Jetty",
+        amount: null,
+        completed: false,
+        payload: { groupType: "community", groupName: "Keyodhoo Community", subType: "Community Poll", venue: "West Jetty", extraNote: "Bags and gloves provided", fav: false, userJoined: false }
+      },
+
+      // ---------------- FRIENDS: Weekend Divers ----------------
       {
         section: "group_activity",
         category: "trips",
         title: "Outer Reef Fishing Trip",
         meta: "Dec 19, 2026 • 7:30 AM • Speedboat Pier",
-        amount: null,
+        amount: 850,
         completed: false,
-        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Fishing Trip", fav: true, userJoined: true }
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Fishing Trip", venue: "Speedboat Pier", capacity: 8, fav: true, userJoined: true }
+      },
+      {
+        section: "group_activity",
+        category: "trips",
+        title: "Sandbank Camping & Night Dive",
+        meta: "Dec 26–27 • 4:00 PM • South Atoll Reef",
+        amount: 1100,
+        completed: false,
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Sandbank Picnic", venue: "South Atoll Reef", capacity: 10, extraNote: "Dive gear & tents ready", fav: true, userJoined: true }
       },
       {
         section: "group_activity",
         category: "mini_events",
-        title: "Tariq's Birthday Hangout",
-        meta: "Dec 21, 2026 • 8:30 PM • Lagoon Cafe",
+        title: "Tariq's 28th Beach Birthday",
+        meta: "Dec 28, 2026 • 7:30 PM • Sunset Lagoon Cafe",
+        amount: 120,
+        completed: false,
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Birthday", venue: "Sunset Lagoon Cafe", capacity: 16, fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "sports",
+        title: "Sunday Morning Channel Swim",
+        meta: "Dec 20, 2026 • 6:45 AM • North Reef Edge",
         amount: null,
         completed: false,
-        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Birthday", fav: false, userJoined: false }
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Swim", venue: "North Reef Edge", capacity: 8, fav: false, userJoined: true }
       },
+      {
+        section: "group_activity",
+        category: "games",
+        title: "Late-Night UNO & Card Session",
+        meta: "Dec 22, 2026 • 9:00 PM • Harbour Cafe",
+        amount: null,
+        completed: false,
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "Card Game", venue: "Harbour Cafe", extraNote: "6 players • Winner picks coffee", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "invitations",
+        title: "New Year Sunset Boat Meetup",
+        meta: "Dec 31, 2026 • 5:30 PM • Jetty 1",
+        amount: null,
+        completed: false,
+        payload: { groupType: "friends", groupName: "Weekend Divers", subType: "RSVP Invite", venue: "Jetty 1", joinCode: "DIV-2027", fav: false, userJoined: false }
+      },
+      {
+        section: "expenses",
+        category: "Split Bill",
+        title: "Boat Fuel & Ice Box — Reef Trip",
+        meta: "Friends • Weekend Divers • Split 3 ways",
+        amount: 1800,
+        completed: false,
+        payload: {
+          circleType: "Friends",
+          circleName: "Weekend Divers",
+          splitCount: 3,
+          shares: [
+            { name: "Ibrahim", amount: 600, paid: true },
+            { name: "Tariq", amount: 600, paid: true },
+            { name: "Nimal", amount: 600, paid: false }
+          ]
+        }
+      },
+
+      // ---------------- FAMILY: Immediate Family ----------------
       {
         section: "group_activity",
         category: "trips",
         title: "Family Sandbank Picnic",
         meta: "Dec 20, 2026 • 9:00 AM • South Sandbank",
-        amount: null,
+        amount: 450,
         completed: false,
-        payload: { groupType: "family", groupName: "Immediate Family", subType: "Picnic", fav: true, userJoined: true }
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Sandbank Picnic", venue: "South Sandbank", capacity: 10, fav: true, userJoined: true }
       },
       {
         section: "group_activity",
-        category: "medical",
-        title: "Amina — Morning Blood Pressure Med",
-        meta: "Dec 17, 2026 • 8:00 AM",
-        amount: null,
-        completed: true,
-        payload: { groupType: "family", groupName: "Immediate Family", subType: "Medication", fav: true, userJoined: false }
-      },
-      {
-        section: "group_activity",
-        category: "medical",
-        title: "Zayan Pediatric Clinic Appointment",
-        meta: "Dec 22, 2026 • 10:00 AM",
+        category: "mini_events",
+        title: "Amina's Family Birthday Feast",
+        meta: "Dec 25, 2026 • 6:30 PM • Coral House Courtyard",
         amount: null,
         completed: false,
-        payload: { groupType: "family", groupName: "Immediate Family", subType: "Appointments", fav: false, userJoined: false }
-      },
-      {
-        section: "group_activity",
-        category: "medical",
-        title: "Annual Blood Test & Lab PDF",
-        meta: "Dec 10, 2026 • 9:00 AM • Clinic File #104",
-        amount: null,
-        completed: false,
-        payload: { groupType: "family", groupName: "Immediate Family", subType: "Reports & Documents", fav: false, userJoined: false }
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Birthday", venue: "Coral House Courtyard", extraNote: "Potluck dinner • 14 family confirmed", fav: true, userJoined: true }
       },
       {
         section: "group_activity",
@@ -2965,8 +3111,73 @@
         meta: "Dec 18, 2026 • 7:00 AM • North Beach",
         amount: null,
         completed: false,
-        payload: { groupType: "family", groupName: "Immediate Family", subType: "Swim", fav: false, userJoined: false }
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Swim", venue: "North Beach", fav: false, userJoined: false }
       },
+      {
+        section: "group_activity",
+        category: "games",
+        title: "Family Trivia & Board Game Night",
+        meta: "Dec 21, 2026 • 8:00 PM • Living Room",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Board Game", venue: "Coral Villa", extraNote: "Catan & Island Trivia", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "invitations",
+        title: "Grandma's Tea & Short-Eats Afternoon",
+        meta: "Dec 23, 2026 • 4:00 PM • Coral Villa Porch",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Dinner Invite", venue: "Coral Villa Porch", joinCode: "FAM-882", fav: false, userJoined: true }
+      },
+      {
+        section: "group_activity",
+        category: "medical",
+        title: "Amina — Morning Blood Pressure Med",
+        meta: "Daily • 8:00 AM • Amlodipine 5mg",
+        amount: null,
+        completed: true,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Medication", venue: "Home", fav: true, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "medical",
+        title: "Zayan Pediatric Clinic Appointment",
+        meta: "Dec 22, 2026 • 10:00 AM • Keyodhoo Health Centre",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Appointments", venue: "Keyodhoo Health Centre", extraNote: "Dr. Nazim • Routine check", fav: false, userJoined: false }
+      },
+      {
+        section: "group_activity",
+        category: "medical",
+        title: "Annual Blood Test & Lab PDF",
+        meta: "Dec 10, 2026 • 9:00 AM • Clinic File #104",
+        amount: null,
+        completed: false,
+        payload: { groupType: "family", groupName: "Immediate Family", subType: "Reports & Documents", venue: "Health Centre", fav: false, userJoined: false }
+      },
+      {
+        section: "expenses",
+        category: "Split Bill",
+        title: "Monthly House Rent & STELCO Power",
+        meta: "Family Groups • Immediate Family • Split 3 ways",
+        amount: 14500,
+        completed: false,
+        payload: {
+          circleType: "Family Groups",
+          circleName: "Immediate Family",
+          splitCount: 3,
+          shares: [
+            { name: "Ibrahim", amount: 5000, paid: true },
+            { name: "Sarah", amount: 5000, paid: true },
+            { name: "Zayan", amount: 4500, paid: false }
+          ]
+        }
+      },
+
+      // ---------------- EVENTS & TRIPS (Calendar Tab) ----------------
       {
         section: "events",
         category: "Weddings",
@@ -2986,6 +3197,15 @@
       },
       {
         section: "events",
+        category: "Birthdays",
+        title: "Zayan's 5th Birthday Beach Party",
+        meta: "Dec 27, 2026 • 4:00 PM • South Beach Pavilion",
+        amount: null,
+        completed: false,
+        payload: { island: "Keyodhoo", goingCount: 24, userJoined: true, updates: ["Cake cutting at 5:30 PM!"] }
+      },
+      {
+        section: "events",
         category: "Trips",
         title: "Trip to Kuala Lumpur & Bali",
         meta: "Dec 23 – Jan 06 • 14 Days",
@@ -2995,21 +3215,26 @@
           island: "Keyodhoo",
           spent: 1120,
           booked: "3/8",
-          packed: "12/30",
+          packed: "2/5",
           legs: [
-            { route: "Malé (MLE) → Kuala Lumpur (KUL)", detail: "Dec 23 • 10:45 – 18:25 • Ref: HGKSJQ" }
+            { route: "Malé (MLE) → Kuala Lumpur (KUL)", detail: "Dec 23 • 10:45 – 18:25 • Ref: HGKSJQ" },
+            { route: "Kuala Lumpur (KUL) → Bali (DPS)", detail: "Dec 29 • 12:15 – 15:20 • Ref: OD324" }
+          ],
+          packing: [
+            { label: "Passports & Visas", done: true },
+            { label: "Universal Power Adapter", done: true },
+            { label: "Reef-safe Sunscreen", done: false },
+            { label: "Snorkel & Fins", done: false },
+            { label: "Travel First-Aid Kit", done: false }
+          ],
+          expenses: [
+            { note: "Airport Taxi", amount: 320 },
+            { note: "KL Hotel Deposit", amount: 800 }
           ]
         }
       },
-      {
-        section: "expenses",
-        category: "Split Bill",
-        title: "Monthly House Rent & STELCO Power",
-        meta: "Family Groups • Immediate Family • Split 3 ways",
-        amount: 14500,
-        completed: false,
-        payload: { circleType: "Family Groups", circleName: "Immediate Family", splitCount: 3 }
-      },
+
+      // ---------------- NOTICE BOARD ----------------
       {
         section: "board",
         category: "Lost & Found",
@@ -3017,7 +3242,34 @@
         meta: "Last seen near Bakery & West Jetty • Reward offered",
         amount: null,
         completed: false,
-        payload: { island: "Keyodhoo", urgent: true }
+        payload: { island: "Keyodhoo", urgent: true, contact: "+960 777 4512" }
+      },
+      {
+        section: "board",
+        category: "For Rent",
+        title: "2-Bedroom Ground Floor Apartment",
+        meta: "AC, semi-furnished • Near School Rd • Keyodhoo",
+        amount: 8500,
+        completed: false,
+        payload: { island: "Keyodhoo", contact: "+960 791 3340" }
+      },
+      {
+        section: "board",
+        category: "For Sale",
+        title: "Fresh Yellowfin Tuna & Reef Fish",
+        meta: "Caught this morning • Available at Harbour Jetty",
+        amount: 150,
+        completed: false,
+        payload: { island: "Keyodhoo", contact: "Ask for Ali at Jetty 2" }
+      },
+      {
+        section: "board",
+        category: "Help",
+        title: "Looking for Pickup to Felidhoo Jetty",
+        meta: "Dec 21 • 7:00 AM • Sharing fuel cost",
+        amount: null,
+        completed: false,
+        payload: { island: "Keyodhoo", contact: "Message via app" }
       }
     ];
 
@@ -3465,11 +3717,15 @@
               <span class="swipe-hint" onclick="nudgeSwipe('${it.id}')">Edit</span>
             </div>
           </div>
+          ${p.photo ? `<div style="margin:-2px 0 10px;border-radius:14px;overflow:hidden;height:132px;background:#131B29;"><img src="${escapeAttr(p.photo)}" alt="${escapeAttr(it.title)}" style="width:100%;height:100%;object-fit:cover;display:block;" /></div>` : ""}
           <h3 class="card-title">${escapeHtml(it.title)}</h3>
+          ${p.mealPlan ? `<div style="margin:-2px 0 6px;"><span class="status-pill paid">${escapeHtml(p.mealPlan)}</span></div>` : ""}
           <p class="card-meta">${escapeHtml(it.meta || "")}</p>
           ${isMedical
             ? `<button class="btn-glass ${it.completed ? "joined" : ""}" style="width:100%;" onclick="toggleComplete('${it.id}')">${it.completed ? "Completed / Taken" : "Mark Done"}</button>`
-            : `<button class="btn-primary ${p.userJoined ? "joined" : ""}" style="width:100%;" onclick="toggleRSVP('${it.id}')">${p.userJoined ? "Counted In" : "Join Activity"}</button>`
+            : cat === "rentals"
+              ? `<button class="btn-primary ${p.userJoined ? "joined" : ""}" style="width:100%;" onclick="toggleRSVP('${it.id}')">${p.userJoined ? "Booking Requested ✓" : "Request Booking"}</button>`
+              : `<button class="btn-primary ${p.userJoined ? "joined" : ""}" style="width:100%;" onclick="toggleRSVP('${it.id}')">${p.userJoined ? "Counted In" : "Join Activity"}</button>`
           }
         </div>
       `);
@@ -3850,16 +4106,60 @@
     function renderGaDynamicFields(type) {
       const box = document.getElementById("gaDynamicFields");
       if (!box) return;
-      if (type === "sports") {
+      const sub = (document.getElementById("gaSubSelect")?.value || "").toLowerCase();
+      const curr = userAccount.currency || "MVR";
+
+      if (type === "rentals") {
+        if (sub.includes("guest") || sub.includes("room") || sub.includes("apartment")) {
+          box.innerHTML = `
+            <div class="field-row-2" style="margin-bottom:0;">
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Nightly Rate (${curr})</label><input id="gaPriceInput" class="glass-input" type="number" placeholder="570" /></div>
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Meal Plan</label>
+                <select id="gaMealPlanSelect" class="glass-input">
+                  <option value="Room Only">Room Only</option>
+                  <option value="With Breakfast (BB)" selected>With Breakfast (BB)</option>
+                  <option value="Half Board (HB)">Half Board (HB)</option>
+                  <option value="Full Board (FB)">Full Board (FB)</option>
+                </select>
+              </div>
+            </div>
+            <div class="field-row-2" style="margin-bottom:0;">
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Beds / Rooms</label><input id="gaBedsInput" class="glass-input" type="text" placeholder="e.g., 2 Beds (King + Single)" /></div>
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Location / House</label><input id="gaLocInput" class="glass-input" type="text" placeholder="Beach Road, Keyodhoo" /></div>
+            </div>
+            <div class="field-group" style="margin-bottom:0;"><label class="field-label">Amenities (comma-separated)</label><input id="gaAmenitiesInput" class="glass-input" type="text" placeholder="AC, WiFi, Mini-fridge, Patio" /></div>
+          `;
+        } else if (sub.includes("boat") || sub.includes("charter")) {
+          box.innerHTML = `
+            <div class="field-row-2" style="margin-bottom:0;">
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Rate (${curr})</label><input id="gaPriceInput" class="glass-input" type="number" placeholder="1200" /></div>
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Capacity (Persons)</label><input id="gaCapInput" class="glass-input" type="number" placeholder="12" /></div>
+            </div>
+            <div class="field-row-2" style="margin-bottom:0;">
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Vessel / Engine</label><input id="gaVesselInput" class="glass-input" type="text" placeholder="Twin 200HP Yamaha" /></div>
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Departure Pier</label><input id="gaLocInput" class="glass-input" type="text" placeholder="Main Harbor Jetty" /></div>
+            </div>
+            <div class="field-group" style="margin-bottom:0;"><label class="field-label">Crew & Gear Included</label><input id="gaAmenitiesInput" class="glass-input" type="text" placeholder="Captain + 1, Life jackets, Cooler" /></div>
+          `;
+        } else {
+          box.innerHTML = `
+            <div class="field-row-2" style="margin-bottom:0;">
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Rate (${curr})</label><input id="gaPriceInput" class="glass-input" type="number" placeholder="250" /></div>
+              <div class="field-group" style="margin-bottom:0;"><label class="field-label">Pickup / Location</label><input id="gaLocInput" class="glass-input" type="text" placeholder="Harbour Jetty" /></div>
+            </div>
+            <div class="field-group" style="margin-bottom:0;"><label class="field-label">Condition / Notes</label><input id="gaAmenitiesInput" class="glass-input" type="text" placeholder="Deposit, sizes, or terms" /></div>
+          `;
+        }
+      } else if (type === "sports") {
         box.innerHTML = `
           <div class="field-row-2" style="margin-bottom:0;">
             <div class="field-group" style="margin-bottom:0;"><label class="field-label">Venue / Ground</label><input id="gaVenueInput" class="glass-input" type="text" placeholder="Island Sports Ground" /></div>
             <div class="field-group" style="margin-bottom:0;"><label class="field-label">Player Cap</label><input id="gaCapInput" class="glass-input" type="number" placeholder="14" /></div>
           </div>`;
-      } else if (type === "buy_sell" || type === "rentals") {
+      } else if (type === "buy_sell") {
         box.innerHTML = `
           <div class="field-row-2" style="margin-bottom:0;">
-            <div class="field-group" style="margin-bottom:0;"><label class="field-label">Price (${userAccount.currency || "MVR"})</label><input id="gaPriceInput" class="glass-input" type="number" step="0.01" placeholder="250" /></div>
+            <div class="field-group" style="margin-bottom:0;"><label class="field-label">Price (${curr})</label><input id="gaPriceInput" class="glass-input" type="number" step="0.01" placeholder="150" /></div>
             <div class="field-group" style="margin-bottom:0;"><label class="field-label">Pickup / Location</label><input id="gaLocInput" class="glass-input" type="text" placeholder="Harbour Jetty" /></div>
           </div>`;
       } else if (type === "invitations") {
@@ -3884,8 +4184,10 @@
     }
 
     function onGaSubChange() {
+      const type = document.getElementById("gaTypeSelect").value;
       const val = document.getElementById("gaSubSelect").value;
       document.getElementById("gaCustomSubGroup").style.display = val === "Other" ? "flex" : "none";
+      renderGaDynamicFields(type);
     }
 
     function saveGroupActivity() {
@@ -3905,7 +4207,11 @@
       const priceVal = document.getElementById("gaPriceInput")?.value;
       const amount = priceVal ? parseFloat(priceVal) : null;
       const joinCode = (document.getElementById("gaCodeInput")?.value || "").trim();
-      const extraNote = (document.getElementById("gaContactInput")?.value || document.getElementById("gaFormatInput")?.value || "").trim();
+      const mealPlan = (document.getElementById("gaMealPlanSelect")?.value || "").trim();
+      const beds = (document.getElementById("gaBedsInput")?.value || "").trim();
+      const vessel = (document.getElementById("gaVesselInput")?.value || "").trim();
+      const amenities = (document.getElementById("gaAmenitiesInput")?.value || "").trim();
+      const extraNote = [mealPlan, beds, vessel, amenities, (document.getElementById("gaContactInput")?.value || document.getElementById("gaFormatInput")?.value || "").trim()].filter(Boolean).join(" • ");
 
       const metaParts = [`${dateStr} • ${timeStr}`];
       if (venue) metaParts.push(venue);
