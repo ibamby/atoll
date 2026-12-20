@@ -6,7 +6,7 @@
   <title>EKU-EKU — Island Friends, Circles & Trips</title>
 
   <!-- Full-Screen Mobile PWA Meta Tags -->
-  <meta name="theme-color" content="#060A18" />
+  <meta name="theme-color" content="#1C180D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -56,21 +56,21 @@
 
   <style>
     :root {
-      --bg-navy: #0b1320;
-      --bg-surface: rgba(17, 29, 48, 0.88);
-      --bg-glass: rgba(19, 33, 54, 0.82);
-      --border-glass: rgba(125, 211, 252, 0.18);
-      --cyan: #18c5db;
-      --cobalt: #00a8cc;
-      --emerald: #10B981;
-      --sky: #38BDF8;
-      --gold: #F59E0B;
-      --violet: #A78BFA;
+      --bg-navy: #14120B;
+      --bg-surface: rgba(28, 24, 13, 0.94);
+      --bg-glass: rgba(35, 31, 20, 0.88);
+      --border-glass: rgba(212, 208, 201, 0.18);
+      --cyan: #CCFF00;
+      --cobalt: #B4E600;
+      --emerald: #CCFF00;
+      --sky: #D4D0C9;
+      --gold: #CCFF00;
+      --violet: #B4B1AB;
       --crimson: #F43F5E;
-      --text-main: #F8FAFC;
-      --text-body: #CBD5E1;
-      --text-muted: #94A3B8;
-      --text-dim: #64748B;
+      --text-main: #F4F2EE;
+      --text-body: #D4D0C9;
+      --text-muted: #B4B1AB;
+      --text-dim: #8A8783;
       --radius-card: 20px;
       --radius-pill: 999px;
     }
@@ -107,9 +107,8 @@
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(ellipse 95% 42% at 50% 100%, rgba(14, 116, 144, 0.28), transparent 72%),
-        radial-gradient(ellipse 80% 35% at 50% 0%, rgba(24, 197, 219, 0.16), transparent 70%),
-        linear-gradient(180deg, #0b1320 0%, #0d192b 52%, #0e2236 100%);
+        radial-gradient(ellipse 85% 32% at 50% 0%, rgba(204, 255, 0, 0.08), transparent 68%),
+        linear-gradient(180deg, #1C180D 0%, #14120B 55%, #0F0D08 100%);
     }
 
     /* Splash Screen */
@@ -1503,6 +1502,149 @@
       border-color: var(--cyan);
       color: var(--cyan);
     }
+
+
+    /* === THEME 1: ROBIN NEON (#CCFF00) & HEATHER (#8A8783 / #B4B1AB / #D4D0C9) === */
+    html, body { background-color: #14120B !important; }
+    .app-header {
+      background: rgba(28, 24, 13, 0.92) !important;
+      border-bottom: 1px solid rgba(212, 208, 201, 0.14) !important;
+    }
+    .bottom-nav {
+      background: rgba(22, 19, 11, 0.96) !important;
+      border-top: 1px solid rgba(212, 208, 201, 0.14) !important;
+    }
+    .nav-btn.active { color: #CCFF00 !important; }
+    .nav-btn.active::before { background: #CCFF00 !important; }
+
+    .section-head {
+      background:
+        linear-gradient(180deg, rgba(28, 24, 13, 0.35) 0%, rgba(20, 18, 11, 0.92) 100%),
+        radial-gradient(circle at 80% 25%, rgba(204, 255, 0, 0.14), transparent 52%),
+        linear-gradient(135deg, #252116 0%, #1C180D 100%) !important;
+      border: 1px solid rgba(212, 208, 201, 0.18) !important;
+    }
+
+    .segmented-bar {
+      background: #1C180D !important;
+      border: 1px solid rgba(212, 208, 201, 0.16) !important;
+    }
+    .seg-btn.active {
+      background: #CCFF00 !important;
+      color: #1C180D !important;
+    }
+
+    .glass-card,
+    .glass-card.cat-sports,
+    .glass-card.cat-outings,
+    .glass-card.cat-trips,
+    .glass-card.cat-events,
+    .glass-card.cat-punky,
+    .glass-card.cat-board,
+    .glass-card.cat-family {
+      background: #1C180D !important;
+      border: 1px solid rgba(212, 208, 201, 0.16) !important;
+    }
+    .glass-card.cat-urgent {
+      background: #241916 !important;
+      border: 1px solid rgba(244, 63, 94, 0.5) !important;
+    }
+
+    .card-tag,
+    .cat-sports .card-tag,
+    .cat-outings .card-tag,
+    .cat-trips .card-tag,
+    .cat-events .card-tag,
+    .cat-board .card-tag,
+    .cat-family .card-tag {
+      color: #D4D0C9 !important;
+    }
+    .cat-punky .card-tag { color: #CCFF00 !important; }
+
+    .btn-primary,
+    .stretch-action-row .btn-primary {
+      background: #CCFF00 !important;
+      color: #1C180D !important;
+      font-weight: 800 !important;
+      border: none !important;
+    }
+    .btn-primary.joined {
+      background: rgba(204, 255, 0, 0.16) !important;
+      border: 1px solid #CCFF00 !important;
+      color: #CCFF00 !important;
+    }
+    .btn-glass,
+    .sf-icon-btn {
+      background: #252116 !important;
+      border: 1px solid rgba(212, 208, 201, 0.2) !important;
+      color: #D4D0C9 !important;
+    }
+    .sf-icon-btn.active-filter {
+      border-color: #CCFF00 !important;
+      color: #CCFF00 !important;
+    }
+
+    .pill {
+      background: #1C180D !important;
+      border: 1px solid rgba(212, 208, 201, 0.2) !important;
+      color: #B4B1AB !important;
+    }
+    .pill.active {
+      background: #CCFF00 !important;
+      border-color: #CCFF00 !important;
+      color: #1C180D !important;
+    }
+    .choice-chip.active {
+      background: rgba(204, 255, 0, 0.16) !important;
+      border-color: #CCFF00 !important;
+      color: #CCFF00 !important;
+    }
+
+    .activity-tile {
+      background: #1C180D !important;
+      border: 1px solid rgba(212, 208, 201, 0.18) !important;
+      color: #F4F2EE !important;
+    }
+    .activity-tile svg { color: #B4B1AB !important; }
+    .activity-tile.active {
+      border-color: #CCFF00 !important;
+      box-shadow: 0 0 0 1px #CCFF00 !important;
+      background: #252116 !important;
+    }
+    .activity-tile.active svg { color: #CCFF00 !important; }
+
+    .progress-fill {
+      background: #CCFF00 !important;
+    }
+    .sheet {
+      background: #14120B !important;
+      border-top: 1px solid rgba(212, 208, 201, 0.24) !important;
+    }
+    .glass-input,
+    .picker-trigger,
+    .contact-list-item,
+    .sb-member-row,
+    .settings-row {
+      background: #1C180D !important;
+      border-color: rgba(212, 208, 201, 0.22) !important;
+    }
+    .status-pill.paid {
+      background: rgba(204, 255, 0, 0.18) !important;
+      color: #CCFF00 !important;
+    }
+    .status-pill.due {
+      background: rgba(180, 177, 171, 0.18) !important;
+      color: #D4D0C9 !important;
+    }
+    .cal-day.selected, .cal-day.range-start, .cal-day.range-end {
+      background: #CCFF00 !important;
+      color: #1C180D !important;
+    }
+    .cal-day.in-range {
+      background: rgba(204, 255, 0, 0.16) !important;
+      border-color: rgba(204, 255, 0, 0.35) !important;
+    }
+    .cal-month-heading { background: #14120B !important; }
 
   </style>
 </head>
